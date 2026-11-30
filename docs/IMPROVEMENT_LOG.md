@@ -406,3 +406,16 @@ the same small Yahoo/Kite bar differences as before, on a stock that barely move
 **No change:** the direction was right (short on a down day), the stock choice was not; low conviction does not rank
 trades in the 4-year breakdown, and no other rule here is untested. Capital: 26 Nov had no trades, so Monday 30 Nov
 starts at Rs20,000 minus today's ONGC result.
+
+## 2026-11-30 — Review: two longs with the market faded into the close; exit-time experiment registered
+
+**Live:** 19/19 checks. NIFTY rose steadily (25,766 → 25,951 at 15:00, +0.7%); 56 of 57 closest candidates were longs.
+2 trades, both MOMENTUM longs with the market: CIPLA 11:00 at 1455.2 (high 1466.7, +0.59R; 1463.6 at 14:00) closed
+15:05 at 1453.8, −0.07R; M&M 13:00 at 3492.9 (high 3509, +0.27R) closed at 3486.9, −0.10R gross. Both gave back their
+gains between 14:00 and 15:05. Replay matches (CIPLA at 10:30 instead of 11:00): −0.26R net a trade.
+
+**Experiment (rule fixed now):** `EXIT_TIME` 15:05 (current) vs 14:30 on the 4-year Kite history (backtest only; the
+order server keeps 15:05). 14:30 is adopted only if its TEST and TRAIN mean net R are both not worse than 15:05; if
+adopted, the order server's exit moves to 14:30 too. Replay of 30 Nov: 15:05 −0.258R net a trade, 14:30 −0.122R —
+one day, not evidence. Prior: the 4-year breakdown found EOD exits gross +0.076R, so holding longer has helped on
+average.
