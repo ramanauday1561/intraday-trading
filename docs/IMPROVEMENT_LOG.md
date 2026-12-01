@@ -431,3 +431,14 @@ SUNPHARMA, BAJFINANCE), blocked mostly by ATR_RANGE 48 and STRUCTURE 43 — the 
 **No change:** the short was taken near the day's low after a 0.6% fall; the chase filter (0.75 daily ATR) did not
 catch it, but tightening it after one day would be fitting noise. The pending 4-year `EXIT_TIME` test decides the
 exit question.
+
+**Exit time, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN):**
+
+| EXIT_TIME | TRAIN (n=632) mean [95% CI] | TEST (n=501) mean [95% CI] |
+|---|---|---|
+| 15:05 | −0.052 [−0.096, −0.009] | −0.079 [−0.131, −0.027] |
+| 14:30 | −0.040 [−0.080, −0.002] | −0.089 [−0.136, −0.041] |
+
+**Decision: keep 15:05.** 14:30 is better on TRAIN but 0.010R worse on TEST, so it fails the rule. The two recent days
+where 14:30 looked better (30 Nov, 1 Dec) were not representative of the most recent 40% of the 4 years.
+Exits tested so far (target, no target, breakeven 0.5R, exit 14:30) all move results by ≤ 0.01R a trade.
