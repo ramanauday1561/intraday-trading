@@ -419,3 +419,15 @@ order server keeps 15:05). 14:30 is adopted only if its TEST and TRAIN mean net 
 adopted, the order server's exit moves to 14:30 too. Replay of 30 Nov: 15:05 −0.258R net a trade, 14:30 −0.122R —
 one day, not evidence. Prior: the 4-year breakdown found EOD exits gross +0.076R, so holding longer has helped on
 average.
+
+## 2026-12-01 — Review: a short at the low of a V-shaped day
+
+**Live:** 19/19 checks, 1 trade: CIPLA short 11:00 (conviction 100, no blockers) at 1447.7; closed 15:05 at 1462.0,
+−0.74R gross (≈ −0.82R net). NIFTY fell from 26,032 to 25,864 by ~11:30 (−0.6%), then recovered to 25,965 at 15:00;
+CIPLA bottomed at 1444 around 12:00 and rallied to 1462. 50 of 57 closest candidates were shorts (BHARTIARTL,
+SUNPHARMA, BAJFINANCE), blocked mostly by ATR_RANGE 48 and STRUCTURE 43 — the blocks were right on a day that reversed.
+**Replay (archive Yahoo bars):** 4 shorts (ICICIBANK, ONGC, CIPLA, BHARTIARTL), −0.30R net a trade at 15:05; at a
+14:30 exit −0.22R (CIPLA worse at 14:30, the other three better). Live took only CIPLA (Kite bars).
+**No change:** the short was taken near the day's low after a 0.6% fall; the chase filter (0.75 daily ATR) did not
+catch it, but tightening it after one day would be fitting noise. The pending 4-year `EXIT_TIME` test decides the
+exit question.
