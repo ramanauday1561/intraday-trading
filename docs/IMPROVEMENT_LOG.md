@@ -442,3 +442,13 @@ exit question.
 **Decision: keep 15:05.** 14:30 is better on TRAIN but 0.010R worse on TEST, so it fails the rule. The two recent days
 where 14:30 looked better (30 Nov, 1 Dec) were not representative of the most recent 40% of the 4 years.
 Exits tested so far (target, no target, breakeven 0.5R, exit 14:30) all move results by ≤ 0.01R a trade.
+
+## 2026-12-02 — Review: AXISBANK short on a down day, gave back its gain
+
+**Live:** 19/19 checks, 1 trade: AXISBANK short 10:15 (conviction 65) at 1400.8 — low 1393.7 (+0.23R) — closed 15:05
+at 1406.5, −0.20R gross (≈ −0.27R net). NIFTY opened 25,806, fell to 25,633 by 10:00 and 25,537 by ~12:00, closed
+25,592 (−0.8%); 53 of 57 closest candidates were shorts, blocked mostly by HAWKES 46, STRUCTURE 45, ATR_RANGE 43.
+Replay matches the AXISBANK trade (−0.20R) and adds a SUNPHARMA short at 13:15 (+0.12R; Yahoo/Kite bars).
+**Since live matched the tested engine (20 Nov):** 8 sessions, 12 trades, −2.66R gross (−0.22R a trade; ≈ −0.30R
+net), consistent with the 4-year expectation of about −0.08R net a trade given how few trades this is.
+**No change:** the trade went with the market; no rule from today has not already been tested.
