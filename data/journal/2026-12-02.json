@@ -1,7 +1,7 @@
 {
  "date": "2026-12-02",
  "mode": "live",
- "updated": "2026-12-02T13:43:02+05:30",
+ "updated": "2026-12-02T15:36:03+05:30",
  "entries": [
   {
    "symbol": "AXISBANK",
@@ -33,14 +33,14 @@
    "size_mult": 1.0,
    "contradiction": null,
    "status": {
-    "state": "OPEN",
+    "state": "CLOSED_1515",
     "fill": 1400.3,
     "stop": 1431.34,
     "stop_now": 1431.34,
     "target": 1338.22,
-    "price": 1396.3,
-    "at": "13:35",
-    "r": 0.13
+    "price": 1406.5,
+    "at": "15:05",
+    "r": -0.2
    }
   }
  ],
@@ -565,11 +565,160 @@
      ]
     }
    ]
+  },
+  "13:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "SHORT",
+     "composite": -0.539,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "AXISBANK",
+     "bias": "SHORT",
+     "composite": -0.478,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "RELIANCE",
+     "bias": "SHORT",
+     "composite": -0.454,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "SHORT",
+     "composite": -0.588,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE"
+     ]
+    },
+    {
+     "symbol": "RELIANCE",
+     "bias": "SHORT",
+     "composite": -0.558,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "POWERGRID",
+     "bias": "SHORT",
+     "composite": -0.494,
+     "blockers": [
+      "LATE_ENTRY",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "RELIANCE",
+     "bias": "SHORT",
+     "composite": -0.611,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "SHORT",
+     "composite": -0.592,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE"
+     ]
+    },
+    {
+     "symbol": "POWERGRID",
+     "bias": "SHORT",
+     "composite": -0.495,
+     "blockers": [
+      "LATE_ENTRY",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "RELIANCE",
+     "bias": "SHORT",
+     "composite": -0.542,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "POWERGRID",
+     "bias": "SHORT",
+     "composite": -0.476,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.454,
+     "blockers": [
+      "ATR_RANGE",
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
   }
  },
  "summary": {
   "signals": 1,
-  "net_r_gross": 0.13,
-  "open": 1
+  "net_r_gross": -0.2,
+  "open": 0
  }
 }

@@ -754,22 +754,59 @@
     }
    ],
    "net_r": -0.159
+  },
+  {
+   "date": "2026-12-02",
+   "engine": "4db9523",
+   "trades": [
+    {
+     "symbol": "AXISBANK",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1400.3,
+     "exit": 1406.5,
+     "reason": "EOD",
+     "r_multiple": -0.197,
+     "net_r": -0.254,
+     "conviction": 67,
+     "news_bucket": "no_news",
+     "stop_distance": 31.41,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "13:15",
+     "entry": 1892.8,
+     "exit": 1888.3,
+     "reason": "EOD",
+     "r_multiple": 0.115,
+     "net_r": 0.054,
+     "conviction": 61,
+     "news_bucket": "no_news",
+     "stop_distance": 39.27,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -0.2
   }
  ],
  "summary": {
-  "trades": 41,
-  "win_rate_pct": 43.9,
-  "avg_net_r": -0.025,
-  "total_net_r": -1.0,
-  "profit_factor": 0.86,
-  "sessions": 20,
-  "sessions_with_trades": 20,
+  "trades": 43,
+  "win_rate_pct": 44.2,
+  "avg_net_r": -0.029,
+  "total_net_r": -1.2,
+  "profit_factor": 0.83,
+  "sessions": 21,
+  "sessions_with_trades": 21,
   "net_r_ci95": [
-   -0.218,
-   0.151
+   -0.201,
+   0.132
   ],
   "from": "2026-11-02",
-  "to": "2026-12-01"
+  "to": "2026-12-02"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
