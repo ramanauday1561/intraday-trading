@@ -480,3 +480,13 @@ the open / position in its range / distance from VWAP (all positive: momentum, n
 by 12:15 nothing clears costs. The combined model does not pay (−0.03 to −0.09R). Caution: NIFTY's move is the same
 for every stock on a day, so its real sample is ~35 TEST days, not 980 observations; and idea B (relative strength
 on NIFTY trend days) failed on 4 years. The 4-year run (`server/research.sh`) decides which features to build on.
+
+**Feature study, 4-year result (Kite 5-minute, 2022-10-10..2026-11-26, 1,018 sessions, 28 stocks, 111,663
+observations, TRAIN to 2025-03-28):** nothing clears costs.
+- Every feature's rank correlation with the move to 15:05 is within ±0.03 in TRAIN (best TEST: NIFTY's move since
+  its open, +0.05 to +0.07 from 11:15). Its TEST top-vs-bottom-fifth spread is ~0.10%, so trading it nets ≈ −0.08%
+  a trade after the ~0.126% cost — the best of 40 feature/checkpoint pairs, still a loss.
+- The combined model loses at every checkpoint (−0.024R to −0.062R a trade, CIs at or below zero).
+- The 87-day smoke run's apparent edges (NIFTY momentum, stock momentum at 10:15–11:15) did not hold over 4 years.
+**Conclusion:** with what is known during the day, the move of these 28 stocks to 15:05 is not predictable by more
+than ~0.1% — less than one round trip of charges. No new intraday strategy is built from this; nothing changed live.
