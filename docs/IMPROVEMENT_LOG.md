@@ -462,3 +462,21 @@ net), consistent with the 4-year expectation of about −0.08R net a trade given
 differences again. The `nifty` filter (off since its 4-year check) would have blocked both longs: −0.04R gross saved
 today; on 20 and 23 Nov it would have saved more, but its 4-year TEST result was a tie, so it stays off.
 **Since 20 Nov:** 9 sessions, 14 trades, −2.70R gross (−0.19R a trade). **No change.**
+
+## 2026-12-03 — Week review and a feature study (owner: "we are losing for a week, what are we missing")
+
+**Live since 20 Nov:** 9 sessions, 14 trades, −2.70R gross (−0.19R a trade). Recurring patterns: trades against the
+market's direction (20 Nov shorts on +1.7%, 23 Nov longs on −2.2%, 3 Dec longs on −0.7%), a short at the day's low
+(1 Dec), and gains given back into 15:05 (30 Nov, 2 Dec). None is a new finding: each has a 4-year test that
+moved results by ≤ 0.03R a trade. The engine's gross edge over 4 years is ~0 (+0.013R); the live week matches that.
+
+**New tool, `engine/research.py`:** instead of testing one rule at a time, it measures for every stock and session at
+10:15/11:15/12:15/13:15 ten features known at that moment and the % move to 15:05, picks each feature's direction on
+TRAIN, and checks whether its TEST top/bottom fifth clears the ~0.126% cost; then a ridge model on all features.
+
+**Smoke run on the repo's 87 sessions (Yahoo bars, TRAIN to 12 Oct):** strongest and stable in both halves: NIFTY's
+move since its open (IC +0.13 TRAIN / +0.21 TEST at 10:15; TEST net ≈ +0.10% a trade) and the stock's own move since
+the open / position in its range / distance from VWAP (all positive: momentum, not reversal), at 10:15–11:15 only;
+by 12:15 nothing clears costs. The combined model does not pay (−0.03 to −0.09R). Caution: NIFTY's move is the same
+for every stock on a day, so its real sample is ~35 TEST days, not 980 observations; and idea B (relative strength
+on NIFTY trend days) failed on 4 years. The 4-year run (`server/research.sh`) decides which features to build on.
