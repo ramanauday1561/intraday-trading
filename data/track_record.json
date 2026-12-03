@@ -791,22 +791,59 @@
     }
    ],
    "net_r": -0.2
+  },
+  {
+   "date": "2026-12-03",
+   "engine": "d0ebbca",
+   "trades": [
+    {
+     "symbol": "BAJFINANCE",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1080.7,
+     "exit": 1085.0,
+     "reason": "EOD",
+     "r_multiple": -0.212,
+     "net_r": -0.28,
+     "conviction": 74,
+     "news_bucket": "no_news",
+     "stop_distance": 20.25,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "JSWSTEEL",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:30",
+     "entry": 1307.1,
+     "exit": 1312.0,
+     "reason": "EOD",
+     "r_multiple": -0.241,
+     "net_r": -0.323,
+     "conviction": 100,
+     "news_bucket": "no_news",
+     "stop_distance": 20.29,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -0.603
   }
  ],
  "summary": {
-  "trades": 43,
-  "win_rate_pct": 44.2,
-  "avg_net_r": -0.029,
-  "total_net_r": -1.2,
-  "profit_factor": 0.83,
-  "sessions": 21,
-  "sessions_with_trades": 21,
+  "trades": 45,
+  "win_rate_pct": 42.2,
+  "avg_net_r": -0.041,
+  "total_net_r": -1.8,
+  "profit_factor": 0.77,
+  "sessions": 22,
+  "sessions_with_trades": 22,
   "net_r_ci95": [
-   -0.201,
-   0.132
+   -0.212,
+   0.112
   ],
   "from": "2026-11-02",
-  "to": "2026-12-02"
+  "to": "2026-12-03"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
