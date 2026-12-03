@@ -452,3 +452,13 @@ Replay matches the AXISBANK trade (−0.20R) and adds a SUNPHARMA short at 13:15
 **Since live matched the tested engine (20 Nov):** 8 sessions, 12 trades, −2.66R gross (−0.22R a trade; ≈ −0.30R
 net), consistent with the 4-year expectation of about −0.08R net a trade given how few trades this is.
 **No change:** the trade went with the market; no rule from today has not already been tested.
+
+## 2026-12-03 — Review: two longs on a down day, roughly flat
+
+**Live:** 19/19 checks, 2 trades, both MOMENTUM longs while NIFTY was below its open all day (25,780 open → 25,481 low
+→ 25,592 at 15:00, −0.7%): KOTAKBANK 11:00 (conviction 41) −0.19R, ONGC 13:30 (conviction 75) +0.15R gross;
+−0.04R gross (≈ −0.19R net). 40 of 57 closest candidates were shorts, blocked mostly by STRUCTURE, HAWKES, ATR_RANGE.
+**Replay (archive Yahoo bars):** a different single trade (BAJFINANCE short 10:15, −0.22R) — Yahoo/Kite bar
+differences again. The `nifty` filter (off since its 4-year check) would have blocked both longs: −0.04R gross saved
+today; on 20 and 23 Nov it would have saved more, but its 4-year TEST result was a tie, so it stays off.
+**Since 20 Nov:** 9 sessions, 14 trades, −2.70R gross (−0.19R a trade). **No change.**
