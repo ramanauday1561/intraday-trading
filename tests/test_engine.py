@@ -680,11 +680,11 @@ def test_pullback_fill_limit_entry():
     from engine.backtest import pullback_fill
     idx = pd.date_range("2026-11-02 10:20", periods=40, freq="1min", tz=IST)
     px = [100.0] * 40
-    px[12] = 99.5                                                            # dips at 10:32
     bars = pd.DataFrame({"open": px, "high": [p + 0.1 for p in px], "low": [p - 0.1 for p in px], "close": px, "volume": 1}, index=idx)
+    bars.iloc[12, bars.columns.get_loc("low")] = 99.5                        # opens at 100, dips to 99.5 at 10:32
     assert pullback_fill(True, 100.0, 2.0, bars) == (12, 99.6)               # limit 100 - 0.2*2 = 99.6, touched at 10:32
     assert pullback_fill(False, 100.0, 2.0, bars) is None                    # short limit 100.4 never touched in 30 min
-    late = bars.copy(); late.iloc[12, :4] = 100.0; late.iloc[35, late.columns.get_loc("low")] = 99.0
+    late = bars.copy(); late.iloc[12, late.columns.get_loc("low")] = 99.9; late.iloc[35, late.columns.get_loc("low")] = 99.0
     assert pullback_fill(True, 100.0, 2.0, late) is None                     # 10:55 is past the 30-minute window
     gap = bars.copy(); gap.iloc[3, gap.columns.get_loc("open")] = 99.0; gap.iloc[3, gap.columns.get_loc("low")] = 98.9
     assert pullback_fill(True, 100.0, 2.0, gap) == (3, 99.0)                 # opened through the limit: filled at the open
