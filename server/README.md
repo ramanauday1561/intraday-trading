@@ -110,3 +110,13 @@ bash /opt/intraday-orders/server/experiment.sh UNIVERSE_SET core nifty50
 The first adds 4 years of Kite bars for the other NIFTY 50 stocks (needs today's Kite login, 5-10 minutes); the second
 compares the 28-stock list with the 51-stock one (hours). Live keeps `core` unless the test passes.
 
+## 1-minute fill test
+
+```
+bash /opt/intraday-orders/server/download_1m.sh
+bash /opt/intraday-orders/server/experiment.sh FILL_MODE 5m 1m 1m_pullback
+```
+
+The first downloads 4 years of Kite 1-minute bars (needs today's Kite login; background, 20-40 minutes); start the
+second only after `tail -1 /root/download_1m.log` says `finished`. Backtest only: live trading is unchanged.
+
