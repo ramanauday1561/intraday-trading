@@ -490,3 +490,11 @@ observations, TRAIN to 2025-03-28):** nothing clears costs.
 - The 87-day smoke run's apparent edges (NIFTY momentum, stock momentum at 10:15–11:15) did not hold over 4 years.
 **Conclusion:** with what is known during the day, the move of these 28 stocks to 15:05 is not predictable by more
 than ~0.1% — less than one round trip of charges. No new intraday strategy is built from this; nothing changed live.
+
+## 2026-12-04 — Review: one POWERGRID short, small gain (no changes, owner's instruction)
+
+**Live:** 19/19 checks, 1 trade: POWERGRID short 10:15 (conviction 50) at 263.7, closed 15:05 at 262.6, +0.24R gross
+(≈ +0.17R net). NIFTY dipped to 25,457 by ~10:00 (−0.9% from its 25,678 open), rallied to 25,743 by 11:00 and closed
+25,721 (+0.2%). Replay matches exactly (+0.18R net). Candidates split 34 long / 23 short, blocked mostly by STRUCTURE,
+HAWKES, CHASE, ATR_RANGE. **Since 20 Nov:** 10 sessions, 15 trades, −2.46R gross.
+**No change**, as the owner decided on 3 Dec (keep the current engine running unchanged).
