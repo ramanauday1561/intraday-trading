@@ -498,3 +498,22 @@ than ~0.1% — less than one round trip of charges. No new intraday strategy is 
 25,721 (+0.2%). Replay matches exactly (+0.18R net). Candidates split 34 long / 23 short, blocked mostly by STRUCTURE,
 HAWKES, CHASE, ATR_RANGE. **Since 20 Nov:** 10 sessions, 15 trades, −2.46R gross.
 **No change**, as the owner decided on 3 Dec (keep the current engine running unchanged).
+
+## 2026-12-04 — 1-minute fills: experiment registered (owner chose "1-minute history" over tick recording)
+
+**Why:** every backtest so far fills and walks trades on 5-minute bars; Kite gives 4 years of 1-minute bars free.
+Two questions: (1) are the 5-minute backtests realistic about stops/targets inside a bar? (2) can a better entry
+price help — the one lever that works directly against the ~0.13% cost?
+
+**Change (backtest only, live unchanged):** `FILL_MODE` — `5m` (as always), `1m` (same entry moment, walked on
+1-minute bars), `1m_pullback` (LIMIT entry 0.2 stop-distances better than the signal price, valid 30 minutes from
+the next bar; no fill = no trade; walked on 1-minute bars). `engine.download_kite --interval minute` saves to
+`1m/`; `server/download_1m.sh` runs it on the VPS.
+
+**Test (rule fixed now), 4-year Kite history, live rules:** `FILL_MODE` 5m vs 1m vs 1m_pullback.
+- `1m` vs `5m` is a realism check, not a decision: if they differ by more than 0.02R a trade, the 1-minute result
+  becomes the reference for future tests.
+- `1m_pullback` is adopted only if its TEST and TRAIN mean net R a trade are both not worse than `1m`, and it keeps
+  at least half of `1m`'s trades. If adopted, the order server's entry changes to that limit order (a separate,
+  tested change).
+Smoke run (stand-in 1-minute bars, 4 Dec): all three modes run; numbers not meaningful.

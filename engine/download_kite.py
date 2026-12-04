@@ -24,13 +24,17 @@ def symbols():
     return [u[0] + ".NS" for u in UNIVERSE] + sorted(set(INDEX_SYMBOLS.values()) | {u[3] for u in UNIVERSE})
 
 
-def download(kc, ys, token, days, now):
+INTERVALS = {"5minute": ("5m", 100), "minute": ("1m", 60)}   # Kite's request limits: 100 / 60 days a request
+
+
+def download(kc, ys, token, days, now, interval="5minute"):
     parts, end = [], now.replace(tzinfo=None)
     start_limit = end - timedelta(days=days)
+    chunk = INTERVALS[interval][1]
     while end > start_limit:
-        start = max(start_limit, end - timedelta(days=CHUNK_DAYS))
+        start = max(start_limit, end - timedelta(days=chunk))
         try:
-            df = kc.candles(token, "5minute", start, end)
+            df = kc.candles(token, interval, start, end)
         except kitemod.KiteError as e:
             print(f"  {ys}: {start:%Y-%m-%d}..{end:%Y-%m-%d} failed: {e}", file=sys.stderr)
             break
@@ -45,6 +49,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=1500, help="calendar days back (default ~4 years)")
     ap.add_argument("--only", nargs="*", help="Yahoo-style symbols to fetch (default: universe + indices)")
+    ap.add_argument("--interval", default="5minute", choices=sorted(INTERVALS), help="5minute (default) or minute (saved under 1m/)")
     a = ap.parse_args()
     kc = kitemod.load_client()
     if not kc:
@@ -56,11 +61,12 @@ def main():
         tok = nse.get(kitemod.kite_symbol(ys))
         if tok is None:
             print(f"{ys}: no Kite instrument, skipped"); continue
-        new = download(kc, ys, tok, a.days, now)
+        new = download(kc, ys, tok, a.days, now, a.interval)
+        res = INTERVALS[a.interval][0]
         if new is None:
             print(f"{ys}: nothing returned"); continue
-        merged = archive.merge_bars(archive.load_bars(ys), new[archive.COLS])
-        archive.save_bars(ys, merged)
+        merged = archive.merge_bars(archive.load_bars(ys, res), new[archive.COLS])
+        archive.save_bars(ys, merged, res)
         days = merged.index.normalize().nunique()
         print(f"{ys}: {merged.index[0]:%Y-%m-%d} .. {merged.index[-1]:%Y-%m-%d} · {days} sessions · {len(merged):,} bars", flush=True)
     print(f"done in {time.time() - t0:.0f}s -> {archive.ROOT}")

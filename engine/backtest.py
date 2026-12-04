@@ -24,6 +24,56 @@ from . import evaluate, exits
 from .config import ENTRY_FIRST_BAR, ENTRY_LAST_BAR, COST_CAPITAL, COST_RISK_PCT, INDEX_SYMBOLS, IST, LEVERAGE, UNIVERSE
 from . import charges
 from .config import EXIT_TARGET_MODE
+
+# How trades are filled and walked (2026-12-04, docs/IMPROVEMENT_LOG.md; backtest experiments only).
+#   "5m"          = as always: entry at the next 5-minute bar's open, stop/target/breakeven checked on 5-minute bars
+#   "1m"          = same entry moment, but walked on 1-minute bars (archive 1m/, engine.download_kite --interval minute)
+#   "1m_pullback" = a LIMIT entry PULLBACK_R stop-distances better than the signal price, valid PULLBACK_MIN minutes
+#                   from the next bar; no fill, no trade. Walked on 1-minute bars from the fill.
+FILL_MODE = __import__("os").environ.get("FILL_MODE", "5m")
+PULLBACK_R, PULLBACK_MIN = 0.2, 30
+_MIN1 = {}
+
+
+def _min1_day(sym, date):
+    """One session's 1-minute bars for a stock (None when the 1-minute archive has none)."""
+    if sym not in _MIN1:
+        from . import archive
+        df = archive.load_bars(sym + ".NS", "1m")
+        _MIN1[sym] = {} if df is None else {d: g for d, g in df.groupby(df.index.date)}
+    return _MIN1[sym].get(date)
+
+
+def pullback_fill(long_, ref, sd, bars, r=PULLBACK_R, minutes=PULLBACK_MIN):
+    """(index of the fill bar, fill price) for a LIMIT at ref -/+ r*sd valid `minutes` from bars[0], or None."""
+    limit = ref - r * sd if long_ else ref + r * sd
+    t_end = bars.index[0] + pd.Timedelta(minutes=minutes)
+    for k, (ts, b) in enumerate(bars.iterrows()):
+        if ts >= t_end:
+            return None
+        if (b["low"] <= limit) if long_ else (b["high"] >= limit):
+            return k, (min(limit, b["open"]) if long_ else max(limit, b["open"]))   # gap through: the open is better
+    return None
+
+
+def bars_for_fill(sig, later5, sym, date, cut_ts):
+    """The bars simulate() walks, by FILL_MODE: 5-minute (as always), or 1-minute from the same moment."""
+    if FILL_MODE == "5m":
+        return later5
+    day = _min1_day(sym, date)
+    if day is None:
+        return None
+    later = day[day.index >= cut_ts + pd.Timedelta(minutes=5)]                  # the next 5-minute bar's start
+    if FILL_MODE == "1m" or not len(later):
+        return later
+    long_ = sig["direction"] == "LONG"
+    got = pullback_fill(long_, sig["execution"]["entry_trigger"], sig["execution"]["stop_distance"], later)
+    if got is None:
+        return None
+    k, px = got
+    bars = later.iloc[k:].copy()
+    bars.iloc[0, bars.columns.get_loc("open")] = px                              # exits.walk fills at the first open
+    return bars
 from .pipeline import _index_corr, to_json
 from .scoring import analyse_stock
 
@@ -280,7 +330,7 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
                                             "blockers": [b["code"] for b in sig["risk"]["blockers"]]}
                     if sig["direction"] == "NO_TRADE":
                         continue
-                    tr = simulate(sig, later)
+                    tr = simulate(sig, bars_for_fill(sig, later, sym, date, cut))
                     if tr:
                         tr["exits"] = exit_variants(sig, later)
                         tr.update({"date": date.isoformat(), "signal_time": cut.strftime("%H:%M"), "news_score": nws["score"],

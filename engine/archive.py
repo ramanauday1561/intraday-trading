@@ -19,16 +19,17 @@ def _safe(sym):
     return sym.replace("^", "IDX_").replace("&", "and").replace(".", "_")
 
 
-def _bars_path(sym):
-    return os.path.join(ROOT, "5m", _safe(sym) + ".csv.gz")
+def _bars_path(sym, res="5m"):
+    return os.path.join(ROOT, res, _safe(sym) + ".csv.gz")
 
 
 def _news_path(sym):
     return os.path.join(ROOT, "news", _safe(sym) + ".jsonl.gz")
 
 
-def load_bars(sym):
-    p = _bars_path(sym)
+def load_bars(sym, res="5m"):
+    """res "5m" (the archive) or "1m" (1-minute Kite history, engine.download_kite --interval minute)."""
+    p = _bars_path(sym, res)
     if not os.path.exists(p):
         return None
     df = pd.read_csv(p, index_col=0)
@@ -45,11 +46,11 @@ def merge_bars(old, new):
     return df[~df.index.duplicated(keep="last")].sort_index()
 
 
-def save_bars(sym, df):
-    os.makedirs(os.path.dirname(_bars_path(sym)), exist_ok=True)
+def save_bars(sym, df, res="5m"):
+    os.makedirs(os.path.dirname(_bars_path(sym, res)), exist_ok=True)
     out = df.copy()
     out.index = out.index.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
-    out.round(4).to_csv(_bars_path(sym), compression="gzip")
+    out.round(4).to_csv(_bars_path(sym, res), compression="gzip")
 
 
 def load_news(sym):
