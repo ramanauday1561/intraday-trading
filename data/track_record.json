@@ -828,22 +828,44 @@
     }
    ],
    "net_r": -0.603
+  },
+  {
+   "date": "2026-12-04",
+   "engine": "d6ff6cd",
+   "trades": [
+    {
+     "symbol": "POWERGRID",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 263.8,
+     "exit": 262.6,
+     "reason": "EOD",
+     "r_multiple": 0.234,
+     "net_r": 0.17,
+     "conviction": 48,
+     "news_bucket": "no_news",
+     "stop_distance": 5.12,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": 0.17
   }
  ],
  "summary": {
-  "trades": 45,
-  "win_rate_pct": 42.2,
-  "avg_net_r": -0.041,
-  "total_net_r": -1.8,
-  "profit_factor": 0.77,
-  "sessions": 22,
-  "sessions_with_trades": 22,
+  "trades": 46,
+  "win_rate_pct": 43.5,
+  "avg_net_r": -0.036,
+  "total_net_r": -1.7,
+  "profit_factor": 0.79,
+  "sessions": 23,
+  "sessions_with_trades": 23,
   "net_r_ci95": [
-   -0.212,
-   0.112
+   -0.193,
+   0.125
   ],
   "from": "2026-11-02",
-  "to": "2026-12-03"
+  "to": "2026-12-04"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
