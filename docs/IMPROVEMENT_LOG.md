@@ -544,3 +544,13 @@ history (before 3 Aug 2026) had normal trading until 15:30, so a later exit can 
 **Test (rule fixed now):** `EXIT_TIME` 15:05 vs 15:15 on the 4-year Kite history (15:15 leaves 5 minutes before
 Zerodha's 15:20 square-off). 15:15 is adopted only if its TEST and TRAIN mean net R are both not worse than 15:05;
 then the order server's EXIT_T moves to 15:15 (code change, tested and merged separately).
+
+**15:15 exit, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN):**
+
+| EXIT_TIME | TRAIN (n=632) mean [95% CI] | TEST (n=501) mean [95% CI] |
+|---|---|---|
+| 15:05 | −0.052 [−0.096, −0.009] | −0.079 [−0.131, −0.027] |
+| 15:15 | −0.051 [−0.100, −0.007] | −0.069 [−0.123, −0.016] |
+
+**Passes the rule** (TRAIN +0.001R, TEST +0.010R). Branch `exit-1515` moves the exit walker, the order server's
+EXIT_T and the app labels to 15:15 — **pending the owner's approval to merge** (it changes the live order server).

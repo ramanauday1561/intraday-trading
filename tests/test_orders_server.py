@@ -172,7 +172,7 @@ def test_refused_stop_order_closes_the_trade(eng):
 
 def test_exit_time_closes_everything_and_no_late_entries(eng):
     t = enter(eng)
-    eng.c["now"] = DAY.replace(hour=15, minute=5)
+    eng.c["now"] = DAY.replace(hour=15, minute=15)
     eng.tick()
     assert t["status"] == "exiting" and t["why"] == "exit time"
     with pytest.raises(ValueError, match="14:45"):

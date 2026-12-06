@@ -174,7 +174,7 @@ def analyse_stock(c):
         blockers.append({"code": "SESSION_" + phase, "message": {
             "MORATORIUM": "Opening window: no entries until the 10:00 bar completes (first signals from the 10:10 refresh), the window the backtests test.",
             "PRE_OPEN": "Pre-open call auction in progress; first signals from the 10:10 IST refresh.",
-            "LATE": "No fresh entries after the 14:30 bar (the backtests' last checkpoint); open trades run to 15:05.", "CLOSED": "Market closed; showing the last completed session."}[phase]})
+            "LATE": "No fresh entries after the 14:30 bar (the backtests' last checkpoint); open trades run to 15:15.", "CLOSED": "Market closed; showing the last completed session."}[phase]})
     if turnover_cr < MIN_TURNOVER_CR:
         blockers.append({"code": "LIQUIDITY", "message": f"Avg turnover Rs {turnover_cr:.0f} cr below the Rs {MIN_TURNOVER_CR:.0f} cr F&O criterion."})
     target_dist = (2.0 if ATR_RANGE_MODE == "rr2" else rr) * stop_dist
@@ -183,7 +183,7 @@ def analyse_stock(c):
     if direction != "NO_TRADE" and ENTRY_FILTERS:
         bar = today.index[-1]
         if "late" in ENTRY_FILTERS and phase == "ACTIVE" and (bar.hour, bar.minute) > LATE_LAST_BAR:
-            blockers.append({"code": "LATE_ENTRY", "message": f"No new entries after the {LATE_LAST_BAR[0]:02d}:{LATE_LAST_BAR[1]:02d} bar: too little time left to reach the target before 15:05."})
+            blockers.append({"code": "LATE_ENTRY", "message": f"No new entries after the {LATE_LAST_BAR[0]:02d}:{LATE_LAST_BAR[1]:02d} bar: too little time left to reach the target before 15:15."})
         day_hi, day_lo = float(today["high"].max()), float(today["low"].min())
         moved = (day_hi - ltp if direction == "SHORT" else ltp - day_lo) / atr_d if atr_d else 0.0
         if "chase" in ENTRY_FILTERS and moved > CHASE_MAX_ATR:

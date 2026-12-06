@@ -13,8 +13,8 @@ journal (today_log.json). For each NEW journal entry made in the last few minute
      fill), so the stop holds even if this server goes down;
   4. watches the price every 2 seconds: at the target (rr x the stop distance) it closes; once the price has moved
      the breakeven distance in favour it moves the stop order to the entry price; at EXIT_T it closes everything.
-     Stocks stop trading normally at 15:15 (the closing auction, since 3 Aug 2026), so EXIT_T is 15:05, not the
-     paper record's 15:15.
+     From 7 Dec 2026 F&O stocks trade normally until 15:30 and Zerodha squares off intraday positions at 15:20, so
+     EXIT_T is 15:15 (it was 15:05 while the closing auction began at 15:15; 15:15 passed its 4-year test).
 Each journal entry is tried once, also when it is refused. Hard limits live on this server only
 (/etc/intraday-orders.env): the capital (INTRADAY_CAPITAL plus every earlier day's net result since
 INTRADAY_CAPITAL_FROM, fixed for the day), the risk a trade and INTRADAY_MAX_LOSS_DAY: when today's realised plus open
@@ -51,7 +51,7 @@ from engine import charges as zcharges, shared_session  # noqa: E402
 IST = ZoneInfo("Asia/Kolkata")
 API = "https://api.kite.trade"
 TAG = "intraday"
-OPEN_T, LAST_ENTRY_T, EXIT_T = "09:15", "14:45", "15:05"
+OPEN_T, LAST_ENTRY_T, EXIT_T = "09:15", "14:45", "15:15"
 ENTRY_TRIES, ENTRY_WAIT, EXIT_WAIT, SL_WAIT = 3, 10, 5, 10       # re-prices; seconds between them
 THROUGH = 0.001                 # a "now" limit order is priced this far through the best price (0.1%)
 SL_GAP = 0.003                  # the stop order's limit is this far beyond its trigger

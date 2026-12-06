@@ -194,7 +194,7 @@ async function getJSON(name) {
   if (name === "today_log" && state.src === "vps") { const v = await srvData(name); if (v) return v; }
   try { const r = await fetch(`data/${name}.json?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; }
 }
-const STATE_LABEL = { OPEN: "Open", TARGET: "Target hit", STOPPED: "Stopped out", BREAKEVEN: "Breakeven exit", CLOSED_1515: "Closed 15:05", PENDING: "Waiting for entry", NO_DATA: "No data" };
+const STATE_LABEL = { OPEN: "Open", TARGET: "Target hit", STOPPED: "Stopped out", BREAKEVEN: "Breakeven exit", CLOSED_1515: "Day-end close", PENDING: "Waiting for entry", NO_DATA: "No data" };
 
 // Where the price sits on the trade's path: stop-loss (-1R) on the left, entry, the breakeven trigger
 // (+1R) and the target (+rr R) on the right. Works the same for longs and shorts because it is in R.
@@ -208,7 +208,7 @@ function tradeBar(e, st) {
   if (st.state === "TARGET") note = "Target reached.";
   else if (st.state === "STOPPED") note = "Stop-loss hit.";
   else if (st.state === "BREAKEVEN") note = "Came back to entry after +1R: closed at breakeven.";
-  else if (st.state === "CLOSED_1515") note = `Closed at 15:05 at ${sgn(st.r, 2)}R.`;
+  else if (st.state === "CLOSED_1515") note = `Closed at ${st.at || "day end"} at ${sgn(st.r, 2)}R.`;
   else if (st.r < 0) note = `${Math.round(-st.r * 100)}% of the way to the stop-loss.`;
   else if (be != null && st.r < be && !moved) note = `${Math.round((st.r / be) * 100)}% of the way to the breakeven trigger (then the stop moves to entry).`;
   else note = `${Math.round((st.r / rr) * 100)}% of the way to the target${moved ? "; stop is now at entry" : ""}.`;
@@ -247,7 +247,7 @@ function replayLog(R, date) {
     return { symbol: t.symbol, direction: t.direction, setup: t.setup, signal_time: t.signal_time, conviction: t.conviction, stop_distance: sd, rr: 2,
       breakeven_after_r: 1, size_mult: t.size_mult, option_idea: null, contradiction: null,
       status: { state: REASON[t.reason] || t.reason, fill: t.entry, stop: sd ? t.entry - sgn * sd : null, target: sd ? t.entry + sgn * 2 * sd : null,
-        price: t.exit, at: t.reason === "EOD" ? "15:05" : "", r: t.r_multiple } };
+        price: t.exit, at: t.reason === "EOD" ? (t.exit_time || "day end") : "", r: t.r_multiple } };
   });
   return { date, mode: "replay", entries, summary: { signals: entries.length, open: 0 } };
 }
@@ -313,7 +313,7 @@ function journalView(L, isLive, replay) {
       h("div", { class: "stats" }, stat("hash", "Trades", D.taken), stat("check", "Booked", signedRupees(D.booked), cls(D.booked)),
         stat("clock", "Open", signedRupees(D.open), cls(D.open)))),
     dayFacts(L, replay),
-    tip("Each signal is taken at the next 5-minute open with the suggested size (max 5× margin), follows its stop, breakeven and target, and closes by 15:05. Costs included. Account size in settings."),
+    tip("Each signal is taken at the next 5-minute open with the suggested size (max 5× margin), follows its stop, breakeven and target, and closes by 15:15 (15:05 before 7 Dec 2026). Costs included. Account size in settings."),
     ...(L.entries.length ? L.entries.map((e) => tradeCard(e, isLive))
       : [h("div", { class: "empty" }, ico("clock"), h("div", { class: "big" }, "No trades"), isLive ? "Signals 10:05–14:40" : null)]),
   ];
