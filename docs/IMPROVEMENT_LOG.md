@@ -517,3 +517,18 @@ the next bar; no fill = no trade; walked on 1-minute bars). `engine.download_kit
   at least half of `1m`'s trades. If adopted, the order server's entry changes to that limit order (a separate,
   tested change).
 Smoke run (stand-in 1-minute bars, 4 Dec): all three modes run; numbers not meaningful.
+
+**1-minute fills, 4-year result (Kite, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN):**
+
+| FILL_MODE | TRAIN n, mean [95% CI] | TEST n, mean [95% CI] |
+|---|---|---|
+| 5m | 632, −0.052 [−0.096, −0.009] | 501, −0.079 [−0.131, −0.027] |
+| 1m | 632, −0.052 [−0.096, −0.009] | 501, −0.079 [−0.131, −0.027] |
+| 1m_pullback | 237, −0.073 [−0.148, +0.001] | 181, −0.130 [−0.205, −0.059] |
+
+**Realism check passed:** walking trades on 1-minute bars gives the same result as on 5-minute bars (same trades,
+same mean to the third decimal): exits happen at fixed levels (stop, target, 15:05 open), so bar size barely
+matters. The 5-minute backtests are not the problem.
+**Pullback limit entry fails:** it fills only 37% of trades, and the ones it fills lose more (TRAIN −0.073 vs
+−0.052, TEST −0.130 vs −0.079): the limit fills mostly when price is moving against the signal (adverse
+selection). Not adopted; live entry unchanged.
