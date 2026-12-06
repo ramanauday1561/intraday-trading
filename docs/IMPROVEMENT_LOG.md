@@ -532,3 +532,15 @@ matters. The 5-minute backtests are not the problem.
 **Pullback limit entry fails:** it fills only 37% of trades, and the ones it fills lose more (TRAIN −0.073 vs
 −0.052, TEST −0.130 vs −0.079): the limit fills mostly when price is moving against the signal (adverse
 selection). Not adopted; live entry unchanged.
+
+## 2026-12-06 — New session timings from 7 Dec 2026; later-exit experiment registered
+
+**Change (SEBI, per Zerodha's notice):** F&O-enabled stocks trade normally until 15:30 (was 15:15); closing auction
+15:30–15:40; Zerodha squares off intraday positions at 15:20 (was 15:05 for F&O stocks).
+**Impact on the app:** none required. The order server exits everything at 15:05, the last entry is 14:45 and the
+engine's last checkpoint is 14:30 — all still inside the session and before Zerodha's 15:20 square-off.
+**Opportunity (test first):** the 15:05 exit was chosen only because the auction began at 15:15. Most of the 4-year
+history (before 3 Aug 2026) had normal trading until 15:30, so a later exit can be tested.
+**Test (rule fixed now):** `EXIT_TIME` 15:05 vs 15:15 on the 4-year Kite history (15:15 leaves 5 minutes before
+Zerodha's 15:20 square-off). 15:15 is adopted only if its TEST and TRAIN mean net R are both not worse than 15:05;
+then the order server's EXIT_T moves to 15:15 (code change, tested and merged separately).
