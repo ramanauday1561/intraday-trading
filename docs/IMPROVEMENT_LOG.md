@@ -544,3 +544,12 @@ history (before 3 Aug 2026) had normal trading until 15:30, so a later exit can 
 **Test (rule fixed now):** `EXIT_TIME` 15:05 vs 15:15 on the 4-year Kite history (15:15 leaves 5 minutes before
 Zerodha's 15:20 square-off). 15:15 is adopted only if its TEST and TRAIN mean net R are both not worse than 15:05;
 then the order server's EXIT_T moves to 15:15 (code change, tested and merged separately).
+
+## 2026-12-07 — Review: first day of the new timings, no trades
+
+**Live:** 19/19 checks, 0 signals. NIFTY drifted up (25,727 open → 25,816 at 15:00 → 25,846 at 15:25, +0.5%); 42 of
+57 closest candidates were longs, blocked mostly by STRUCTURE 43, HAWKES 41, CHASE 39. Trading ran normally to 15:30
+(first day of the new F&O timings); the order server still exits at 15:05 (the 15:15 change awaits the owner's go-ahead).
+**Replay (archive Yahoo bars):** 2 shorts (KOTAKBANK +0.26R, HAL −0.36R): −0.125R net a trade at 15:05, −0.165R at
+15:15 — live (Kite bars) took neither. One day; the 4-year test decides the exit.
+**Since 20 Nov:** 11 sessions, 15 trades, −2.46R gross. **No change.**
