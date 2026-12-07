@@ -850,22 +850,59 @@
     }
    ],
    "net_r": 0.17
+  },
+  {
+   "date": "2026-12-07",
+   "engine": "547d7ea",
+   "trades": [
+    {
+     "symbol": "KOTAKBANK",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:45",
+     "entry": 522.4,
+     "exit": 520.25,
+     "reason": "EOD",
+     "r_multiple": 0.258,
+     "net_r": 0.179,
+     "conviction": 70,
+     "news_bucket": "no_news",
+     "stop_distance": 8.34,
+     "size_mult": 1.0
+    },
+    {
+     "symbol": "HAL",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "13:30",
+     "entry": 5420.5,
+     "exit": 5452.0,
+     "reason": "EOD",
+     "r_multiple": -0.349,
+     "net_r": -0.425,
+     "conviction": 83,
+     "news_bucket": "no_news",
+     "stop_distance": 90.13,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -0.246
   }
  ],
  "summary": {
-  "trades": 46,
-  "win_rate_pct": 43.5,
-  "avg_net_r": -0.036,
-  "total_net_r": -1.7,
-  "profit_factor": 0.79,
-  "sessions": 23,
-  "sessions_with_trades": 23,
+  "trades": 48,
+  "win_rate_pct": 43.8,
+  "avg_net_r": -0.04,
+  "total_net_r": -1.9,
+  "profit_factor": 0.77,
+  "sessions": 24,
+  "sessions_with_trades": 24,
   "net_r_ci95": [
-   -0.193,
-   0.125
+   -0.195,
+   0.111
   ],
   "from": "2026-11-02",
-  "to": "2026-12-04"
+  "to": "2026-12-07"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
