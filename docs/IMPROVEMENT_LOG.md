@@ -545,6 +545,15 @@ history (before 3 Aug 2026) had normal trading until 15:30, so a later exit can 
 Zerodha's 15:20 square-off). 15:15 is adopted only if its TEST and TRAIN mean net R are both not worse than 15:05;
 then the order server's EXIT_T moves to 15:15 (code change, tested and merged separately).
 
+**15:15 exit, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN):**
+
+| EXIT_TIME | TRAIN (n=632) mean [95% CI] | TEST (n=501) mean [95% CI] |
+|---|---|---|
+| 15:05 | −0.052 [−0.096, −0.009] | −0.079 [−0.131, −0.027] |
+| 15:15 | −0.051 [−0.100, −0.007] | −0.069 [−0.123, −0.016] |
+
+**Passes the rule** (TRAIN +0.001R, TEST +0.010R). **Adopted 7 Dec on the owner's go-ahead:** the exit walker, the
+order server's EXIT_T and the app labels move to 15:15 (live from the next VPS update).
 ## 2026-12-07 — Review: first day of the new timings, no trades
 
 **Live:** 19/19 checks, 0 signals. NIFTY drifted up (25,727 open → 25,816 at 15:00 → 25,846 at 15:25, +0.5%); 42 of

@@ -4,7 +4,7 @@ python -m engine.backtest [--date YYYY-MM-DD] [--no-news-fetch]
 
 At each 15-min checkpoint (10:00-14:30 IST) the engine sees only bars up to that moment and only
 headlines published BEFORE that moment (Google News RSS items carry their own pubDate). Entry is the
-next bar's open; stop/target are walked bar by bar (stop wins ties); open trades exit at 15:05 (exits.EXIT_HHMM).
+next bar's open; stop/target are walked bar by bar (stop wins ties); open trades exit at 15:15 (exits.EXIT_HHMM).
 Each stock takes at most one trade per day. Two variants run on identical data: WITH news and
 WITHOUT news, so the contribution of the fundamental pillar is measurable."""
 import argparse
@@ -370,7 +370,7 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
         "Sentiment uses a finance lexicon (not FinBERT) unless USE_FINBERT=1. Earnings surprise is a headline beat/miss proxy.",
         "NSE derivatives (GEX, OI, IV skew) and pre-open depth are not replayable; those inputs are omitted.",
         "5-minute run: Yahoo serves ~60 sessions plus whatever the daily archive job has saved since. Hourly run: ~2 years but coarse bars (stop/target ordering inside an hour is unknowable; stops win ties), weaker order-flow signals, and thin old headlines. Treat avg R +/- its standard error, not the P&L, as the evidence.",
-        "Entry = next 5-min bar open; stop wins ties inside a bar; exit by 15:05; Zerodha intraday charges (brokerage, STT, exchange, SEBI, GST, stamp) + 0.01%% slippage a side at Rs %.0f / %.0f%% risk sizing; max one trade per stock per day." % (COST_CAPITAL, COST_RISK_PCT),
+        "Entry = next 5-min bar open; stop wins ties inside a bar; exit by 15:15; Zerodha intraday charges (brokerage, STT, exchange, SEBI, GST, stamp) + 0.01%% slippage a side at Rs %.0f / %.0f%% risk sizing; max one trade per stock per day." % (COST_CAPITAL, COST_RISK_PCT),
         "avg R is BEFORE costs; avg net R and all P&L figures include them. Walk-forward: filters are chosen on the first 60% of sessions and judged once on the last 40%; every config tried is listed (multiple-testing disclosure). EDGE_SUPPORTED requires the 95% session-bootstrap CI of net R to exclude zero.",
         "P&L is shown at 1%%, 5%% (app default) and 50%% risk per trade; all are capped at %dx notional, and 50%% is for comparison only." % LEVERAGE]
     return res

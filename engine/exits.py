@@ -3,9 +3,10 @@ the app shows are exactly the rules that were tested."""
 
 import os as _os
 
-# Flat at 15:05, as the VPS order server does (stocks enter the closing auction at 15:15). EXIT_TIME (HH:MM) overrides
-# it for backtest experiments only (2026-11-30, docs/IMPROVEMENT_LOG.md); the order server keeps its own 15:05.
-EXIT_HHMM = tuple(int(x) for x in _os.environ.get("EXIT_TIME", "15:05").split(":"))
+# Flat at 15:15, as the VPS order server does (from 7 Dec 2026 F&O stocks trade normally until 15:30 and Zerodha squares
+# off intraday positions at 15:20; 15:15 passed its 4-year test on 6 Dec, docs/IMPROVEMENT_LOG.md). Before, 15:05.
+# EXIT_TIME (HH:MM) overrides it for backtest experiments only.
+EXIT_HHMM = tuple(int(x) for x in _os.environ.get("EXIT_TIME", "15:15").split(":"))
 
 
 def walk(long_, bars, sd, rr=None, breakeven_r=None, exit_hhmm=EXIT_HHMM):

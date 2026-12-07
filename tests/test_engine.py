@@ -572,7 +572,7 @@ def test_zerodha_intraday_charges():
 def test_simulate_without_target_holds_to_the_time_exit(monkeypatch):
     import pandas as pd
     from engine import backtest
-    idx = pd.date_range("2026-11-16 10:05", "2026-11-16 15:10", freq="5min", tz="Asia/Kolkata")
+    idx = pd.date_range("2026-11-16 10:05", "2026-11-16 15:25", freq="5min", tz="Asia/Kolkata")
     up = [100 + 0.2 * i for i in range(len(idx))]                       # steady rise, would pass a 2R target
     bars = pd.DataFrame({"open": up, "high": [x + 0.1 for x in up], "low": [x - 0.1 for x in up], "close": up, "volume": 1}, index=idx)
     sig = {"symbol": "X", "direction": "LONG", "setup": "MOMENTUM", "conviction": 50, "composite": 0.5, "regime": "TRENDING",
@@ -580,7 +580,7 @@ def test_simulate_without_target_holds_to_the_time_exit(monkeypatch):
     assert backtest.simulate(sig, bars)["reason"] == "TARGET"
     monkeypatch.setattr(backtest, "EXIT_TARGET_MODE", "none")
     t = backtest.simulate(sig, bars)
-    assert t["reason"] == "EOD" and t["target"] is None and t["exit_time"] == "15:05" and t["r_multiple"] > 2
+    assert t["reason"] == "EOD" and t["target"] is None and t["exit_time"] == "15:15" and t["r_multiple"] > 2
 
 
 def _blocker_codes(now, filters, monkeypatch):
