@@ -14,6 +14,8 @@ Adopted 7 Dec 2026 (owner's palette), with the "Market Arena" layout.
 **Contrast (WCAG AA ≥ 4.5:1):** text on sand 8.9, on cards 11.5; soft text 5.1 / 6.5; gain 5.1 / 6.5; loss 4.7 / 6.1;
 warning 5.0 / 6.4; dark on yellow 7.0; light `#F3EAD8` on olive 6.9 and on the status strip 7.9.
 
+**Bottom bar:** a floating rounded pill (`#3A4018`, 76px tall, 12px in from each side, 10px above the bottom plus the phone's safe area, max 560px wide, soft shadow). It stays fixed while the page scrolls; pages leave room under their last item. Inactive icons and labels are cream (9.1:1); the active tab is a 20% yellow pill with a `#FFC23D` icon and label (4.65:1). The stock sheet covers the bar while open. Grids use `minmax(0,1fr)` so nothing pushes the page wider than a 320px screen.
+
 **Layout:** five bottom tabs — Arena (NIFTY chart, checkpoints, board, trades), Log (days and trades), Stocks (Active / Long / Short / All), Treasury
 (the order server's money, with the capital chart), Seasons (Record / Tests). Settings and refresh stay top right.
 
