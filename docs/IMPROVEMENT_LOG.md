@@ -552,5 +552,13 @@ then the order server's EXIT_T moves to 15:15 (code change, tested and merged se
 | 15:05 | −0.052 [−0.096, −0.009] | −0.079 [−0.131, −0.027] |
 | 15:15 | −0.051 [−0.100, −0.007] | −0.069 [−0.123, −0.016] |
 
-**Passes the rule** (TRAIN +0.001R, TEST +0.010R). Branch `exit-1515` moves the exit walker, the order server's
-EXIT_T and the app labels to 15:15 — **pending the owner's approval to merge** (it changes the live order server).
+**Passes the rule** (TRAIN +0.001R, TEST +0.010R). **Adopted 7 Dec on the owner's go-ahead:** the exit walker, the
+order server's EXIT_T and the app labels move to 15:15 (live from the next VPS update).
+## 2026-12-07 — Review: first day of the new timings, no trades
+
+**Live:** 19/19 checks, 0 signals. NIFTY drifted up (25,727 open → 25,816 at 15:00 → 25,846 at 15:25, +0.5%); 42 of
+57 closest candidates were longs, blocked mostly by STRUCTURE 43, HAWKES 41, CHASE 39. Trading ran normally to 15:30
+(first day of the new F&O timings); the order server still exits at 15:05 (the 15:15 change awaits the owner's go-ahead).
+**Replay (archive Yahoo bars):** 2 shorts (KOTAKBANK +0.26R, HAL −0.36R): −0.125R net a trade at 15:05, −0.165R at
+15:15 — live (Kite bars) took neither. One day; the 4-year test decides the exit.
+**Since 20 Nov:** 11 sessions, 15 trades, −2.46R gross. **No change.**
