@@ -1,19 +1,24 @@
 # Design rule — colour (60 · 30 · 10)
 
-| Share | Colour | Hex (reference) | Used for |
+Adopted 7 Dec 2026 (owner's palette), with the "Market Arena" layout.
+
+| Share | Colour | Hex | Used for |
 |---|---|---|---|
-| **60%** | **Sage Stone** | `#A9B8A3` | Everything the eye rests on, in dark sage shades: page background (`#171D18`), cards and tiles (`#212922`, `#2C362D`), dividers and borders (`#455446`), the iPhone status bar / PWA theme colour. Primary text is a sage-tinted white (`#F1F5EF`). |
-| **30%** | **Terracotta Clay** | `#C4673F` (borders, tints) · `#E0896A` (text) | Secondary information: muted text, labels, section headings, inactive chips, info banners, tags. The lighter tone is used for text so it stays readable on dark sage. |
-| **10%** | **Cobalt Spark** | `#5B8CFF` (text, borders) · `#2F5FE0` (button fill) | The accent, used sparingly: primary buttons (white on cobalt), the active tab/day chip, links and "How", the logo, focus rings, the breakeven tick on trade bars, highlighted chips. |
+| **60%** | **Desert Sand** | `#EDC9AF` | The page background and the 3D ground. Cards are a lighter `#F7E8D8`, input boxes and inner tiles `#FBF3EA`. |
+| **30%** | **Olive Drab** | `#4B5320` | The bottom tab bar and the top status-bar strip (`#434A1C`), headings, text (`#2B2F14`, softer text `#57532F`), faint olive borders, meters. |
+| **10%** | **Signal Yellow** | `#F9A900` | Accents only: the active tab, filled main buttons, the selected chip, today's / traded items in 3D, highlighted facts. **Never text on sand** (1.3:1); text on yellow is dark `#2B2F14` (7.0:1). |
 
-**Functional exceptions (not part of the 60-30-10):** profit/long green `#4BD58C`, loss/short pink-red `#FF6B88`,
-warning amber `#F5C542`. The loss colour is pink-red (not orange-red) so it is never confused with terracotta text,
-and money values always carry a + or − sign. Cobalt never means profit, loss or warning.
+**Functional exceptions (not part of the 60-30-10):** gain / long deep olive-green `#355B23`, loss / short muted rust
+`#94392A`, warning ochre `#734B00` (text). Money values always carry a + or − sign, so colour is never the only cue.
 
-**Rules of thumb**
-- New surfaces use the sage shades; never introduce a new background colour.
-- Secondary text is always `--mu` (light terracotta); do not invent new greys.
-- If more than one or two things on a screen are cobalt, it is no longer an accent — pick the most important one.
-- All text pairs meet WCAG AA (≥ 4.5:1): terracotta text 4.8–5.7:1, cobalt 5.4:1, white on cobalt buttons 5.5:1, loss red 5.5:1.
+**Contrast (WCAG AA ≥ 4.5:1):** text on sand 8.9, on cards 11.5; soft text 5.1 / 6.5; gain 5.1 / 6.5; loss 4.7 / 6.1;
+warning 5.0 / 6.4; dark on yellow 7.0; light `#F3EAD8` on olive 6.9 and on the status strip 7.9.
+
+**Layout:** five bottom tabs — Arena (3D board), Log (days and trades), Stocks (Active / Long / Short / All), Treasury
+(the order server's money, with a 3D capital tower), Seasons (Record / Tests). Settings and refresh stay top right.
+
+**3D (Three.js r160, `assets/vendor/`):** one shared WebGL canvas, redrawn only when data changes (no animation loop),
+rebuilt if iOS drops the context; numbers stay in HTML on top of the scene. Without WebGL or with "reduce motion"
+the 3D views fall back to flat lists.
 
 All colours are CSS variables in `assets/styles.css` (`:root`); the app and the Kite page use only those variables.

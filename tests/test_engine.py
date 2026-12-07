@@ -688,3 +688,12 @@ def test_pullback_fill_limit_entry():
     assert pullback_fill(True, 100.0, 2.0, late) is None                     # 10:55 is past the 30-minute window
     gap = bars.copy(); gap.iloc[3, gap.columns.get_loc("open")] = 99.0; gap.iloc[3, gap.columns.get_loc("low")] = 98.9
     assert pullback_fill(True, 100.0, 2.0, gap) == (3, 99.0)                 # opened through the limit: filled at the open
+
+
+def test_macro_carries_niftys_intraday_path():
+    from datetime import datetime as dt
+    from engine.pipeline import build
+    m = build(now=dt(2025, 1, 6, 11, 30, tzinfo=IST), force_demo=True)["macro"]["nifty"]
+    assert m["open"] > 0 and len(m["path"]) >= 3
+    assert all(len(p) == 2 and len(p[0]) == 5 and p[0][2] == ":" for p in m["path"])
+    assert abs(m["path"][-1][1] - m["ltp"]) <= 0.06

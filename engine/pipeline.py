@@ -215,7 +215,10 @@ def build(now=None, force_demo=False, capital=100000.0, risk_pct=DEFAULT_RISK_PC
     signals.sort(key=lambda s: (s["direction"] == "NO_TRADE", -abs(s["composite"])))  # strongest first (day rules use this order)
     bank_t = idx_data.get("^NSEBANK")
     regime = detect_regime(vix, ind.adx(nd), None if SCORING_INPUTS == "tested" else index_gex, corr, False)
-    macro = {"nifty": {"ltp": round(float(nt["close"].iloc[-1]), 2), "chg_pct": round(nifty_chg, 2)},
+    nt_ist = nt.tz_convert(IST) if nt.index.tz is not None else nt
+    macro = {"nifty": {"ltp": round(float(nt["close"].iloc[-1]), 2), "chg_pct": round(nifty_chg, 2),
+                       "open": round(float(nt["open"].iloc[0]), 2),   # today's 5-minute path, for the app's Arena view
+                       "path": [[ts.strftime("%H:%M"), round(float(c), 1)] for ts, c in nt_ist["close"].items()]},
              "banknifty": {"ltp": round(float(bank_t[0]["close"].iloc[-1]), 2),
                            "chg_pct": round(_chg(bank_t[0], float(bank_t[2]["close"].iloc[-1])), 2)} if bank_t else None,
              "india_vix": round(vix, 2), "vix_chg_pct": round(vix_chg, 2),
