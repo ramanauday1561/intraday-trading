@@ -697,3 +697,14 @@ def test_macro_carries_niftys_intraday_path():
     assert m["open"] > 0 and len(m["path"]) >= 3
     assert all(len(p) == 2 and len(p[0]) == 5 and p[0][2] == ":" for p in m["path"])
     assert abs(m["path"][-1][1] - m["ltp"]) <= 0.06
+
+
+def test_signals_carry_todays_bars_for_the_chart():
+    from datetime import datetime as dt
+    from engine.pipeline import build
+    p = build(now=dt(2025, 1, 6, 11, 30, tzinfo=IST), force_demo=True)
+    for s in p["signals"]:
+        b = s["bars"]
+        assert len(b) >= 3 and all(len(x) == 5 and x[0][2] == ":" for x in b)
+        assert all(x[2] >= max(x[1], x[4]) - 1e-9 and x[3] <= min(x[1], x[4]) + 1e-9 for x in b)   # high >= open/close >= low
+        assert abs(b[-1][4] - s["price"]["ltp"]) < 0.01

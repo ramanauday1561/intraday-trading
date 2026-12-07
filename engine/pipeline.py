@@ -85,6 +85,15 @@ def _load_live(now, kc=None, source=None):
     return i5, d1
 
 
+def compact_bars(df):
+    """Today's 5-minute bars as [["HH:MM" IST, open, high, low, close], ...] (small enough for every stock)."""
+    if df is None or not len(df):
+        return []
+    x = df.tz_convert(IST) if df.index.tz is not None else df
+    return [[ts.strftime("%H:%M"), round(float(r.open), 2), round(float(r.high), 2), round(float(r.low), 2), round(float(r.close), 2)]
+            for ts, r in x[["open", "high", "low", "close"]].iterrows()]
+
+
 def build(now=None, force_demo=False, capital=100000.0, risk_pct=DEFAULT_RISK_PCT, return_bars=False):
     now = (now or datetime.now(IST)).astimezone(IST)
     fallbacks = []
@@ -209,7 +218,9 @@ def build(now=None, force_demo=False, capital=100000.0, risk_pct=DEFAULT_RISK_PC
                "nifty_chg": nifty_chg, "sector_chg": sec_chg, "news": news, "options": opt, "fut_oi_chg_pct": fut,
                "capital": capital, "risk_pct": risk_pct}
         try:
-            signals.append(analyse_stock(ctx))
+            sig = analyse_stock(ctx)
+            sig["bars"] = compact_bars(m["today"])   # today's 5-minute candles, for the app's chart in the stock sheet
+            signals.append(sig)
         except Exception as e:  # noqa: BLE001 - one bad ticker must not sink the run
             print(f"{sym}: analysis failed: {e!r}", file=sys.stderr)
     signals.sort(key=lambda s: (s["direction"] == "NO_TRADE", -abs(s["composite"])))  # strongest first (day rules use this order)

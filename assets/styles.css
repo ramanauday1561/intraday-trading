@@ -130,7 +130,7 @@ a{color:var(--link)}
   border-radius:14px;padding:7px 4px;min-height:48px;cursor:pointer}
 .tab .ico{width:21px;height:21px}
 .tab.on{background:var(--yellow);color:var(--on-accent)}
-/* ---- Arena (3D board) ---- */
+/* ---- Arena ---- */
 .hudgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .hudcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}
 .hudcard .k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
@@ -142,13 +142,32 @@ a{color:var(--link)}
 .gate.sig{background:var(--yellow);box-shadow:0 0 0 2px rgba(138,90,0,.30)}
 .gate.late{background:repeating-linear-gradient(135deg,rgba(75,83,32,.20) 0 3px,transparent 3px 6px)}
 .gate.late.done{background:repeating-linear-gradient(135deg,rgba(75,83,32,.45) 0 3px,transparent 3px 6px)}
-.arena-stage{position:relative;height:min(58vh,520px);min-height:340px;border-radius:20px;overflow:hidden;background:var(--sand);border:1px solid var(--line);box-shadow:var(--shadow);touch-action:pan-y}
-.arena-stage canvas{display:block;width:100%;height:100%}
-.arena-labels{position:absolute;inset:0;pointer-events:none}
-.alabel{position:absolute;transform:translate(-50%,-100%);font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(251,243,234,.95);
-  border:1px solid var(--line);color:var(--tx);white-space:nowrap;box-shadow:0 2px 6px rgba(75,83,32,.15)}
-.alabel.hot{background:var(--yellow);border-color:transparent;color:var(--on-accent)}
-.alabel.quiet{background:transparent;border:none;box-shadow:none;color:var(--mu);font-weight:700}
-.stage-note{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mu);background:rgba(251,243,234,.85);border-radius:999px;padding:3px 9px}
-.stage-fallback{display:grid;gap:6px;padding:12px}
-.tower{height:min(34vh,300px);min-height:220px}
+/* ---- Charts (TradingView Lightweight Charts) ---- */
+.chartbox{position:relative;height:220px;margin:10px -4px -4px}
+.chartbox.tall{height:300px}
+/* ---- Arena board: diverging bars, shorts left (rust), longs right (olive) ---- */
+.heat{display:grid;gap:6px;margin-top:10px}
+.hrow{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:6px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.hl,.hr{position:relative;height:26px}
+.hl i,.hr i{position:absolute;top:3px;bottom:3px;border-radius:8px}
+.hl i{right:0;background:linear-gradient(90deg,rgba(148,57,42,.22),var(--dn))}.hr i{left:0;background:linear-gradient(90deg,var(--up),rgba(53,91,35,.22))}
+.hrow .sym{text-align:center;font-weight:800;font-size:12px;padding:3px 0;border-radius:999px}
+.hrow.hot .sym{background:var(--yellow);color:var(--on-accent)}
+.hrow .why{position:absolute;top:5px;font-size:10.5px;color:var(--mu);white-space:nowrap}
+.hl .why{left:2px}.hr .why{right:2px}
+.axis{display:grid;grid-template-columns:1fr 84px 1fr;font-size:10.5px;color:var(--mu);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.axis span:last-child{text-align:right}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);
+  padding:9px 0 3px;margin-top:6px;cursor:pointer;text-align:left}
+.hudcard .k .ico{width:14px;height:14px}
+/* ---- Motion: content rises in gently; skeletons while loading; off with "reduce motion" ---- */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.list>*{animation:rise .24s ease-out both}
+.list>*:nth-child(2){animation-delay:.03s}.list>*:nth-child(3){animation-delay:.06s}.list>*:nth-child(4){animation-delay:.09s}
+@keyframes shimmer{from{background-position:-200px 0}to{background-position:calc(200px + 100%) 0}}
+.skel-wrap{display:grid;gap:10px}
+.skel{height:84px;border-radius:16px;background:linear-gradient(90deg,var(--card) 0,var(--input) 50%,var(--card) 100%) no-repeat;background-size:200px 100%;
+  background-color:var(--card);animation:shimmer 1.2s linear infinite;border:1px solid var(--line)}
+.skel.tall{height:150px}
+.sheet{will-change:transform}
+@media (prefers-reduced-motion:reduce){.list>*,.skel{animation:none}}
