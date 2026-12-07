@@ -324,6 +324,7 @@ async function today() {
   const el = $("list");
   const [L, I, R] = await Promise.all([getJSON("today_log"), getJSON("journal/index"), getJSON("track_record")]);
   if (state.filter !== "TODAY") return;
+  state.todayLog = L;
   const now = istToday();
   const liveLog = L && L.entries ? L : null;   // newest live journal: today's once trading starts, else the last session's
   const liveDays = new Set((I?.days || []).map((d) => d.date));
@@ -398,7 +399,7 @@ async function money() {
     return fill(el, h("div", { class: "empty" }, ico("wallet"), h("div", { class: "big" }, "Order server not set"), "Add its address and passcode in Settings.",
       h("div", { style: "margin-top:12px" }, h("button", { class: "btn", onclick: () => $("settingsBtn").click() }, "Open Settings"))));
   }
-  if (!state.money) fill(el, h("div", { class: "empty" }, "Loading…"));
+  if (!state.money) fill(el, skeleton(3));
   let S, M;
   try { S = await api("/api/state"); } catch (e) {
     if (state.filter === "MONEY") fill(el, h("div", { class: "empty" }, ico("alert"), h("div", { class: "big" }, "No answer"), e.message));
@@ -415,12 +416,12 @@ async function money() {
   if (T) {
     parts.push(h("div", { class: "hero" },
       h("div", { class: "cap" }, ico("wallet"), "This app · today after charges"),
-      h("div", { class: "big num " + cls(T.net) }, T.net ? signed2(T.net) : money2(0)),
+      h("div", { class: "big num " + cls(T.net), "data-count": "money-net" }, T.net ? signed2(T.net) : money2(0)),
       h("div", { class: "stats" }, stat("enter", "Started", money2(T.start), "small"), stat("wallet", "Now", money2(T.now), "small"), stat("check", "Free", money2(M.free), "small"))),
       h("div", { class: "facts" }, fact("chart", "Trades " + (T.pnl ? signed2(T.pnl) : money2(0)), T.pnl < 0 ? "dn" : ""), fact("percent", "Charges " + money2(T.charges)), fact("hash", T.trades + " trades"),
         M.kite_free == null ? null : fact("link", "Free in Kite " + money2(M.kite_free) + " (shared with NIFTY)", M.kite_free < M.capital ? "dn" : "")));
-    const tower = towerStage(capitalDays(M, S.day));
-    if (tower) parts.push(tower, h("div", { class: "sub", style: "margin:4px 2px 10px" }, "Each day's starting capital · olive = gain, rust = loss, yellow = today"));
+    const capCard = capitalChart(M, S.day);
+    if (capCard) parts.push(capCard);
   } else parts.push(h("div", { class: "facts" }, fact("alert", M.error || "No numbers", "dn")));
   const L = S.limits, mode = { real: "REAL MONEY", practice: "PRACTICE · no orders", off: "OFF" }[S.mode] || S.mode;
   parts.push(h("div", { class: "facts" }, fact(S.mode === "real" ? "zap" : "ban", mode, S.mode === "real" ? "acc" : ""), fact(S.kite ? "check" : "x", S.kite ? "Kite login ✓" : "No Kite login", S.kite ? "" : "dn"),
@@ -441,7 +442,9 @@ async function money() {
     onclick: () => act(() => api("/api/stop", "POST"), "Close everything and take no more trades today?") }, "Stop everything")));
   const hist = (M.history || []).filter((d) => d.d !== S.day).reverse();
   for (const d of hist) parts.push(h("div", { class: "card dayrow", style: "cursor:default" }, h("div", { class: "row" }, h("div", {}, h("b", {}, shortDate(d.d)), h("div", { class: "sub" }, `${d.trades} trades · charges ${money2(d.charges || 0)}`)), h("b", { class: "num " + cls(d.net) }, signed2(d.net ?? 0)))));
+  dropCharts("list");
   fill(el, ...parts); el.dataset.view = "MONEY";
+  if (T) countUp(el.querySelector('[data-count="money-net"]'), T.net || 0, (v) => (Math.abs(v) < 0.005 ? money2(0) : signed2(v)), "money-net");
 }
 setInterval(() => { if (!document.hidden && state.filter === "MONEY" && SRV.url() && SRV.code()) money(); }, 15000);
 
@@ -488,177 +491,175 @@ function setView(f) {
 const subnav = (group) => h("nav", { class: "chips", "aria-label": TAB_INFO[group][1] },
   SUB[group].map(([f, t]) => h("button", { class: "chip" + (state.filter === f ? " on" : ""), onclick: () => setView(f) }, t)));
 
-// ---- 3D (Three.js r160, bundled in assets/vendor). One renderer for the whole app: iOS drops WebGL contexts under
-// memory pressure, so it is created once, reused by every 3D view, redrawn only when data changes (no animation loop),
-// and rebuilt if the context is lost. Without WebGL, or with "reduce motion", the views fall back to flat lists. ----
-const G3 = {};
-const webgl = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
-const want3D = () => webgl() && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-async function three() { if (!G3.T) G3.T = await import("./vendor/three.module.min.js"); return G3.T; }
-function renderer3(T) {
-  if (G3.r && !G3.lost) return G3.r;
-  const r = new T.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
-  r.toneMapping = T.ACESFilmicToneMapping; r.outputColorSpace = T.SRGBColorSpace;
-  r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); G3.lost = true; });
-  r.domElement.addEventListener("webglcontextrestored", () => { G3.lost = false; G3.r = null; if (state.data) list(); });
-  G3.r = r; G3.lost = false; return r;
+// ---- Charts: TradingView Lightweight Charts 4.2.3 (Apache-2.0, bundled in assets/vendor). Its licence asks for a link to
+// tradingview.com, shown as the small logo on each chart. Loaded on first use; list charts are removed before the list is
+// redrawn and the sheet's chart when the sheet closes, so nothing piles up across the 2-minute refreshes. ----
+const CH = { list: [], sheet: [], prev: {} };
+function loadCharts() {
+  if (window.LightweightCharts) return Promise.resolve(window.LightweightCharts);
+  if (!CH.loading) CH.loading = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "assets/vendor/lightweight-charts.standalone.production.js";
+    s.onload = () => (window.LightweightCharts ? res(window.LightweightCharts) : rej(new Error("chart library missing")));
+    s.onerror = () => { CH.loading = null; s.remove(); rej(new Error("chart library not loaded")); };
+    document.head.append(s);
+  });
+  return CH.loading;
 }
-const C3 = { sand: 0xEDC9AF, sandDk: 0xD9B393, card: 0xF7E8D8, olive: 0x4B5320, oliveLt: 0x7A8450, yellow: 0xF9A900, gain: 0x3F6B2A, loss: 0xA4442E, ink: 0x2B2F14 };
-function kit3(T, scene) {
-  const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .62, metalness: .02 }, o));
-  return {
-    mat,
-    ground() {
-      const g = new T.PlaneGeometry(40, 40, 100, 100); g.rotateX(-Math.PI / 2);
-      const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, .16 * Math.sin(x * .35) * Math.cos(z * .3) - .04 * (x * x + z * z) / 40); }
-      g.computeVertexNormals();
-      const m = new T.Mesh(g, mat(C3.sandDk, { roughness: .95 })); m.receiveShadow = true; scene.add(m);
-    },
-    tube(pts, colorOf, radius = .055) {
-      const curve = new T.CatmullRomCurve3(pts, false, "centripetal"), segs = Math.max(24, pts.length * 5);
-      const g = new T.TubeGeometry(curve, segs, radius, 12, false), cols = [], col = new T.Color();
-      for (let i = 0; i <= segs; i++) { col.set(colorOf(i / segs)); for (let j = 0; j <= 12; j++) cols.push(col.r, col.g, col.b); }
-      g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
-      const m = new T.Mesh(g, mat(0xffffff, { vertexColors: true, roughness: .4 })); m.castShadow = true; scene.add(m);
-    },
-    roundedBox(w, hgt, d, r, color, glow) {
-      const s = new T.Shape(), x = -w / 2 + r, y = -d / 2 + r, iw = w - 2 * r, id = d - 2 * r;
-      s.moveTo(x, y); s.lineTo(x + iw, y); s.quadraticCurveTo(x + iw + r, y, x + iw + r, y + r); s.lineTo(x + iw + r, y + id);
-      s.quadraticCurveTo(x + iw + r, y + id + r, x + iw, y + id + r); s.lineTo(x, y + id + r); s.quadraticCurveTo(x - r, y + id + r, x - r, y + id);
-      s.lineTo(x - r, y + r); s.quadraticCurveTo(x - r, y, x, y);
-      const g = new T.ExtrudeGeometry(s, { depth: Math.max(.01, hgt - 2 * r * .6), bevelEnabled: true, bevelThickness: r * .6, bevelSize: r * .4, bevelSegments: 5, curveSegments: 8 });
-      g.rotateX(-Math.PI / 2); g.translate(0, r * .6, 0);
-      const m = new T.Mesh(g, mat(color, glow ? { emissive: color, emissiveIntensity: .35 } : {})); m.castShadow = m.receiveShadow = true; return m;
-    },
-  };
+const dropCharts = (k) => { for (const c of CH[k].splice(0)) { try { c.remove(); } catch { /* already gone */ } } };
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// Axis times: the IST wall-clock time written as if it were UTC, so the chart's axis reads 10:15 for the 10:15 bar.
+const tOf = (date, hhmm) => Math.floor(Date.parse(`${date}T${hhmm}:00Z`) / 1000);
+const MARK = "#734B00";   // ochre marker text: readable on sand (yellow text is not)
+async function chartIn(box, kind) {
+  const LW = await loadCharts();
+  if (!box.isConnected) return null;
+  const c = LW.createChart(box, {
+    autoSize: true,
+    layout: { background: { type: "solid", color: "transparent" }, textColor: cssVar("--mu"), fontSize: 11, attributionLogo: true,
+      fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" },
+    grid: { vertLines: { visible: false }, horzLines: { color: "rgba(75,83,32,.10)" } },
+    rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false },
+    crosshair: { horzLine: { labelBackgroundColor: cssVar("--olive") }, vertLine: { labelBackgroundColor: cssVar("--olive") } },
+    localization: { locale: "en-IN" },
+  });
+  CH[kind].push(c);
+  return { LW, c };
 }
-// Draw one 3D scene into `stage`. build(T, scene, kit) returns { width, minHeight, pos, look, yShift, labels: [[text, Vector3, cls]], picks: [mesh] }.
-async function stage3D(stage, build) {
-  const T = await three();
-  if (!stage.isConnected) return;
-  const r = renderer3(T);
-  if (G3.scene) G3.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()); });
-  const scene = new T.Scene(); G3.scene = scene;
-  scene.background = new T.Color(C3.sand); scene.fog = new T.Fog(C3.sand, 18, 34);
-  scene.add(new T.HemisphereLight(0xFFF6E8, 0xC9A27F, 1.25));
-  const sun = new T.DirectionalLight(0xFFF1DC, 1.6); sun.position.set(-6, 14, 8); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5;
-  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 }); scene.add(sun);
-  const cam = new T.OrthographicCamera(-1, 1, 1, -1, -60, 120);
-  const out = build(T, scene, kit3(T, scene));
-  const layer = h("div", { class: "arena-labels" });
-  const tags = (out.labels || []).map(([t, p, c]) => { const el = h("div", { class: "alabel " + (c || "") }, t); layer.append(el); return [el, p]; });
-  stage.prepend(r.domElement); stage.append(layer);
-  const draw = () => {
-    const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh || !stage.isConnected) return;
-    r.setSize(w, hh, false); r.domElement.style.width = "100%"; r.domElement.style.height = "100%";
-    const half = Math.max(out.width, (out.minHeight || 0) * w / hh) / 2, halfH = half * hh / w, ys = out.yShift || 0;
-    Object.assign(cam, { left: -half, right: half, top: halfH + ys, bottom: -halfH + ys });
-    cam.position.set(...out.pos); cam.lookAt(new T.Vector3(...out.look)); cam.updateProjectionMatrix();
-    r.render(scene, cam);
-    for (const [el, p] of tags) { const v = p.clone().project(cam); el.style.left = ((v.x + 1) / 2 * w) + "px"; el.style.top = ((1 - v.y) / 2 * hh) + "px"; }
-  };
-  draw();
-  if (G3.ro) G3.ro.disconnect();
-  G3.ro = new ResizeObserver(draw); G3.ro.observe(stage);
-  if (out.picks && out.picks.length) {
-    const ray = new T.Raycaster(), ptr = new T.Vector2();
-    stage.onclick = (ev) => {
-      const b = stage.getBoundingClientRect();
-      ptr.set(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
-      ray.setFromCamera(ptr, cam);
-      const hit = ray.intersectObjects(out.picks, false)[0];
-      if (hit && hit.object.userData.sym) openSheet(hit.object.userData.sym);
-    };
-  }
-}
+const chartFail = (box) => fill(box, h("div", { class: "empty", style: "padding:20px" }, "Chart unavailable"));
+const nearestTime = (times, t) => times.find((x) => x >= t) ?? times[times.length - 1];
 
-// ---- Arena: today's board. Stocks as pillars (left = short, right = long, height = conviction), olive rings = the rules
-// blocking each one, the yellow pillar + beam = a trade taken today (or a live signal). NIFTY's day as a tube across the back. ----
+// Numbers that change between refreshes roll to their new value (off with "reduce motion").
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el, to, format, key) {
+  const from = CH.prev[key]; CH.prev[key] = to;
+  if (from == null || from === to || calm() || !el) { if (el) el.textContent = format(to); return; }
+  const t0 = performance.now(), dur = 450;
+  const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = format(from + (to - from) * e); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const skeleton = (n = 3) => h("div", { class: "skel-wrap", "aria-label": "Loading" }, Array.from({ length: n }, (_, i) => h("div", { class: "skel" + (i ? "" : " tall") })));
+
+// ---- Arena: today at a glance. NIFTY's day (olive above its open, rust below) with today's trades marked; the 19
+// checkpoints; the board of the strongest candidates (shorts left, longs right, with what blocked them); today's trades. ----
 const CHECKS = Array.from({ length: 19 }, (_, i) => { const m = 600 + 15 * i; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; });
 async function arena() {
   const el = $("list");
   const L = await getJSON("today_log");
   if (state.filter !== "ARENA") return;
+  state.todayLog = L;
   const now = istToday(), log = L && L.entries ? L : null, isToday = !!log && log.date === now;
   const entries = log ? log.entries : [], traded = new Set(isToday ? entries.map((e) => e.symbol) : []);
   const done = new Set(Object.keys((log && log.checks) || {})), fired = new Set(entries.map((e) => e.signal_time));
-  const gates = h("div", { class: "gates" }, CHECKS.map((t) => h("span", { class: "gate" + (done.has(t) ? " done" : "") + (fired.has(t) ? " sig" : "") + (t > "13:30" ? " late" : ""), title: t })), "🏁");
+  const N = state.data.macro.nifty, nOpen = N.open ?? (N.path && N.path[0] ? N.path[0][1] : null);
   const treasury = h("div", { class: "v num" }, "—"), treasurySub = h("div", { class: "s" }, SRV.code() ? "loading…" : "add the order server in Settings");
   const shield = h("div", { class: "v num" }, "—"), shieldBar = h("i", { style: "width:0%" });
+  const niftyBig = h("div", { class: "big num" }, fmt(N.ltp, 0));
+  const chartBox = h("div", { class: "chartbox" });
+  // The strongest candidates now, plus every stock traded today (on the side it was traded) even if it has faded since.
+  const side = (s) => (traded.has(s.symbol) ? entries.find((e) => e.symbol === s.symbol).direction : s.bias);
+  const strongest = state.data.signals.filter((s) => s.bias !== "NO_TRADE").sort((a, b) => Math.abs(b.composite) - Math.abs(a.composite)).slice(0, 9);
+  const board = [...strongest, ...state.data.signals.filter((s) => traded.has(s.symbol) && !strongest.includes(s))]
+    .sort((a, b) => (side(a) === "SHORT" ? -1 : 1) * Math.abs(a.composite) - (side(b) === "SHORT" ? -1 : 1) * Math.abs(b.composite));
+  const maxC = Math.max(0.01, ...board.map((s) => Math.abs(s.composite)));
+  const heat = board.map((s) => {
+    const why = traded.has(s.symbol) ? "traded" : s.direction !== "NO_TRADE" ? "signal" :
+      s.risk.blockers.filter((b) => !b.code.startsWith("SESSION_")).map((b) => BLOCK_SHORT[b.code] || label(b.code)).slice(0, 2).join(" · ");
+    const bar = [h("i", { style: `width:${Math.max(6, Math.round(100 * Math.abs(s.composite) / maxC))}%` }), h("span", { class: "why" }, why)];
+    return h("button", { class: "hrow" + (traded.has(s.symbol) || s.direction !== "NO_TRADE" ? " hot" : ""), onclick: () => openSheet(s.symbol), "aria-label": `${s.symbol} ${side(s)} ${why}` },
+      h("div", { class: "hl" }, side(s) === "SHORT" ? bar : null), h("div", { class: "sym" }, s.symbol), h("div", { class: "hr" }, side(s) === "LONG" ? bar : null));
+  });
   const D = log ? dayStats(log) : null;
-  const battle = h("div", { class: "hudcard", style: "margin-top:8px" },
-    h("div", { class: "row" }, h("div", { class: "k" }, `Battle log · ${entries.length} ${entries.length === 1 ? "trade" : "trades"}${log && !isToday ? " · " + shortDate(log.date) : ""}`),
-      D && D.taken ? h("b", { class: "num " + cls(D.total) }, signedRupees(D.total)) : null),
-    entries.length ? entries.map((e) => { const st = e.status || {}, ss = STATE_SHORT[st.state] || ["info", st.state || "—"];
-      return h("button", { class: "row", style: "width:100%;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:8px 0 4px;margin-top:6px;cursor:pointer;text-align:left",
-        onclick: () => (isToday ? openSheet(e.symbol) : null) },
-        h("div", {}, h("div", { class: "sym" }, e.symbol, " ", h("span", { class: "pill " + e.direction }, dirIco(e.direction), e.direction)),
-          h("div", { class: "sub" }, `${e.signal_time} → ${st.at || ss[1]}`)),
-        h("div", { class: "v num " + cls(st.r), style: "font-size:20px" }, st.r != null ? sgn(st.r, 2) + "R" : "—")); })
-      : h("div", { class: "sub", style: "margin-top:6px" }, isToday ? "No trades yet · signals 10:05–14:40" : "No trades"));
-  const stage = h("div", { class: "arena-stage" });
   fill(el,
     h("div", { class: "hudgrid" },
-      h("div", { class: "hudcard" }, h("div", { class: "k" }, "Treasury"), treasury, treasurySub),
-      h("div", { class: "hudcard" }, h("div", { class: "k" }, "Loss shield"), shield, h("div", { class: "meter" }, shieldBar))),
-    h("div", { class: "hudcard", style: "margin-bottom:8px" }, h("div", { class: "row" }, h("span", { class: "k" }, "Quest · 19 checkpoints"), h("span", { class: "k" }, "10:00 → 15:15")), gates),
-    stage, battle,
-    tip("Pillars: left = short, right = long, height = conviction; olive rings = rules blocking it; yellow = a trade taken today or a live signal. Tap a pillar for its details."));
+      h("div", { class: "hudcard" }, h("div", { class: "k" }, ico("wallet"), " Treasury"), treasury, treasurySub),
+      h("div", { class: "hudcard" }, h("div", { class: "k" }, ico("shield"), " Loss shield"), shield, h("div", { class: "meter" }, shieldBar))),
+    h("div", { class: "hero" },
+      h("div", { class: "row" }, h("div", {}, h("div", { class: "cap" }, "NIFTY 50 · today"), niftyBig),
+        h("div", { style: "text-align:right" }, h("div", { class: "sm num " + cls(N.chg_pct), style: "font-size:20px;font-weight:800" }, sgn(N.chg_pct) + "%"),
+          nOpen ? h("div", { class: "sub num" }, "open " + fmt(nOpen, 0)) : null)),
+      N.path && N.path.length > 2 ? chartBox : h("div", { class: "sub", style: "margin-top:8px" }, "The day's chart appears after the VPS update.")),
+    h("div", { class: "hudcard" }, h("div", { class: "row" }, h("span", { class: "k" }, ico("clock"), " Checkpoints · 19"), h("span", { class: "k" }, "10:00 → 15:15")),
+      h("div", { class: "gates" }, CHECKS.map((t) => h("span", { class: "gate" + (done.has(t) ? " done" : "") + (fired.has(t) ? " sig" : "") + (t > "13:30" ? " late" : ""), title: t })))),
+    board.length ? h("div", { class: "hudcard" },
+      h("div", { class: "row" }, h("span", { class: "k" }, `Board · strongest ${strongest.length} of ${state.data.signals.length}${board.length > strongest.length ? " + traded" : ""}`), h("span", { class: "k" }, "blocked by")),
+      h("div", { class: "heat" }, heat), h("div", { class: "axis" }, h("span", {}, "◂ short"), h("span", {}), h("span", {}, "long ▸"))) : null,
+    h("div", { class: "hudcard" },
+      h("div", { class: "row" }, h("div", { class: "k" }, `Trades · ${entries.length}${log && !isToday ? " · " + shortDate(log.date) : ""}`),
+        D && D.taken ? h("b", { class: "num " + cls(D.total) }, signedRupees(D.total)) : null),
+      entries.length ? entries.map((e) => { const st = e.status || {}, ss = STATE_SHORT[st.state] || ["info", st.state || "—"];
+        return h("button", { class: "trow", onclick: () => (isToday ? openSheet(e.symbol) : null) },
+          h("div", {}, h("div", { class: "sym" }, e.symbol, " ", h("span", { class: "pill " + e.direction }, dirIco(e.direction), e.direction)),
+            h("div", { class: "sub" }, `${e.signal_time} → ${st.at || ss[1]}`)),
+          h("div", { class: "v num " + cls(st.r), style: "font-size:20px" }, st.r != null ? sgn(st.r, 2) + "R" : "—")); })
+        : h("div", { class: "sub", style: "margin-top:6px" }, isToday ? "No trades yet · signals 10:05–14:40" : "No trades")));
   el.dataset.view = "ARENA";
-  // Treasury and the loss shield come from the order server (passcode in Settings); filled in after the board is drawn.
+  countUp(niftyBig, N.ltp, (v) => fmt(v, 0), "nifty");
+  // Treasury and the loss shield come from the order server (passcode in Settings).
   if (SRV.code()) Promise.all([api("/api/money"), api("/api/state")]).then(([M, S]) => {
-    if (state.filter !== "ARENA") return;
+    if (state.filter !== "ARENA" || !treasury.isConnected) return;
     const T0 = M.today || {}, start = T0.start ?? M.capital, nowV = T0.now ?? start, cap = S.limits.max_loss_day;
     const left = Math.max(0, cap + Math.min(0, T0.net || 0));
-    treasury.textContent = rupees(start); fill(treasurySub, "now ", h("b", { class: cls(T0.net || 0) }, rupees(nowV)), T0.trades ? ` · ${T0.trades} trades` : "");
+    countUp(treasury, start, rupees, "treasury");
+    fill(treasurySub, "now ", h("b", { class: cls(T0.net || 0) }, rupees(nowV)), T0.trades ? ` · ${T0.trades} trades` : "");
     shield.textContent = rupees(left) + " left"; shieldBar.style.width = Math.round(100 * left / cap) + "%";
-  }).catch(() => { treasurySub.textContent = "order server not reachable"; });
-  if (!want3D()) {
-    const near = state.data.signals.filter((s) => s.bias !== "NO_TRADE").sort((a, b) => Math.abs(b.composite) - Math.abs(a.composite)).slice(0, 8);
-    return fill(stage, h("div", { class: "stage-fallback" }, h("div", { class: "k" }, "Nearest candidates (3D off)"), near.map((s) =>
-      h("button", { class: "card " + s.bias, style: "padding:8px 10px", onclick: () => openSheet(s.symbol) },
-        h("div", { class: "row" }, h("b", {}, s.symbol), h("span", { class: "sub" }, s.risk.blockers.length ? s.risk.blockers.map((b) => BLOCK_SHORT[b.code] || label(b.code)).join(", ") : "signal"))))));
-  }
-  const sigs = state.data.signals, N = state.data.macro.nifty;
+  }).catch(() => { if (treasurySub.isConnected) treasurySub.textContent = "order server not reachable"; });
+  if (!(N.path && N.path.length > 2)) return;
   try {
-    await stage3D(stage, (T, scene, k) => {
-      const labels = [], picks = [];
-      k.ground();
-      if (N.path && N.path.length > 2) {
-        const v = N.path.map((p) => p[1]), o = N.open ?? v[0], lo = Math.min(...v), hi = Math.max(...v);
-        const pts = v.map((x, i) => new T.Vector3(-4.2 + 8.4 * i / (v.length - 1), 1.7 + 1.4 * (x - o) / ((hi - lo) || 1), -6.2));
-        k.tube(pts, (t) => v[Math.min(v.length - 1, Math.round(t * (v.length - 1)))] >= o ? C3.olive : C3.loss);
-        labels.push([`NIFTY ${fmt(N.ltp, 0)} · ${sgn(N.chg_pct)}%`, new T.Vector3(-.2, 3.7, -6.2), ""]);
-      }
-      const live = sigs.filter((s) => s.bias !== "NO_TRADE"), top = new Set(live.slice().sort((a, b) => Math.abs(b.composite) - Math.abs(a.composite)).slice(0, 5).map((s) => s.symbol));
-      sigs.forEach((s, i) => {
-        const isLive = s.bias !== "NO_TRADE", hot = traded.has(s.symbol) || s.direction !== "NO_TRADE";
-        const x = isLive ? Math.max(-1, Math.min(1, s.composite / .7)) * 3.1 : (((i * 37) % 9) - 4) * .42;
-        const z = -4.2 + (i % 7) * 1.25, hgt = isLive ? .45 + 2.4 * Math.min(100, s.conviction) / 100 : .22;
-        const color = hot ? C3.yellow : !isLive ? C3.card : s.bias === "LONG" ? C3.gain : C3.loss;
-        const m = new T.Mesh(new T.CapsuleGeometry(isLive ? .17 : .12, Math.max(.01, hgt - .34), 8, 18), k.mat(color, hot ? { emissive: C3.yellow, emissiveIntensity: .45 } : {}));
-        m.position.set(x, hgt / 2 + .05, z); m.castShadow = true; m.userData.sym = s.symbol; scene.add(m); picks.push(m);
-        (s.risk.blockers || []).filter((b) => !b.code.startsWith("SESSION_")).forEach((b, j) => {
-          const ring = new T.Mesh(new T.TorusGeometry(.27 + j * .075, .014, 8, 40), k.mat(C3.olive, { transparent: true, opacity: .5 }));
-          ring.rotation.x = Math.PI / 2; ring.position.set(x, .12 + j * .2, z); scene.add(ring);
-        });
-        if (hot) {
-          const halo = new T.Mesh(new T.TorusGeometry(.42, .03, 10, 56), k.mat(C3.yellow, { emissive: C3.yellow, emissiveIntensity: .8 })); halo.rotation.x = Math.PI / 2; halo.position.set(x, .06, z); scene.add(halo);
-          const beam = new T.Mesh(new T.CylinderGeometry(.035, .035, 8, 12, 1, true), new T.MeshBasicMaterial({ color: C3.yellow, transparent: true, opacity: .45 })); beam.position.set(x, hgt + 4.1, z); scene.add(beam);
-          labels.push([`${s.symbol} · ${traded.has(s.symbol) ? "traded" : "signal"}`, new T.Vector3(x, hgt + .45, z), "hot"]);
-        } else if (top.has(s.symbol)) labels.push([s.symbol, new T.Vector3(x, hgt + .45, z), ""]);
-      });
-      labels.push(["← short", new T.Vector3(-2.0, -.15, 4.6), "quiet"], ["long →", new T.Vector3(2.9, -.15, 4.6), "quiet"]);
-      return { width: 9.6, minHeight: 9, pos: [6, 10, 12], look: [0, .8, -1.2], yShift: .3, labels, picks };
-    });
-  } catch (e) { fill(stage, h("div", { class: "empty" }, ico("alert"), "3D view unavailable")); }
+    const got = await chartIn(chartBox, "list"); if (!got) return;
+    const day = String(state.data.meta.data_as_of || state.data.meta.generated_at).slice(0, 10);
+    const ser = got.c.addBaselineSeries({ baseValue: { type: "price", price: nOpen }, lineWidth: 2, priceLineVisible: false, priceFormat: { type: "price", precision: 0, minMove: 1 },
+      topLineColor: cssVar("--up"), topFillColor1: "rgba(53,91,35,.26)", topFillColor2: "rgba(53,91,35,.03)",
+      bottomLineColor: cssVar("--dn"), bottomFillColor1: "rgba(148,57,42,.03)", bottomFillColor2: "rgba(148,57,42,.24)" });
+    const pts = N.path.map(([t, v]) => ({ time: tOf(day, t), value: v }));
+    ser.setData(pts);
+    if (isToday && log.date === day) {
+      const times = pts.map((p) => p.time);
+      ser.setMarkers(entries.map((e) => ({ time: nearestTime(times, tOf(day, e.signal_time)), position: e.direction === "LONG" ? "belowBar" : "aboveBar",
+        color: MARK, shape: e.direction === "LONG" ? "arrowUp" : "arrowDown", text: e.symbol })).sort((a, b) => a.time - b.time));
+    }
+    got.c.timeScale().fitContent();
+  } catch (e) { chartFail(chartBox); }
 }
 
-// Treasury tower: one rounded slab per day, height = that day's starting capital; colour = the day's result.
+// The stock sheet's chart: today's 5-minute candles with the trade's levels. A trade taken today shows its real fill,
+// stop, breakeven and target with IN / OUT markers; otherwise a live signal shows its proposed levels.
+async function sheetChart(box, s) {
+  const bars = s.bars || [];
+  if (bars.length < 2) return fill(box, h("div", { class: "sub", style: "padding:10px 2px" }, "The day's chart appears after the VPS update."));
+  const day = String(state.data.meta.data_as_of || state.data.meta.generated_at).slice(0, 10);
+  const L = state.todayLog || (state.todayLog = await getJSON("today_log"));
+  if (!box.isConnected) return;
+  const tr = L && L.date === day ? (L.entries || []).find((e) => e.symbol === s.symbol) : null;
+  const lines = [], marks = [], times = bars.map((b) => tOf(day, b[0]));
+  if (tr && tr.status && tr.status.fill != null) {
+    const st = tr.status, sgnD = tr.direction === "LONG" ? 1 : -1, be = tr.breakeven_after_r != null ? st.fill + sgnD * tr.breakeven_after_r * tr.stop_distance : null;
+    lines.push([st.stop, "--dn", "Stop −1R", 0], [st.fill, "--tx", "Entry", 2], be != null ? [be, "--olive", `+${tr.breakeven_after_r}R`, 1] : null, [st.target, "--up", `Target +${tr.rr || 2}R`, 0]);
+    const tIn = nearestTime(times, tOf(day, tr.signal_time) + 300);
+    marks.push({ time: tIn, position: tr.direction === "LONG" ? "belowBar" : "aboveBar", color: MARK, shape: tr.direction === "LONG" ? "arrowUp" : "arrowDown", text: "IN" });
+    if (st.state && st.state !== "OPEN" && st.state !== "PENDING" && st.at) marks.push({ time: nearestTime(times, tOf(day, st.at)), position: tr.direction === "LONG" ? "aboveBar" : "belowBar",
+      color: cssVar("--olive"), shape: tr.direction === "LONG" ? "arrowDown" : "arrowUp", text: "OUT" });
+  } else if (s.direction !== "NO_TRADE") {
+    const e = s.execution;
+    lines.push([e.stop, "--dn", "Stop", 0], [e.entry_trigger, "--tx", "Entry", 2], e.breakeven_trigger != null ? [e.breakeven_trigger, "--olive", `+${e.breakeven_after_r}R`, 1] : null, [e.target, "--up", "Target", 0]);
+  }
+  const levels = lines.filter(Boolean).filter((x) => x[0] != null);
+  try {
+    const got = await chartIn(box, "sheet"); if (!got) return;
+    const lo = Math.min(...levels.map((x) => x[0])), hi = Math.max(...levels.map((x) => x[0]));
+    const cs = got.c.addCandlestickSeries({ upColor: cssVar("--up"), downColor: cssVar("--dn"), borderVisible: false, wickUpColor: cssVar("--up"), wickDownColor: cssVar("--dn"),
+      priceLineVisible: false,
+      autoscaleInfoProvider: (orig) => { const r = orig(); if (!r || !levels.length) return r;
+        const pad = (hi - lo) * .04; r.priceRange.minValue = Math.min(r.priceRange.minValue, lo - pad); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, hi + pad); return r; } });
+    cs.setData(bars.map((b, i) => ({ time: times[i], open: b[1], high: b[2], low: b[3], close: b[4] })));
+    for (const [price, c, title, style] of levels) cs.createPriceLine({ price, color: cssVar(c), lineWidth: 2, lineStyle: style, axisLabelVisible: true, title });
+    if (marks.length) cs.setMarkers(marks.sort((a, b) => a.time - b.time));
+    got.c.timeScale().fitContent();
+  } catch (e) { chartFail(box); }
+}
+
+// Treasury: each day's starting capital since INTRADAY_CAPITAL_FROM (olive above the start, rust below) and each day's
+// net result as bars along the bottom.
 function capitalDays(M, today) {
   const rows = (M.history || []).filter((d) => !M.since || d.d >= M.since).sort((a, b) => (a.d < b.d ? -1 : 1));
   const out = [];
@@ -668,29 +669,35 @@ function capitalDays(M, today) {
     if (d.d !== today) start -= d.net || 0;
     out.unshift({ d: d.d, start: d.d === today ? M.capital : start, net: d.net || 0, today: d.d === today });
   }
-  return out.slice(-10);
+  return out.slice(-30);
 }
-function towerStage(days) {
-  if (!want3D() || days.length < 2) return null;
-  const stage = h("div", { class: "arena-stage tower" });
-  const lo = Math.min(...days.map((d) => d.start)) * .985, hi = Math.max(...days.map((d) => d.start));
-  stage3D(stage, (T, scene, k) => {
-    const labels = [], n = days.length, gap = Math.min(.9, 7.2 / n), x0 = -gap * (n - 1) / 2;
-    k.ground();
-    days.forEach((d, i) => {
-      const c = d.today ? C3.yellow : d.net > 0 ? C3.gain : d.net < 0 ? C3.loss : C3.oliveLt;
-      const hgt = .3 + 2.4 * (d.start - lo) / ((hi - lo) || 1);
-      const b = k.roundedBox(gap * .68, hgt, gap * .68, .07, c, d.today); b.position.set(x0 + i * gap, 0, -1.5); scene.add(b);
-      if (i === 0 || d.today) labels.push([rupees(d.start), new T.Vector3(x0 + i * gap, hgt + .4, -1.5), d.today ? "hot" : ""]);
-      labels.push([d.d.slice(8), new T.Vector3(x0 + i * gap, -.25, .2), "quiet"]);
-    });
-    return { width: 8.8, minHeight: 4.5, pos: [4, 5, 10], look: [0, 1.4, -1.5], yShift: -.2, labels };
-  }).catch(() => fill(stage, h("div", { class: "empty" }, "3D view unavailable")));
-  return stage;
+function capitalChart(M, today) {
+  const days = capitalDays(M, today);
+  if (days.length < 2) return null;
+  const base = M.base ?? days[0].start, box = h("div", { class: "chartbox" });
+  const card = h("div", { class: "hero" }, h("div", { class: "row" }, h("div", { class: "cap" }, ico("chart"), `Capital · since ${shortDate(days[0].d)}`),
+    h("div", { class: "cap" }, "start " + rupees(base))), box,
+    h("div", { class: "sub", style: "margin-top:6px" }, "Each day starts with the day before ± its result after charges · bars = that day's net"));
+  chartIn(box, "list").then((got) => {
+    if (!got) return;
+    const cap = got.c.addBaselineSeries({ baseValue: { type: "price", price: base }, lineWidth: 2, priceLineVisible: false, priceFormat: { type: "price", precision: 0, minMove: 1 },
+      topLineColor: cssVar("--up"), topFillColor1: "rgba(53,91,35,.24)", topFillColor2: "rgba(53,91,35,.03)",
+      bottomLineColor: cssVar("--dn"), bottomFillColor1: "rgba(148,57,42,.03)", bottomFillColor2: "rgba(148,57,42,.22)" });
+    cap.setData(days.map((d) => ({ time: d.d, value: d.start })));
+    cap.createPriceLine({ price: base, color: cssVar("--olive"), lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "start" });
+    cap.setMarkers([{ time: days[days.length - 1].d, position: "aboveBar", color: MARK, shape: "circle", text: "today" }]);
+    const bars = got.c.addHistogramSeries({ priceScaleId: "net", priceLineVisible: false, lastValueVisible: false });
+    got.c.priceScale("net").applyOptions({ scaleMargins: { top: .8, bottom: 0 }, visible: false });
+    bars.setData(days.map((d) => ({ time: d.d, value: d.net, color: d.net >= 0 ? "rgba(53,91,35,.75)" : "rgba(148,57,42,.75)" })));
+    got.c.applyOptions({ timeScale: { timeVisible: false } });
+    got.c.timeScale().fitContent();
+  }).catch(() => chartFail(box));
+  return card;
 }
 
 function list() {
   markTabs();
+  dropCharts("list");
   $("list").dataset.view = "";
   if (state.filter === "ARENA") return arena();
   if (state.filter === "TODAY") return today();
@@ -734,6 +741,10 @@ function openSheet(sym) {
     h("div", { class: "cap" }, h("span", { class: "pill " + s.direction }, dirIco(s.direction), act ? s.direction : "NO TRADE"), label(s.setup)),
     h("div", { class: "big num" }, "₹" + fmt(s.price.ltp)), h("div", { class: "sm num " + cls(s.price.chg_pct) }, sgn(s.price.chg_pct) + "%"),
     act ? h("div", { class: "levels" }, lvl("enter", "Entry", fmt(e.entry_trigger)), lvl("shield", "Stop", fmt(e.stop)), lvl("target", "Target", fmt(e.target)), lvl("hash", "Qty", q.q)) : null));
+  const chartBox = h("div", { class: "chartbox tall" });
+  b.append(h("div", { class: "box", style: "margin-bottom:10px" }, h("div", { class: "cap sub" }, "Today · 5-minute"), chartBox));
+  dropCharts("sheet");
+  sheetChart(chartBox, s);
   const reasons = [...r.warnings.map((w) => fact("alert", label(w.code), w.level === "high" ? "dn" : "")), ...r.blockers.map((x) => fact("ban", BLOCK_WORDS[x.code] || label(x.code)))];
   if (s.contradiction) reasons.push(fact("info", label(s.contradiction.type), "acc"));
   if (reasons.length) b.append(h("div", { class: "facts" }, reasons),
@@ -774,7 +785,22 @@ function openSheet(sym) {
   $("sheet").hidden = false; $("sheet").scrollTop = 0;
   history.pushState({ sheet: sym }, "");
 }
-function closeSheet() { $("sheet").hidden = true; }
+function closeSheet() { $("sheet").hidden = true; $("sheet").style.transform = ""; dropCharts("sheet"); }
+// Swipe the sheet down from its top bar (or from the top of its content) to close it.
+(() => {
+  const sh = $("sheet"); let y0 = null, dy = 0;
+  sh.addEventListener("touchstart", (e) => { y0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+  sh.addEventListener("touchmove", (e) => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy > 0 && !e.target.closest(".chartbox")) sh.style.transform = `translateY(${Math.min(dy, 240)}px)`; else { dy = 0; sh.style.transform = ""; }
+  }, { passive: true });
+  sh.addEventListener("touchend", () => {
+    if (y0 == null) return;
+    y0 = null;
+    if (dy > 90) history.back(); else { sh.style.transition = "transform .18s ease-out"; sh.style.transform = ""; setTimeout(() => { sh.style.transition = ""; }, 200); }
+  });
+})();
 
 function foot() {
   const m = state.data.meta;
