@@ -6,10 +6,10 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const VIEWS = ["TODAY", "MONEY", "ACTION", "LONG", "SHORT", "ALL", "RECORD", "BACKTEST"];
+const VIEWS = ["ARENA", "TODAY", "MONEY", "ACTION", "LONG", "SHORT", "ALL", "RECORD", "BACKTEST"];
 // One-time move from the old 5% default to 1% (a risk the user typed in themselves is kept unless it was exactly the old default).
 if (!store.get("riskDefault1", false)) { if (store.get("riskPct", null) === 5) store.set("riskPct", 1); store.set("riskDefault1", true); }
-const state = { data: null, filter: VIEWS.includes(store.get("view", "TODAY")) ? store.get("view", "TODAY") : "TODAY", capital: store.get("capital", null), riskPct: store.get("riskPct", null) };
+const state = { data: null, filter: VIEWS.includes(store.get("view", "ARENA")) ? store.get("view", "ARENA") : "ARENA", capital: store.get("capital", null), riskPct: store.get("riskPct", null) };
 
 // DOM builder: text is always set via textContent, so RSS headlines can never inject markup.
 function h(tag, attrs, ...kids) {
@@ -52,6 +52,7 @@ const ICONS = {
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  arena: '<path d="M3 20h18M6 20V11M12 20V5M18 20v-8"/>',
 };
 function ico(name, extra) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -135,8 +136,8 @@ async function backtest() {
     try { const r = await fetch(`data/${state.btKey}.json?t=${Date.now()}`, { cache: "no-store" }); state.bts[state.btKey] = r.ok ? await r.json() : null; } catch { state.bts[state.btKey] = null; }
   }
   const b = state.bts[state.btKey];
-  const switcher = h("nav", { class: "chips" }, [["backtest", "5-min"], ["backtest_hourly", "Hourly 2y"], ["forward_test", "Forward"]].map(([k, t]) =>
-    h("button", { class: "chip" + (state.btKey === k ? " on" : ""), onclick: () => { state.btKey = k; backtest(); } }, t)));
+  const switcher = h("div", {}, subnav("SEASONS"), h("nav", { class: "chips" }, [["backtest", "5-min"], ["backtest_hourly", "Hourly 2y"], ["forward_test", "Forward"]].map(([k, t]) =>
+    h("button", { class: "chip" + (state.btKey === k ? " on" : ""), onclick: () => { state.btKey = k; backtest(); } }, t))));
   const ci = (c) => (c ? `${sgn(c[0], 2)}…${sgn(c[1], 2)}` : "—");
   if (state.btKey === "forward_test" && b && b.hypothesis) {
     const H = b.hypothesis, O = H.opposed || {};
@@ -405,6 +406,9 @@ async function money() {
   }
   try { M = await api("/api/money"); } catch (e) { M = { error: e.message }; }
   if (state.filter !== "MONEY") return;
+  const key = JSON.stringify([S, M]);
+  if (key === state.moneyKey && el.dataset.view === "MONEY") return;   // the 15 s refresh: redraw only when something changed
+  state.moneyKey = key;
   state.money = true;
   const act = async (fn, ask) => { if (!confirm(ask)) return; try { await fn(); } catch (e) { alert(e.message); } money(); };
   const T = M.today, parts = [];
@@ -415,6 +419,8 @@ async function money() {
       h("div", { class: "stats" }, stat("enter", "Started", money2(T.start), "small"), stat("wallet", "Now", money2(T.now), "small"), stat("check", "Free", money2(M.free), "small"))),
       h("div", { class: "facts" }, fact("chart", "Trades " + (T.pnl ? signed2(T.pnl) : money2(0)), T.pnl < 0 ? "dn" : ""), fact("percent", "Charges " + money2(T.charges)), fact("hash", T.trades + " trades"),
         M.kite_free == null ? null : fact("link", "Free in Kite " + money2(M.kite_free) + " (shared with NIFTY)", M.kite_free < M.capital ? "dn" : "")));
+    const tower = towerStage(capitalDays(M, S.day));
+    if (tower) parts.push(tower, h("div", { class: "sub", style: "margin:4px 2px 10px" }, "Each day's starting capital · olive = gain, rust = loss, yellow = today"));
   } else parts.push(h("div", { class: "facts" }, fact("alert", M.error || "No numbers", "dn")));
   const L = S.limits, mode = { real: "REAL MONEY", practice: "PRACTICE · no orders", off: "OFF" }[S.mode] || S.mode;
   parts.push(h("div", { class: "facts" }, fact(S.mode === "real" ? "zap" : "ban", mode, S.mode === "real" ? "acc" : ""), fact(S.kite ? "check" : "x", S.kite ? "Kite login ✓" : "No Kite login", S.kite ? "" : "dn"),
@@ -435,21 +441,21 @@ async function money() {
     onclick: () => act(() => api("/api/stop", "POST"), "Close everything and take no more trades today?") }, "Stop everything")));
   const hist = (M.history || []).filter((d) => d.d !== S.day).reverse();
   for (const d of hist) parts.push(h("div", { class: "card dayrow", style: "cursor:default" }, h("div", { class: "row" }, h("div", {}, h("b", {}, shortDate(d.d)), h("div", { class: "sub" }, `${d.trades} trades · charges ${money2(d.charges || 0)}`)), h("b", { class: "num " + cls(d.net) }, signed2(d.net ?? 0)))));
-  fill(el, ...parts);
+  fill(el, ...parts); el.dataset.view = "MONEY";
 }
 setInterval(() => { if (!document.hidden && state.filter === "MONEY" && SRV.url() && SRV.code()) money(); }, 15000);
 
 async function record() {
   const el = $("list"), R = await getJSON("track_record");
   if (state.filter !== "RECORD") return;
-  if (!R || !R.days || !R.days.length) return fill(el, h("div", { class: "empty" }, ico("chart"), h("div", { class: "big" }, "No record yet"), "Starts after the first close"));
+  if (!R || !R.days || !R.days.length) return fill(el, subnav("SEASONS"), h("div", { class: "empty" }, ico("chart"), h("div", { class: "big" }, "No record yet"), "Starts after the first close"));
   const S = R.summary, A = account();
   const maxAbs = Math.max(0.5, ...R.days.map((d) => Math.abs(d.net_r)));
   const dayPnl = (d) => d.trades.reduce((a, t) => { const p = paper(t.direction === "LONG", t.entry, t.exit, t.stop_distance, t.size_mult); return a + (p ? p.pnl : 0); }, 0);
   let bal = A.cap, peak = A.cap, maxDd = 0;
   const equity = R.days.map((d) => { const p = dayPnl(d); bal += p; peak = Math.max(peak, bal); maxDd = Math.max(maxDd, (peak - bal) / peak); return { date: d.date, pnl: p, bal }; });
   const total = bal - A.cap, pnlByDate = Object.fromEntries(equity.map((x) => [x.date, x.pnl]));
-  fill(el,
+  fill(el, subnav("SEASONS"),
     h("div", { class: "hero" },
       h("div", { class: "cap" }, ico("wallet"), `Paper · ${rupees(A.cap)} @ ${A.risk}% · since ${S.from}`),
       h("div", { class: "big num " + cls(total) }, signedRupees(total)),
@@ -468,15 +474,233 @@ async function record() {
           h("span", { style: "margin-left:auto", class: cls(t.net_r) }, `${sgn(t.net_r, 2)}R`), p ? h("b", { class: cls(p.pnl) }, signedRupees(p.pnl)) : null); }))));
 }
 
+// ---- Navigation (7 Dec 2026): five tabs; Stocks and Seasons keep their own sub-views as chips ----
+const TAB_OF = { ARENA: "ARENA", TODAY: "LOG", MONEY: "TREASURY", ACTION: "STOCKS", LONG: "STOCKS", SHORT: "STOCKS", ALL: "STOCKS", RECORD: "SEASONS", BACKTEST: "SEASONS" };
+const TAB_INFO = { ARENA: ["arena", "Arena"], LOG: ["calendar", "Log"], STOCKS: ["list", "Stocks"], TREASURY: ["wallet", "Treasury"], SEASONS: ["flask", "Seasons"] };
+const SUB = { STOCKS: [["ACTION", "Active"], ["LONG", "Long"], ["SHORT", "Short"], ["ALL", "All"]], SEASONS: [["RECORD", "Record"], ["BACKTEST", "Tests"]] };
+function markTabs() { document.querySelectorAll("#tabs .tab").forEach((t) => t.classList.toggle("on", t.dataset.t === TAB_OF[state.filter])); }
+function setView(f) {
+  state.filter = f; store.set("view", f);
+  if (TAB_OF[f] === "STOCKS") store.set("stockView", f);
+  if (TAB_OF[f] === "SEASONS") store.set("seasonView", f);
+  markTabs(); if (state.data) list();
+}
+const subnav = (group) => h("nav", { class: "chips", "aria-label": TAB_INFO[group][1] },
+  SUB[group].map(([f, t]) => h("button", { class: "chip" + (state.filter === f ? " on" : ""), onclick: () => setView(f) }, t)));
+
+// ---- 3D (Three.js r160, bundled in assets/vendor). One renderer for the whole app: iOS drops WebGL contexts under
+// memory pressure, so it is created once, reused by every 3D view, redrawn only when data changes (no animation loop),
+// and rebuilt if the context is lost. Without WebGL, or with "reduce motion", the views fall back to flat lists. ----
+const G3 = {};
+const webgl = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
+const want3D = () => webgl() && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function three() { if (!G3.T) G3.T = await import("./vendor/three.module.min.js"); return G3.T; }
+function renderer3(T) {
+  if (G3.r && !G3.lost) return G3.r;
+  const r = new T.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+  r.toneMapping = T.ACESFilmicToneMapping; r.outputColorSpace = T.SRGBColorSpace;
+  r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); G3.lost = true; });
+  r.domElement.addEventListener("webglcontextrestored", () => { G3.lost = false; G3.r = null; if (state.data) list(); });
+  G3.r = r; G3.lost = false; return r;
+}
+const C3 = { sand: 0xEDC9AF, sandDk: 0xD9B393, card: 0xF7E8D8, olive: 0x4B5320, oliveLt: 0x7A8450, yellow: 0xF9A900, gain: 0x3F6B2A, loss: 0xA4442E, ink: 0x2B2F14 };
+function kit3(T, scene) {
+  const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .62, metalness: .02 }, o));
+  return {
+    mat,
+    ground() {
+      const g = new T.PlaneGeometry(40, 40, 100, 100); g.rotateX(-Math.PI / 2);
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, .16 * Math.sin(x * .35) * Math.cos(z * .3) - .04 * (x * x + z * z) / 40); }
+      g.computeVertexNormals();
+      const m = new T.Mesh(g, mat(C3.sandDk, { roughness: .95 })); m.receiveShadow = true; scene.add(m);
+    },
+    tube(pts, colorOf, radius = .055) {
+      const curve = new T.CatmullRomCurve3(pts, false, "centripetal"), segs = Math.max(24, pts.length * 5);
+      const g = new T.TubeGeometry(curve, segs, radius, 12, false), cols = [], col = new T.Color();
+      for (let i = 0; i <= segs; i++) { col.set(colorOf(i / segs)); for (let j = 0; j <= 12; j++) cols.push(col.r, col.g, col.b); }
+      g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
+      const m = new T.Mesh(g, mat(0xffffff, { vertexColors: true, roughness: .4 })); m.castShadow = true; scene.add(m);
+    },
+    roundedBox(w, hgt, d, r, color, glow) {
+      const s = new T.Shape(), x = -w / 2 + r, y = -d / 2 + r, iw = w - 2 * r, id = d - 2 * r;
+      s.moveTo(x, y); s.lineTo(x + iw, y); s.quadraticCurveTo(x + iw + r, y, x + iw + r, y + r); s.lineTo(x + iw + r, y + id);
+      s.quadraticCurveTo(x + iw + r, y + id + r, x + iw, y + id + r); s.lineTo(x, y + id + r); s.quadraticCurveTo(x - r, y + id + r, x - r, y + id);
+      s.lineTo(x - r, y + r); s.quadraticCurveTo(x - r, y, x, y);
+      const g = new T.ExtrudeGeometry(s, { depth: Math.max(.01, hgt - 2 * r * .6), bevelEnabled: true, bevelThickness: r * .6, bevelSize: r * .4, bevelSegments: 5, curveSegments: 8 });
+      g.rotateX(-Math.PI / 2); g.translate(0, r * .6, 0);
+      const m = new T.Mesh(g, mat(color, glow ? { emissive: color, emissiveIntensity: .35 } : {})); m.castShadow = m.receiveShadow = true; return m;
+    },
+  };
+}
+// Draw one 3D scene into `stage`. build(T, scene, kit) returns { width, minHeight, pos, look, yShift, labels: [[text, Vector3, cls]], picks: [mesh] }.
+async function stage3D(stage, build) {
+  const T = await three();
+  if (!stage.isConnected) return;
+  const r = renderer3(T);
+  if (G3.scene) G3.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()); });
+  const scene = new T.Scene(); G3.scene = scene;
+  scene.background = new T.Color(C3.sand); scene.fog = new T.Fog(C3.sand, 18, 34);
+  scene.add(new T.HemisphereLight(0xFFF6E8, 0xC9A27F, 1.25));
+  const sun = new T.DirectionalLight(0xFFF1DC, 1.6); sun.position.set(-6, 14, 8); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5;
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 }); scene.add(sun);
+  const cam = new T.OrthographicCamera(-1, 1, 1, -1, -60, 120);
+  const out = build(T, scene, kit3(T, scene));
+  const layer = h("div", { class: "arena-labels" });
+  const tags = (out.labels || []).map(([t, p, c]) => { const el = h("div", { class: "alabel " + (c || "") }, t); layer.append(el); return [el, p]; });
+  stage.prepend(r.domElement); stage.append(layer);
+  const draw = () => {
+    const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh || !stage.isConnected) return;
+    r.setSize(w, hh, false); r.domElement.style.width = "100%"; r.domElement.style.height = "100%";
+    const half = Math.max(out.width, (out.minHeight || 0) * w / hh) / 2, halfH = half * hh / w, ys = out.yShift || 0;
+    Object.assign(cam, { left: -half, right: half, top: halfH + ys, bottom: -halfH + ys });
+    cam.position.set(...out.pos); cam.lookAt(new T.Vector3(...out.look)); cam.updateProjectionMatrix();
+    r.render(scene, cam);
+    for (const [el, p] of tags) { const v = p.clone().project(cam); el.style.left = ((v.x + 1) / 2 * w) + "px"; el.style.top = ((1 - v.y) / 2 * hh) + "px"; }
+  };
+  draw();
+  if (G3.ro) G3.ro.disconnect();
+  G3.ro = new ResizeObserver(draw); G3.ro.observe(stage);
+  if (out.picks && out.picks.length) {
+    const ray = new T.Raycaster(), ptr = new T.Vector2();
+    stage.onclick = (ev) => {
+      const b = stage.getBoundingClientRect();
+      ptr.set(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
+      ray.setFromCamera(ptr, cam);
+      const hit = ray.intersectObjects(out.picks, false)[0];
+      if (hit && hit.object.userData.sym) openSheet(hit.object.userData.sym);
+    };
+  }
+}
+
+// ---- Arena: today's board. Stocks as pillars (left = short, right = long, height = conviction), olive rings = the rules
+// blocking each one, the yellow pillar + beam = a trade taken today (or a live signal). NIFTY's day as a tube across the back. ----
+const CHECKS = Array.from({ length: 19 }, (_, i) => { const m = 600 + 15 * i; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; });
+async function arena() {
+  const el = $("list");
+  const L = await getJSON("today_log");
+  if (state.filter !== "ARENA") return;
+  const now = istToday(), log = L && L.entries ? L : null, isToday = !!log && log.date === now;
+  const entries = log ? log.entries : [], traded = new Set(isToday ? entries.map((e) => e.symbol) : []);
+  const done = new Set(Object.keys((log && log.checks) || {})), fired = new Set(entries.map((e) => e.signal_time));
+  const gates = h("div", { class: "gates" }, CHECKS.map((t) => h("span", { class: "gate" + (done.has(t) ? " done" : "") + (fired.has(t) ? " sig" : "") + (t > "13:30" ? " late" : ""), title: t })), "🏁");
+  const treasury = h("div", { class: "v num" }, "—"), treasurySub = h("div", { class: "s" }, SRV.code() ? "loading…" : "add the order server in Settings");
+  const shield = h("div", { class: "v num" }, "—"), shieldBar = h("i", { style: "width:0%" });
+  const D = log ? dayStats(log) : null;
+  const battle = h("div", { class: "hudcard", style: "margin-top:8px" },
+    h("div", { class: "row" }, h("div", { class: "k" }, `Battle log · ${entries.length} ${entries.length === 1 ? "trade" : "trades"}${log && !isToday ? " · " + shortDate(log.date) : ""}`),
+      D && D.taken ? h("b", { class: "num " + cls(D.total) }, signedRupees(D.total)) : null),
+    entries.length ? entries.map((e) => { const st = e.status || {}, ss = STATE_SHORT[st.state] || ["info", st.state || "—"];
+      return h("button", { class: "row", style: "width:100%;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:8px 0 4px;margin-top:6px;cursor:pointer;text-align:left",
+        onclick: () => (isToday ? openSheet(e.symbol) : null) },
+        h("div", {}, h("div", { class: "sym" }, e.symbol, " ", h("span", { class: "pill " + e.direction }, dirIco(e.direction), e.direction)),
+          h("div", { class: "sub" }, `${e.signal_time} → ${st.at || ss[1]}`)),
+        h("div", { class: "v num " + cls(st.r), style: "font-size:20px" }, st.r != null ? sgn(st.r, 2) + "R" : "—")); })
+      : h("div", { class: "sub", style: "margin-top:6px" }, isToday ? "No trades yet · signals 10:05–14:40" : "No trades"));
+  const stage = h("div", { class: "arena-stage" });
+  fill(el,
+    h("div", { class: "hudgrid" },
+      h("div", { class: "hudcard" }, h("div", { class: "k" }, "Treasury"), treasury, treasurySub),
+      h("div", { class: "hudcard" }, h("div", { class: "k" }, "Loss shield"), shield, h("div", { class: "meter" }, shieldBar))),
+    h("div", { class: "hudcard", style: "margin-bottom:8px" }, h("div", { class: "row" }, h("span", { class: "k" }, "Quest · 19 checkpoints"), h("span", { class: "k" }, "10:00 → 15:15")), gates),
+    stage, battle,
+    tip("Pillars: left = short, right = long, height = conviction; olive rings = rules blocking it; yellow = a trade taken today or a live signal. Tap a pillar for its details."));
+  el.dataset.view = "ARENA";
+  // Treasury and the loss shield come from the order server (passcode in Settings); filled in after the board is drawn.
+  if (SRV.code()) Promise.all([api("/api/money"), api("/api/state")]).then(([M, S]) => {
+    if (state.filter !== "ARENA") return;
+    const T0 = M.today || {}, start = T0.start ?? M.capital, nowV = T0.now ?? start, cap = S.limits.max_loss_day;
+    const left = Math.max(0, cap + Math.min(0, T0.net || 0));
+    treasury.textContent = rupees(start); fill(treasurySub, "now ", h("b", { class: cls(T0.net || 0) }, rupees(nowV)), T0.trades ? ` · ${T0.trades} trades` : "");
+    shield.textContent = rupees(left) + " left"; shieldBar.style.width = Math.round(100 * left / cap) + "%";
+  }).catch(() => { treasurySub.textContent = "order server not reachable"; });
+  if (!want3D()) {
+    const near = state.data.signals.filter((s) => s.bias !== "NO_TRADE").sort((a, b) => Math.abs(b.composite) - Math.abs(a.composite)).slice(0, 8);
+    return fill(stage, h("div", { class: "stage-fallback" }, h("div", { class: "k" }, "Nearest candidates (3D off)"), near.map((s) =>
+      h("button", { class: "card " + s.bias, style: "padding:8px 10px", onclick: () => openSheet(s.symbol) },
+        h("div", { class: "row" }, h("b", {}, s.symbol), h("span", { class: "sub" }, s.risk.blockers.length ? s.risk.blockers.map((b) => BLOCK_SHORT[b.code] || label(b.code)).join(", ") : "signal"))))));
+  }
+  const sigs = state.data.signals, N = state.data.macro.nifty;
+  try {
+    await stage3D(stage, (T, scene, k) => {
+      const labels = [], picks = [];
+      k.ground();
+      if (N.path && N.path.length > 2) {
+        const v = N.path.map((p) => p[1]), o = N.open ?? v[0], lo = Math.min(...v), hi = Math.max(...v);
+        const pts = v.map((x, i) => new T.Vector3(-4.2 + 8.4 * i / (v.length - 1), 1.7 + 1.4 * (x - o) / ((hi - lo) || 1), -6.2));
+        k.tube(pts, (t) => v[Math.min(v.length - 1, Math.round(t * (v.length - 1)))] >= o ? C3.olive : C3.loss);
+        labels.push([`NIFTY ${fmt(N.ltp, 0)} · ${sgn(N.chg_pct)}%`, new T.Vector3(-.2, 3.7, -6.2), ""]);
+      }
+      const live = sigs.filter((s) => s.bias !== "NO_TRADE"), top = new Set(live.slice().sort((a, b) => Math.abs(b.composite) - Math.abs(a.composite)).slice(0, 5).map((s) => s.symbol));
+      sigs.forEach((s, i) => {
+        const isLive = s.bias !== "NO_TRADE", hot = traded.has(s.symbol) || s.direction !== "NO_TRADE";
+        const x = isLive ? Math.max(-1, Math.min(1, s.composite / .7)) * 3.1 : (((i * 37) % 9) - 4) * .42;
+        const z = -4.2 + (i % 7) * 1.25, hgt = isLive ? .45 + 2.4 * Math.min(100, s.conviction) / 100 : .22;
+        const color = hot ? C3.yellow : !isLive ? C3.card : s.bias === "LONG" ? C3.gain : C3.loss;
+        const m = new T.Mesh(new T.CapsuleGeometry(isLive ? .17 : .12, Math.max(.01, hgt - .34), 8, 18), k.mat(color, hot ? { emissive: C3.yellow, emissiveIntensity: .45 } : {}));
+        m.position.set(x, hgt / 2 + .05, z); m.castShadow = true; m.userData.sym = s.symbol; scene.add(m); picks.push(m);
+        (s.risk.blockers || []).filter((b) => !b.code.startsWith("SESSION_")).forEach((b, j) => {
+          const ring = new T.Mesh(new T.TorusGeometry(.27 + j * .075, .014, 8, 40), k.mat(C3.olive, { transparent: true, opacity: .5 }));
+          ring.rotation.x = Math.PI / 2; ring.position.set(x, .12 + j * .2, z); scene.add(ring);
+        });
+        if (hot) {
+          const halo = new T.Mesh(new T.TorusGeometry(.42, .03, 10, 56), k.mat(C3.yellow, { emissive: C3.yellow, emissiveIntensity: .8 })); halo.rotation.x = Math.PI / 2; halo.position.set(x, .06, z); scene.add(halo);
+          const beam = new T.Mesh(new T.CylinderGeometry(.035, .035, 8, 12, 1, true), new T.MeshBasicMaterial({ color: C3.yellow, transparent: true, opacity: .45 })); beam.position.set(x, hgt + 4.1, z); scene.add(beam);
+          labels.push([`${s.symbol} · ${traded.has(s.symbol) ? "traded" : "signal"}`, new T.Vector3(x, hgt + .45, z), "hot"]);
+        } else if (top.has(s.symbol)) labels.push([s.symbol, new T.Vector3(x, hgt + .45, z), ""]);
+      });
+      labels.push(["← short", new T.Vector3(-2.0, -.15, 4.6), "quiet"], ["long →", new T.Vector3(2.9, -.15, 4.6), "quiet"]);
+      return { width: 9.6, minHeight: 9, pos: [6, 10, 12], look: [0, .8, -1.2], yShift: .3, labels, picks };
+    });
+  } catch (e) { fill(stage, h("div", { class: "empty" }, ico("alert"), "3D view unavailable")); }
+}
+
+// Treasury tower: one rounded slab per day, height = that day's starting capital; colour = the day's result.
+function capitalDays(M, today) {
+  const rows = (M.history || []).filter((d) => !M.since || d.d >= M.since).sort((a, b) => (a.d < b.d ? -1 : 1));
+  const out = [];
+  let start = M.capital;                                   // today's start; earlier days found by stepping back
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const d = rows[i];
+    if (d.d !== today) start -= d.net || 0;
+    out.unshift({ d: d.d, start: d.d === today ? M.capital : start, net: d.net || 0, today: d.d === today });
+  }
+  return out.slice(-10);
+}
+function towerStage(days) {
+  if (!want3D() || days.length < 2) return null;
+  const stage = h("div", { class: "arena-stage tower" });
+  const lo = Math.min(...days.map((d) => d.start)) * .985, hi = Math.max(...days.map((d) => d.start));
+  stage3D(stage, (T, scene, k) => {
+    const labels = [], n = days.length, gap = Math.min(.9, 7.2 / n), x0 = -gap * (n - 1) / 2;
+    k.ground();
+    days.forEach((d, i) => {
+      const c = d.today ? C3.yellow : d.net > 0 ? C3.gain : d.net < 0 ? C3.loss : C3.oliveLt;
+      const hgt = .3 + 2.4 * (d.start - lo) / ((hi - lo) || 1);
+      const b = k.roundedBox(gap * .68, hgt, gap * .68, .07, c, d.today); b.position.set(x0 + i * gap, 0, -1.5); scene.add(b);
+      if (i === 0 || d.today) labels.push([rupees(d.start), new T.Vector3(x0 + i * gap, hgt + .4, -1.5), d.today ? "hot" : ""]);
+      labels.push([d.d.slice(8), new T.Vector3(x0 + i * gap, -.25, .2), "quiet"]);
+    });
+    return { width: 8.8, minHeight: 4.5, pos: [4, 5, 10], look: [0, 1.4, -1.5], yShift: -.2, labels };
+  }).catch(() => fill(stage, h("div", { class: "empty" }, "3D view unavailable")));
+  return stage;
+}
+
 function list() {
+  markTabs();
+  $("list").dataset.view = "";
+  if (state.filter === "ARENA") return arena();
   if (state.filter === "TODAY") return today();
   if (state.filter === "MONEY") return money();
   if (state.filter === "RECORD") return record();
   if (state.filter === "BACKTEST") return backtest();
   const f = state.filter, rows = state.data.signals.filter((s) => f === "ALL" || (f === "ACTION" ? s.direction !== "NO_TRADE" : s.direction === f));
   const el = $("list");
-  if (!rows.length) return fill(el, h("div", { class: "empty" }, ico("zap"), h("div", { class: "big" }, f === "ACTION" ? "No setups now" : "Nothing here")));
-  fill(el, ...rows.map((s) => {
+  if (!rows.length) return fill(el, subnav("STOCKS"), h("div", { class: "empty" }, ico("zap"), h("div", { class: "big" }, f === "ACTION" ? "No setups now" : "Nothing here")));
+  fill(el, subnav("STOCKS"), ...rows.map((s) => {
     const e = s.execution, act = s.direction !== "NO_TRADE";
     const tags = [];
     if (s.contradiction) tags.push(h("span", { class: "tag w" }, label(s.contradiction.type)));
@@ -575,11 +799,11 @@ async function load(manual) {
   }
 }
 
-$("filters").addEventListener("click", (ev) => {
+$("tabs").addEventListener("click", (ev) => {
   const b = ev.target.closest("button"); if (!b) return;
-  state.filter = b.dataset.f; store.set("view", state.filter);
-  document.querySelectorAll("#filters .chip").forEach((c) => c.classList.toggle("on", c === b));
-  if (state.data) list();
+  const t = b.dataset.t;
+  setView(t === "STOCKS" ? store.get("stockView", "ACTION") : t === "SEASONS" ? store.get("seasonView", "RECORD") : { ARENA: "ARENA", LOG: "TODAY", TREASURY: "MONEY" }[t]);
+  scrollTo(0, 0);
 });
 $("refreshBtn").onclick = () => load(true);
 $("closeSheet").onclick = () => history.back();
@@ -665,9 +889,8 @@ if ("serviceWorker" in navigator) {
     document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
   }).catch(() => {}));
 }
-const TABS = { TODAY: ["calendar", "Today"], MONEY: ["wallet", "Money"], ACTION: ["zap", "Active"], LONG: ["up", "Long"], SHORT: ["down", "Short"], ALL: ["list", "All"], RECORD: ["chart", "Record"], BACKTEST: ["flask", "Tests"] };
-document.querySelectorAll("#filters .chip").forEach((c) => { const t = TABS[c.dataset.f]; if (t) c.replaceChildren(ico(t[0]), t[1]); });
+document.querySelectorAll("#tabs .tab").forEach((c) => { const t = TAB_INFO[c.dataset.t]; if (t) c.replaceChildren(ico(t[0]), t[1]); });
 $("settingsBtn").replaceChildren(ico("sliders")); $("refreshBtn").replaceChildren(ico("refresh")); $("installBtn").replaceChildren(ico("download"));
 $("closeSheet").replaceChildren(ico("back"));
-document.querySelectorAll("#filters .chip").forEach((c) => c.classList.toggle("on", c.dataset.f === state.filter)); // restore last view
+markTabs(); // restore last view
 load();

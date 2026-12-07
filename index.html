@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Intraday Quant Desk</title>
 <meta name="description" content="Quantitative intraday trade theses for NSE/BSE equities">
-<meta name="theme-color" content="#171D18">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#434A1C">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,19 +28,17 @@
 <main>
   <div id="status" class="status" role="status"></div>
   <section id="macro" class="strip" aria-label="Market"></section>
-  <nav class="chips" id="filters" aria-label="Views">
-    <button data-f="TODAY" class="chip on">Today</button>
-    <button data-f="MONEY" class="chip">Money</button>
-    <button data-f="ACTION" class="chip">Active</button>
-    <button data-f="LONG" class="chip">Long</button>
-    <button data-f="SHORT" class="chip">Short</button>
-    <button data-f="ALL" class="chip">All</button>
-    <button data-f="RECORD" class="chip">Record</button>
-    <button data-f="BACKTEST" class="chip">Tests</button>
-  </nav>
   <section id="list" class="list" aria-live="polite"><div class="empty">Loading…</div></section>
   <footer id="foot" class="foot"></footer>
 </main>
+
+<nav class="tabbar" id="tabs" aria-label="Views">
+  <button class="tab" data-t="ARENA">Arena</button>
+  <button class="tab" data-t="LOG">Log</button>
+  <button class="tab" data-t="STOCKS">Stocks</button>
+  <button class="tab" data-t="TREASURY">Treasury</button>
+  <button class="tab" data-t="SEASONS">Seasons</button>
+</nav>
 
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true">
   <div class="sheet-bar"><button id="closeSheet" class="btn ghost icon" aria-label="Back">←</button><span id="sheetTitle"></span></div>
