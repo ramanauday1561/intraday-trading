@@ -588,3 +588,13 @@ the strongest-ranked long was the worst one, so the average trade got worse. One
 **Test (rule fixed now), 4-year Kite history, live rules:** `DAY_MAX_OPEN_SAME` 0 vs 1 vs 2. A cap is adopted only
 if its TEST and TRAIN mean net R a trade are both not worse than 0 (no cap): it must pick better trades, not just
 fewer. Fewer losing trades alone is not an edge. If adopted, live gets that value (separate, tested change).
+**Smoke run (repo's Yahoo archive, 89 sessions 30 Jul–8 Dec, no news; not the decision):**
+
+| DAY_MAX_OPEN_SAME | TRAIN (53 sessions) n, mean [95% CI] | TEST (36 sessions) n, mean [95% CI] |
+|---|---|---|
+| 0 (no cap) | 39, −0.342 [−0.525, −0.155] | 69, −0.183 [−0.295, −0.073] |
+| 1 | 25, −0.432 [−0.650, −0.195] | 33, −0.115 [−0.273, +0.050] |
+| 2 | 38, −0.338 [−0.527, −0.149] | 54, −0.171 [−0.297, −0.046] |
+
+Mixed and small: cap 1 is worse in TRAIN and better in TEST; cap 2 is within noise of no cap. Every variant loses.
+The 4-year run on the VPS (`server/experiment.sh DAY_MAX_OPEN_SAME 0 1 2`) decides; live stays at 0 until then.
