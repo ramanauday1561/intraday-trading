@@ -853,7 +853,7 @@
   },
   {
    "date": "2026-12-07",
-   "engine": "547d7ea",
+   "engine": "a447bdc",
    "trades": [
     {
      "symbol": "KOTAKBANK",
@@ -861,10 +861,10 @@
      "setup": "MOMENTUM",
      "signal_time": "10:45",
      "entry": 522.4,
-     "exit": 520.25,
+     "exit": 521.45,
      "reason": "EOD",
-     "r_multiple": 0.258,
-     "net_r": 0.179,
+     "r_multiple": 0.114,
+     "net_r": 0.035,
      "conviction": 70,
      "news_bucket": "no_news",
      "stop_distance": 8.34,
@@ -876,29 +876,29 @@
      "setup": "MOMENTUM",
      "signal_time": "13:30",
      "entry": 5420.5,
-     "exit": 5452.0,
+     "exit": 5446.0,
      "reason": "EOD",
-     "r_multiple": -0.349,
-     "net_r": -0.425,
+     "r_multiple": -0.283,
+     "net_r": -0.359,
      "conviction": 83,
      "news_bucket": "no_news",
      "stop_distance": 90.13,
      "size_mult": 1.0
     }
    ],
-   "net_r": -0.246
+   "net_r": -0.324
   }
  ],
  "summary": {
   "trades": 48,
   "win_rate_pct": 43.8,
-  "avg_net_r": -0.04,
-  "total_net_r": -1.9,
-  "profit_factor": 0.77,
+  "avg_net_r": -0.041,
+  "total_net_r": -2.0,
+  "profit_factor": 0.76,
   "sessions": 24,
   "sessions_with_trades": 24,
   "net_r_ci95": [
-   -0.195,
+   -0.196,
    0.111
   ],
   "from": "2026-11-02",
