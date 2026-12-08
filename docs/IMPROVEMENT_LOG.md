@@ -562,3 +562,39 @@ order server's EXIT_T and the app labels move to 15:15 (live from the next VPS u
 **Replay (archive Yahoo bars):** 2 shorts (KOTAKBANK +0.26R, HAL −0.36R): −0.125R net a trade at 15:05, −0.165R at
 15:15 — live (Kite bars) took neither. One day; the 4-year test decides the exit.
 **Since 20 Nov:** 11 sessions, 15 trades, −2.46R gross. **No change.**
+
+## 2026-12-08 — Review: three longs into a fading rally (−0.93R); same-direction cap registered
+
+**Live:** 19/19 checks, 3 trades, all MOMENTUM longs, all closed at 15:15 (first day with the 15:15 exit live):
+SUNPHARMA 10:15 (conviction 74, half size) −0.37R, KOTAKBANK 10:15 (53) −0.54R, ONGC 10:30 (55) −0.02R → −0.93R gross.
+NIFTY opened 25,883, rallied to ~26,110 by 11:45 (+0.9%), then faded to 25,930 at 15:15 (+0.2%). The longs were
+taken after NIFTY was already +0.6% from its open. SUNPHARMA (+0.53R) and ONGC (+0.66R) went into profit and gave it
+back; KOTAKBANK never went green. No stop or target was hit. At 15:05 the three would have made −0.81R (15:15 cost
+0.12R today; the 4-year test favours 15:15 by +0.01R a trade, so one day changes nothing).
+**Replay (archive Yahoo bars):** 4 longs at 10:15–10:30 (BHARTIARTL −0.45R, HDFCBANK −0.26R, SUNPHARMA −0.41R,
+ONGC +0.06R), −0.35R net a trade. Live (Kite bars) took KOTAKBANK instead of BHARTIARTL/HDFCBANK.
+**Since 20 Nov:** 12 sessions, 18 trades, −3.39R gross.
+
+**What today shows:** three longs at once are one bet on NIFTY, not three. Nothing so far has tested a cap on
+same-direction trades open together (the day rules have deliberately had no cap).
+
+**Change (backtest option, live unchanged):** `DAY_MAX_OPEN_SAME` in the shared day rules (`engine/dayrules.py`,
+used by live and the backtests): no new trade while that many trades in the same direction are still open; within a
+checkpoint the strongest |composite| goes first, as always. Default 0 = no cap, so the live engine is unchanged.
+**Today's replay with the cap:** 0 → 4 trades, −0.35R net a trade (−3.9% of capital at 5% risk); 1 → BHARTIARTL only,
+−0.53R (−1.2%); 2 → BHARTIARTL + HDFCBANK, −0.44R (−2.8%). The cap cut the day's loss only because fewer trades ran;
+the strongest-ranked long was the worst one, so the average trade got worse. One day; the 4-year test decides.
+
+**Test (rule fixed now), 4-year Kite history, live rules:** `DAY_MAX_OPEN_SAME` 0 vs 1 vs 2. A cap is adopted only
+if its TEST and TRAIN mean net R a trade are both not worse than 0 (no cap): it must pick better trades, not just
+fewer. Fewer losing trades alone is not an edge. If adopted, live gets that value (separate, tested change).
+**Smoke run (repo's Yahoo archive, 89 sessions 30 Jul–8 Dec, no news; not the decision):**
+
+| DAY_MAX_OPEN_SAME | TRAIN (53 sessions) n, mean [95% CI] | TEST (36 sessions) n, mean [95% CI] |
+|---|---|---|
+| 0 (no cap) | 39, −0.342 [−0.525, −0.155] | 69, −0.183 [−0.295, −0.073] |
+| 1 | 25, −0.432 [−0.650, −0.195] | 33, −0.115 [−0.273, +0.050] |
+| 2 | 38, −0.338 [−0.527, −0.149] | 54, −0.171 [−0.297, −0.046] |
+
+Mixed and small: cap 1 is worse in TRAIN and better in TEST; cap 2 is within noise of no cap. Every variant loses.
+The 4-year run on the VPS (`server/experiment.sh DAY_MAX_OPEN_SAME 0 1 2`) decides; live stays at 0 until then.
