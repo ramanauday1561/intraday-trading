@@ -18,7 +18,7 @@ from datetime import date
 
 import numpy as np
 
-from . import evaluate
+from . import evaluate, events
 
 KEEP = ("date", "signal_time", "symbol", "direction", "setup", "conviction", "composite", "regime", "reason",
         "exit_time", "net_r", "r_multiple", "cost_r", "stop_distance", "entry", "news_score")
@@ -61,6 +61,7 @@ GROUPS = {
     "weekday": lambda t: date.fromisoformat(t["date"]).strftime("%a"),
     "year": lambda t: t["date"][:4],
     "trade # of day": None,  # filled in main (order within the day)
+    "after Fed decision": None,  # filled in main: the first NSE session after each US Fed (FOMC) decision vs the rest
     "symbol": lambda t: t["symbol"].replace(".NS", ""),
 }
 
@@ -101,6 +102,8 @@ def main():
         by_day[t["date"]].append(t)
         t["_nth"] = str(min(len(by_day[t["date"]]), 4)) + ("+" if len(by_day[t["date"]]) >= 4 else "")
     GROUPS["trade # of day"] = lambda t: t["_nth"]
+    post_fed = events.post_fomc_sessions(days)
+    GROUPS["after Fed decision"] = lambda t: "post-Fed" if t["date"] in post_fed else "other"
 
     print(f"ANALYSIS · {'1h' if a.hourly else '5m'} · {days[0]}..{days[-1]} · {len(days)} sessions · {len(trades)} trades")
     print("  (net = mean R per trade after real charges, [95% CI]; gross = before charges; LOSS/GAIN = CI excludes 0)")
@@ -117,6 +120,34 @@ def main():
             items = items[:8] + [("...", [])] + items[-8:] if len(items) > 16 else items
         for k, v in items:
             print(row(str(k), v, train) if v else "  ...")
+    nifty_after_fed(days, post_fed)
+
+
+def nifty_after_fed(days, post_fed):
+    """How NIFTY itself moves on the sessions after a Fed decision vs other sessions (median, in % of price)."""
+    from . import archive
+    df = archive.load_bars("^NSEI")
+    if df is None:
+        print("NIFTY AFTER FED DECISION: no NIFTY bars in the archive"); return
+    s = {d.isoformat(): g for d, g in df.groupby(df.index.date)}
+    stats = {"post-Fed": defaultdict(list), "other": defaultdict(list)}
+    prev = None
+    for d in sorted(s):
+        g = s[d]
+        if d in days and prev is not None and len(g) >= 60:
+            o, c = float(g["open"].iloc[0]), float(g["close"].iloc[-1])
+            k = stats["post-Fed" if d in post_fed else "other"]
+            k["gap"].append(abs(100 * (o / prev - 1)))
+            k["range"].append(100 * (float(g["high"].max()) - float(g["low"].min())) / o)
+            k["move"].append(abs(100 * (c / o - 1)))
+            k["early"].append(100 * (float(g["high"].iloc[:9].max()) - float(g["low"].iloc[:9].min())) / o)  # 09:15-10:00
+        prev = float(g["close"].iloc[-1])
+    print("NIFTY AFTER FED DECISION (median % of price: |opening gap|, day range, |open->close|, 09:15-10:00 range)")
+    for k, v in stats.items():
+        if v["gap"]:
+            med = lambda x: float(np.median(x))
+            print(f"  {k:9s} sessions={len(v['gap']):4d} gap={med(v['gap']):.2f} range={med(v['range']):.2f} "
+                  f"move={med(v['move']):.2f} first45min={med(v['early']):.2f}")
 
 
 if __name__ == "__main__":
