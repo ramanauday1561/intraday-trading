@@ -656,3 +656,17 @@ sit out the post-Fed session (Stop everything in the app between 09:15 and 10:00
 post-Fed trades' mean net R is worse than other trades' in BOTH the TRAIN and TEST halves. Otherwise trade normally.
 With only ~80 post-Fed trades this is weak evidence either way (both halves agreeing by chance is ~25% likely), so
 it decides one day only; a permanent Fed-day rule needs its own engine option and a pre-registered 4-year test.
+
+**Result (cached 4-year trades, 2022-10-11..2026-11-17, 1,011 sessions, 2,528 trades; settings of 18 Nov):**
+
+| Sessions | Trades | Mean net R [95% CI] | TRAIN | TEST |
+|---|---|---|---|---|
+| other | 2,459 | −0.084 [−0.111, −0.058] | −0.066 | −0.106 |
+| post-Fed (33 sessions) | 69 | −0.099 [−0.202, +0.001] | −0.103 | −0.094 |
+
+NIFTY on post-Fed sessions (medians, % of price): opening gap 0.32 vs 0.23 on other days, day range 0.79 vs 0.83,
+open-to-close 0.40 vs 0.38, 09:15–10:00 range 0.44 vs 0.44.
+**Decision for 10 Dec: trade normally.** Post-Fed trades were worse in TRAIN (−0.103 vs −0.066) but not in TEST
+(−0.094 vs −0.106), so the rule fixed in advance says don't sit out; the difference is well inside the noise (69
+trades, CI ±0.1R). NIFTY opens with a slightly larger gap after a Fed decision, but the day is not wider and the first
+45 minutes are the same; the engine's first entry is at 10:05, after the gap. No Fed-day rule is added.
