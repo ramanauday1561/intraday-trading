@@ -598,3 +598,25 @@ fewer. Fewer losing trades alone is not an edge. If adopted, live gets that valu
 
 Mixed and small: cap 1 is worse in TRAIN and better in TEST; cap 2 is within noise of no cap. Every variant loses.
 The 4-year run on the VPS (`server/experiment.sh DAY_MAX_OPEN_SAME 0 1 2`) decides; live stays at 0 until then.
+
+## 2026-12-09 — Review: four shorts, small gross gain (+0.18R), roughly flat after charges; no change
+
+**Live:** 19/19 checks, 4 trades, all MOMENTUM shorts, all closed at 15:15: NTPC 10:45 (conviction 100) +0.56R,
+RELIANCE 12:45 (86) −0.33R, M&M 13:15 (66) −0.23R, SBIN 13:15 (44) +0.18R → +0.18R gross; charges ≈ 0.08R a trade,
+so ≈ −0.1R net. NIFTY opened 25,924, peaked ~26,030 at 09:45, slid to ~25,865 by 14:15 and was 25,913 at 15:15 (≈ 0%).
+The early short (NTPC) worked; RELIANCE reached +0.54R near 13:30 and gave it back in the 14:15–15:15 bounce; M&M never
+got past +0.05R. At 15:05 the four would have made +0.15R (15:15 better by 0.03R today).
+**Replay (archive Yahoo bars):** 5 shorts (NTPC +0.59R, RELIANCE at 11:15 −0.15R, ITC −0.12R, M&M −0.22R, SBIN
++0.18R), −0.03R net a trade. Live (Kite bars) took RELIANCE at 12:45 and not ITC.
+**Since 20 Nov:** 13 sessions, 22 trades, −3.21R gross.
+
+**What today points to, and why nothing changes:**
+- Later entries lost — but the 4-year breakdown (18 Nov) found 13:30 and 14:30 entries better than 10:00–11:30; an
+  earlier cut-off is not supported, so it is not re-tested on one day's evidence.
+- RELIANCE gave back a +0.54R gain (as SUNPHARMA/ONGC on 8 Dec) — but every exit change tested over 4 years (2R
+  target, no target, breakeven 0.5R, 14:30 exit, 15:15 exit) moved results by ≤ 0.01R a trade.
+
+**Pending `DAY_MAX_OPEN_SAME` experiment, today's replay:** 0 (as live) 5 trades, −0.03R net a trade; 1 → NTPC only,
++0.51R; 2 → NTPC + RELIANCE, +0.14R. Two days together: no cap −0.17R a trade (9 trades), cap 1 −0.01R (2), cap 2
+−0.15R (4) — 8 Dec went against the cap, 9 Dec for it. Two days are not evidence; the 4-year VPS run decides under
+the rule fixed on 8 Dec. Live stays at 0 until then.
