@@ -3,10 +3,11 @@
 1. Direction lock: once the day's first trade is taken, no trade in the opposite direction that day.
    (Both backtests: later trades against the first signal averaged -0.13R.)
 2. Daily loss limit: no new trades once the trades already closed today total DAY_LOSS_LIMIT_R or worse.
-3. Same-direction cap (experiment, off unless DAY_MAX_OPEN_SAME > 0): no new trade while that many trades in the
-   same direction are still open (pre-registered 2026-12-08: several longs at once are one bet on the market).
+3. Same-direction cap (DAY_MAX_OPEN_SAME, 1 since 2026-12-09): no new trade while that many trades in the same
+   direction are still open; the strongest signal goes first (several longs at once are one bet on the market).
+   4-year test: TRAIN equal, TEST +0.012R a trade, ~35-40% fewer trades.
 
-Otherwise there is no cap on the number of trades: every signal that passes all filters is taken.
+Otherwise there is no cap on the number of trades: every other signal that passes all filters is taken.
 The same function is used by the live app (run.py) and by the replays/backtests (evaluate.apply_filters),
 so the live list and the track record follow identical rules.
 """
