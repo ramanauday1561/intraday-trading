@@ -741,3 +741,15 @@ def test_signals_carry_todays_bars_for_the_chart():
         assert len(b) >= 3 and all(len(x) == 5 and x[0][2] == ":" for x in b)
         assert all(x[2] >= max(x[1], x[4]) - 1e-9 and x[3] <= min(x[1], x[4]) + 1e-9 for x in b)   # high >= open/close >= low
         assert abs(b[-1][4] - s["price"]["ltp"]) < 0.01
+
+
+def test_post_fed_sessions_are_the_first_nse_session_after_each_decision():
+    from engine import events
+    assert len(events.FOMC_DECISIONS) == len(set(events.FOMC_DECISIONS)) == 34
+    assert list(events.FOMC_DECISIONS) == sorted(events.FOMC_DECISIONS)
+    # Wed 2026-12-09 decision (00:30 IST Thu) -> Thu 10 Dec; Wed 2026-10-28 -> Thu 29 Oct; Thu 2024-11-07 -> Fri 8 Nov;
+    # a decision with no session within 5 days (gap in the data) is left out.
+    sessions = ["2026-10-28", "2026-10-29", "2026-12-09", "2026-12-10", "2026-12-11"]
+    assert events.post_fomc_sessions(sessions) == {"2026-10-29", "2026-12-10"}
+    assert events.post_fomc_sessions(["2024-11-07", "2024-11-08"]) == {"2024-11-08"}
+    assert events.post_fomc_sessions(["2026-09-16", "2026-09-25"]) == set()

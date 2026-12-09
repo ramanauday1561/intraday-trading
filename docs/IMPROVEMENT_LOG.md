@@ -639,3 +639,20 @@ charges and the CIs overlap almost completely.
 `engine/config.py` (live journal and every backtest/replay use it through `engine/dayrules.py`); the order server
 acts only on journal entries, so it follows. App: blocked signals show "one open" / "a trade this way is already open".
 Replays with the new default: 8 Dec BHARTIARTL only (−0.53R net), 9 Dec NTPC only (+0.51R net).
+
+## 2026-12-09 — Fed decision tonight: post-Fed sessions checked on the 4-year history (no live change)
+
+**Event:** the US Fed (FOMC) announces its decision on 9 Dec at 14:00 US Eastern = 00:30 IST 10 Dec, so 10 Dec is the
+first NSE session to react (markets reportedly expect a quarter-point hike). The engine has no event-day handling:
+scoring uses bars, NIFTY/sector and India VIX only, entries start at 10:05 (after the first 45 minutes), risk per trade
+is fixed in rupees by the stop distance, and the daily loss limit caps the day.
+**Change (analysis only, live unchanged):** `engine/events.py` lists every FOMC decision date since Nov 2022
+(federalreserve.gov calendar); `engine.analyze` adds "after Fed decision" (the first NSE session after each decision
+vs all others, TRAIN/TEST halves) and NIFTY's own behaviour on those sessions (median opening gap, day range,
+open-to-close move, 09:15–10:00 range). `server/analyze.sh fresh` reruns the backtest with today's settings.
+**Smoke run (repo archive, 90 sessions):** 3 post-Fed sessions, 1 trade (+0.29R) — too few to mean anything.
+**Rule for 10 Dec (fixed now, before the 4-year result):** on the cached 4-year trades (≈ 33 post-Fed sessions),
+sit out the post-Fed session (Stop everything in the app between 09:15 and 10:00; it only lasts that day) only if
+post-Fed trades' mean net R is worse than other trades' in BOTH the TRAIN and TEST halves. Otherwise trade normally.
+With only ~80 post-Fed trades this is weak evidence either way (both halves agreeing by chance is ~25% likely), so
+it decides one day only; a permanent Fed-day rule needs its own engine option and a pre-registered 4-year test.
