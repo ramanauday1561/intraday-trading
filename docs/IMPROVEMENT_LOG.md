@@ -603,7 +603,7 @@ The 4-year run on the VPS (`server/experiment.sh DAY_MAX_OPEN_SAME 0 1 2`) decid
 
 **Live:** 19/19 checks, 4 trades, all MOMENTUM shorts, all closed at 15:15: NTPC 10:45 (conviction 100) +0.56R,
 RELIANCE 12:45 (86) −0.33R, M&M 13:15 (66) −0.23R, SBIN 13:15 (44) +0.18R → +0.18R gross; charges ≈ 0.08R a trade,
-so ≈ −0.1R net. NIFTY opened 25,924, peaked ~26,030 at 09:45, slid to ~25,865 by 14:15 and closed 25,913 (≈ 0%).
+so ≈ −0.1R net. NIFTY opened 25,924, peaked ~26,030 at 09:45, slid to ~25,865 by 14:15 and was 25,913 at 15:15 (≈ 0%).
 The early short (NTPC) worked; RELIANCE reached +0.54R near 13:30 and gave it back in the 14:15–15:15 bounce; M&M never
 got past +0.05R. At 15:05 the four would have made +0.15R (15:15 better by 0.03R today).
 **Replay (archive Yahoo bars):** 5 shorts (NTPC +0.59R, RELIANCE at 11:15 −0.15R, ITC −0.12R, M&M −0.22R, SBIN
