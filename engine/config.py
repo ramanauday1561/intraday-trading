@@ -146,9 +146,9 @@ LATE_LAST_BAR = (13, 30)
 CHASE_MAX_ATR = 0.75
 COST_MAX_R = 0.10
 
-# Same-direction cap (experiment pre-registered 2026-12-08, docs/IMPROVEMENT_LOG.md): no new trade while this many
-# trades in the same direction are already open. 0 = no cap (live default). Env override only for backtest experiments.
-DAY_MAX_OPEN_SAME = int(_os.environ.get("DAY_MAX_OPEN_SAME", "0"))
+# Same-direction cap (pre-registered 2026-12-08, adopted 2026-12-09 after its 4-year test, docs/IMPROVEMENT_LOG.md):
+# no new trade while this many trades in the same direction are already open. 0 = no cap. Env override for experiments.
+DAY_MAX_OPEN_SAME = int(_os.environ.get("DAY_MAX_OPEN_SAME", "1"))
 
 # Scoring inputs (2026-11-19, docs/IMPROVEMENT_LOG.md). "tested" = score only on what the 4-year Kite backtest can
 # see (bars, NIFTY/sector/VIX): live option chains, futures OI, NIFTY GEX and news are still fetched and shown, but

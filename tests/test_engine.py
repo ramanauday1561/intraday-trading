@@ -285,8 +285,9 @@ def _day_bars(closes, start="2026-10-28 10:00"):
     return pd.DataFrame(rows, columns=["open", "high", "low", "close", "volume"], index=idx)
 
 
-def test_journal_status_and_carry_over():
-    from engine import journal
+def test_journal_status_and_carry_over(monkeypatch):
+    from engine import journal, dayrules
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 0)  # carry-over mechanics only (the cap is tested on its own)
     bars = _day_bars([100, 100, 101, 102, 103, 104])
     entry = {"symbol": "X", "direction": "LONG", "signal_bar": "2026-10-28T10:00:00+05:30", "stop_distance": 1.0, "rr": 2.0}
     st = journal.status(entry, bars)
@@ -506,8 +507,9 @@ def test_futures_oi_snapshots(tmp_path):
     assert sorted(json.load(open(p))) == ["2026-11-05", "2026-11-06"]
 
 
-def test_day_rules_direction_lock_and_loss_limit():
+def test_day_rules_direction_lock_and_loss_limit(monkeypatch):
     from engine import dayrules
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 0)                                # these rules on their own
     assert dayrules.gate("SHORT", "10:00", []) is None                                   # first trade: anything goes
     taken = [{"direction": "LONG", "exit_time": None, "r": None}]
     assert dayrules.gate("LONG", "10:15", taken) is None                                 # no cap on the number of trades
@@ -523,24 +525,39 @@ def test_day_rules_direction_lock_and_loss_limit():
     assert sigs[1]["risk"]["blockers"][0]["code"] == "DAY_DIRECTION"
 
 
-def test_same_direction_cap_is_off_by_default_and_counts_only_open_trades(monkeypatch):
+def test_same_direction_cap_is_one_by_default_and_counts_only_open_trades(monkeypatch):
     from engine import dayrules, config, evaluate as ev
-    assert config.DAY_MAX_OPEN_SAME == 0                                                  # live unchanged
+    assert config.DAY_MAX_OPEN_SAME == 1                                                  # live since 2026-12-09
     taken = [{"direction": "LONG", "exit_time": None, "r": None}, {"direction": "LONG", "exit_time": "10:20", "r": -0.4}]
-    assert dayrules.gate("LONG", "10:30", taken) is None                                 # default: no cap
-    assert dayrules.gate("LONG", "10:30", taken, max_same=1)["code"] == "DAY_SAME_OPEN"  # one long still open
+    assert dayrules.gate("LONG", "10:30", taken)["code"] == "DAY_SAME_OPEN"              # default: one long still open
+    assert dayrules.gate("LONG", "10:30", taken, max_same=0) is None                     # 0 = no cap
     assert dayrules.gate("LONG", "10:30", taken, max_same=2) is None                     # the 10:20 one has closed
     assert dayrules.gate("LONG", "10:15", taken, max_same=2)["code"] == "DAY_SAME_OPEN"  # both open at 10:15
+    assert dayrules.gate("SHORT", "10:30", taken)["code"] == "DAY_DIRECTION"             # direction lock still first
     t = lambda sym, tm, ex, comp: {"date": "2026-12-08", "symbol": sym, "direction": "LONG", "signal_time": tm, "exit_time": ex,
                                    "r_multiple": -0.3, "net_r": -0.3, "conviction": 50, "cost_r": 0.05, "composite": comp}
     c = [t("KOTAK", "10:15", "15:15", 0.5), t("SUN", "10:15", "11:00", 0.7), t("ONGC", "10:30", "15:15", 0.6), t("ITC", "11:15", "15:15", 0.6)]
-    assert [x["symbol"] for x in ev.apply_filters(c, day_rules=True)] == ["SUN", "KOTAK", "ONGC", "ITC"]   # no cap
-    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 1)
     assert [x["symbol"] for x in ev.apply_filters(c, day_rules=True)] == ["SUN", "ITC"]   # strongest first; ITC once SUN closed
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 0)
+    assert [x["symbol"] for x in ev.apply_filters(c, day_rules=True)] == ["SUN", "KOTAK", "ONGC", "ITC"]   # no cap
+    # live: two longs at one checkpoint -> the strongest is kept, the other is blocked with the new code
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 1)
+    mk = lambda sym, d: {"symbol": sym, "direction": d, "risk": {"blockers": []}}
+    sigs = [mk("SUN", "LONG"), mk("KOTAK", "LONG")]
+    dayrules.apply_live(sigs, [], "10:15")
+    assert [s["direction"] for s in sigs] == ["LONG", "NO_TRADE"] and sigs[1]["risk"]["blockers"][0]["code"] == "DAY_SAME_OPEN"
+    # ...and a later long waits until the journal shows the first one closed
+    entry = {"symbol": "SUN", "direction": "LONG", "status": {"state": "OPEN"}}
+    later = [mk("ONGC", "LONG")]; dayrules.apply_live(later, [entry], "10:30")
+    assert later[0]["direction"] == "NO_TRADE"
+    entry["status"] = {"state": "STOPPED", "at": "10:50", "r": -1.0}
+    later = [mk("ONGC", "LONG")]; dayrules.apply_live(later, [entry], "11:00")
+    assert later[0]["direction"] == "LONG"
 
 
-def test_backtest_selection_applies_day_rules_without_a_cap():
-    from engine import evaluate as ev
+def test_backtest_selection_applies_day_rules_without_a_cap(monkeypatch):
+    from engine import evaluate as ev, dayrules
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 0)
     t = lambda sym, d, tm, ex, r, comp=0.5: {"date": "2026-11-09", "symbol": sym, "direction": d, "signal_time": tm, "exit_time": ex,
                                              "r_multiple": r, "net_r": r, "conviction": 50, "cost_r": 0.05, "composite": comp}
     c = [t("A", "SHORT", "10:00", "15:15", 0.2), t("B", "LONG", "10:00", "15:15", 0.1, comp=0.3), t("C", "SHORT", "10:15", "10:30", -1.0),

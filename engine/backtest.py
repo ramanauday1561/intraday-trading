@@ -23,7 +23,7 @@ from . import news as newsmod
 from . import evaluate, exits
 from .config import ENTRY_FIRST_BAR, ENTRY_LAST_BAR, COST_CAPITAL, COST_RISK_PCT, INDEX_SYMBOLS, IST, LEVERAGE, UNIVERSE
 from . import charges
-from .config import EXIT_TARGET_MODE
+from .config import EXIT_TARGET_MODE, DAY_MAX_OPEN_SAME
 
 # How trades are filled and walked (2026-12-04, docs/IMPROVEMENT_LOG.md; backtest experiments only).
 #   "5m"          = as always: entry at the next 5-minute bar's open, stop/target/breakeven checked on 5-minute bars
@@ -347,7 +347,8 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
     res = {"mode": "demo" if demo else "live", "period": {"from": days[0].isoformat(), "to": days[-1].isoformat(), "sessions": len(days)},
            "resolution": "1h" if hourly else "5m",
            "scan": (f"hourly bar closes {asof[0]:02d}:{asof[1]:02d}+{asof[0]+1:02d}:{asof[1]:02d} to {(last_label//60)+1:02d}:{last_label%60:02d} IST" if hourly
-                    else f"every 15 min {asof[0]:02d}:{asof[1]:02d}-14:30 IST") + ", first signal per stock per day, day rules (direction lock, -2R daily loss limit)",
+                    else f"every 15 min {asof[0]:02d}:{asof[1]:02d}-14:30 IST") + ", first signal per stock per day, day rules (direction lock, -2R daily loss limit"
+           + (f", at most {DAY_MAX_OPEN_SAME} open trade(s) per direction)" if DAY_MAX_OPEN_SAME else ")"),
            "capital": capital, "risk_levels_pct": list(RISK_LEVELS), "news_headlines": sum(len(v) for v in news_items.values()),
            "trades_using_news": news_used, "blocker_counts": dict(blockers),
            "bias_counts": dict(bias_counts),

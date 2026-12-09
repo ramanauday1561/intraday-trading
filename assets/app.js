@@ -253,7 +253,8 @@ function replayLog(R, date) {
   return { date, mode: "replay", entries, summary: { signals: entries.length, open: 0 } };
 }
 
-// Day rules (engine/dayrules.py): the day's first trade fixes the direction; no new trades after -2R of closed trades.
+// Day rules (engine/dayrules.py): the day's first trade fixes the direction; no new trades after -2R of closed trades;
+// no new trade while one in the same direction is still open.
 // Day rules, checks and replay differences as short icon facts instead of sentences.
 function dayFacts(L, replay) {
   const es = L.entries || [], out = [];
@@ -279,10 +280,10 @@ function dayFacts(L, replay) {
 }
 
 const BLOCK_SHORT = { AGAINST_NIFTY: "vs NIFTY", LATE_ENTRY: "late", CHASE: "chasing", COST: "costs", ATR_RANGE: "range", STRUCTURE: "no breakout", HAWKES: "weak flow", LOW_CONVICTION: "weak", DAY_DIRECTION: "against day",
-  DAY_LOSS_LIMIT: "loss limit", LIQUIDITY: "illiquid", UPPER_CIRCUIT: "circuit", LOWER_CIRCUIT: "circuit", SESSION_LATE: "late", SESSION_CLOSED: "closed",
+  DAY_LOSS_LIMIT: "loss limit", DAY_SAME_OPEN: "one open", LIQUIDITY: "illiquid", UPPER_CIRCUIT: "circuit", LOWER_CIRCUIT: "circuit", SESSION_LATE: "late", SESSION_CLOSED: "closed",
   SESSION_PRE_OPEN: "pre-open", SESSION_MORATORIUM: "too early" };
 const BLOCK_WORDS = { AGAINST_NIFTY: "against the market", LATE_ENTRY: "too late in the day", CHASE: "move already done", COST: "charges too high", ATR_RANGE: "not enough range left", STRUCTURE: "no clean breakout", HAWKES: "weak order flow", LOW_CONVICTION: "weak override",
-  DAY_DIRECTION: "against today's direction", DAY_LOSS_LIMIT: "daily loss limit", LIQUIDITY: "low liquidity", UPPER_CIRCUIT: "near upper circuit", LOWER_CIRCUIT: "near lower circuit" };
+  DAY_DIRECTION: "against today's direction", DAY_LOSS_LIMIT: "daily loss limit", DAY_SAME_OPEN: "a trade this way is already open", LIQUIDITY: "low liquidity", UPPER_CIRCUIT: "near upper circuit", LOWER_CIRCUIT: "near lower circuit" };
 
 const STATE_SHORT = { OPEN: ["clock", "Open"], TARGET: ["target", "Target"], STOPPED: ["x", "Stopped"], BREAKEVEN: ["shield", "Breakeven"],
   CLOSED_1515: ["exit", "Close"], PENDING: ["clock", "Waiting"], NO_DATA: ["alert", "No data"] };

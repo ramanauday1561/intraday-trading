@@ -620,3 +620,22 @@ got past +0.05R. At 15:05 the four would have made +0.15R (15:15 better by 0.03R
 +0.51R; 2 → NTPC + RELIANCE, +0.14R. Two days together: no cap −0.17R a trade (9 trades), cap 1 −0.01R (2), cap 2
 −0.15R (4) — 8 Dec went against the cap, 9 Dec for it. Two days are not evidence; the 4-year VPS run decides under
 the rule fixed on 8 Dec. Live stays at 0 until then.
+
+**Same-direction cap, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN):**
+
+| DAY_MAX_OPEN_SAME | TRAIN mean [95% CI] | TEST mean [95% CI] |
+|---|---|---|
+| 0 (no cap, live until now) | n=632, −0.051 [−0.100, −0.007] | n=501, −0.069 [−0.123, −0.016] |
+| 1 | n=415, −0.051 [−0.108, +0.003] | n=307, −0.057 [−0.115, −0.001] |
+| 2 | n=567, −0.051 [−0.102, −0.004] | n=433, −0.068 [−0.118, −0.018] |
+
+**Passes the rule** (fixed 8 Dec: TEST and TRAIN mean net R a trade both not worse than no cap). Cap 1: TRAIN equal
+to the third decimal, TEST +0.012R. Cap 2 also passes but only by +0.001R on TEST; between two passing values (not
+specified in advance) the larger TEST gain is taken — disclosed as a small extra choice made on TEST.
+**What it does and doesn't do:** the average trade is no worse, and there are 34–39% fewer trades, so fewer charges
+and smaller bad days (one bet on the market instead of several). It is not an edge: every variant still loses after
+charges and the CIs overlap almost completely.
+**Adopted (live from the next VPS update, after the owner's go-ahead):** `DAY_MAX_OPEN_SAME` default 1 in
+`engine/config.py` (live journal and every backtest/replay use it through `engine/dayrules.py`); the order server
+acts only on journal entries, so it follows. App: blocked signals show "one open" / "a trade this way is already open".
+Replays with the new default: 8 Dec BHARTIARTL only (−0.53R net), 9 Dec NTPC only (+0.51R net).
