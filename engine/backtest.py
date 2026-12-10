@@ -273,6 +273,7 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
     blockers = defaultdict(int)
     bias_counts = defaultdict(int)  # neutral = composite below threshold; blocked = had a direction but a filter vetoed it
     closest = {}
+    breadth = defaultdict(lambda: defaultdict(int))  # (date, checkpoint) -> how many stocks lean LONG / SHORT
     news_used = 0
     for date in days:
         prior_days = [d for d in all_days if d < date][-5:]
@@ -320,6 +321,7 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
                            "hourly": hourly}
                     sig = analyse_stock(ctx)
                     if variant == "with_news":
+                        breadth[(date.isoformat(), cut.strftime("%H:%M"))][sig["bias"]] += 1
                         for bk in sig["risk"]["blockers"]:
                             blockers[bk["code"]] += 1
                         bias_counts["neutral" if sig["bias"] == "NO_TRADE" else "blocked" if sig["direction"] == "NO_TRADE" else "signal"] += 1
@@ -341,6 +343,11 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
         print(date, {k: len(v) for k, v in trades.items()}, flush=True)
     if not news_items:  # no headlines at all: both variants are the same run, computed once
         trades["without_news"] = list(trades["with_news"])
+    for v in trades.values():  # breadth at the signal's checkpoint: (stocks leaning long - short) / (long + short)
+        for t in v:
+            c = breadth.get((t["date"], t["signal_time"]), {})
+            n = c.get("LONG", 0) + c.get("SHORT", 0)
+            t["breadth"] = round((c.get("LONG", 0) - c.get("SHORT", 0)) / n, 3) if n else 0.0
     cands = trades
     trades = {k: evaluate.apply_filters(v, day_rules=True) for k, v in cands.items()}  # first signal per stock per day + day rules
     news_used = sum(abs(t["news_score"]) > 0.2 for t in trades["with_news"])
@@ -363,6 +370,7 @@ def run(asof=None, capital=100000.0, demo=False, only_date=None, fetch_news=True
     res["forward_after"] = after.isoformat() if after else None
     if keep_candidates:  # for engine.experiment: raw candidates (before selection) and the session list
         res["_cands"], res["_days"] = cands["with_news"], days
+        res["_breadth"] = {f"{d} {t}": dict(c) for (d, t), c in breadth.items()}
     res["trades"] = [{kk: vv for kk, vv in t.items() if kk not in ("per_share", "exits")} for t in sorted(trades["with_news"], key=lambda t: (t["date"], t["signal_time"]))][-400:]
     for t in res["trades"]:
         t.pop("exits", None)

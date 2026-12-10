@@ -10,6 +10,7 @@ from collections import defaultdict
 import numpy as np
 
 from . import dayrules
+from .config import DIRECTION_BREADTH
 
 CONV_MIN = (0, 50, 65, 80)
 MAX_COST_R = (None, 0.25, 0.15)      # skip trades whose round-trip cost exceeds this many R
@@ -36,6 +37,9 @@ def apply_filters(cands, conv_min=0, max_cost_r=None, max_per_day=None, day_rule
                 break
             if day_rules and dayrules.gate(t["direction"], t["signal_time"], day):
                 continue
+            if day_rules and DIRECTION_BREADTH == "on" and t.get("breadth") is not None \
+                    and (t["breadth"] < 0 if t["direction"] == "LONG" else t["breadth"] > 0):
+                continue  # against what most of the universe leans at this checkpoint (experiment, off live)
             out.append(t); taken.add(t["symbol"]); n += 1
             if day_rules:
                 day.append({"direction": t["direction"], "exit_time": t.get("exit_time"), "r": t.get("r_multiple")})

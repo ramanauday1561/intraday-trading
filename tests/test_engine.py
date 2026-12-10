@@ -753,3 +753,17 @@ def test_post_fed_sessions_are_the_first_nse_session_after_each_decision():
     assert events.post_fomc_sessions(sessions) == {"2026-10-29", "2026-12-10"}
     assert events.post_fomc_sessions(["2024-11-07", "2024-11-08"]) == {"2024-11-08"}
     assert events.post_fomc_sessions(["2026-09-16", "2026-09-25"]) == set()
+
+
+def test_breadth_experiment_is_off_by_default_and_blocks_trades_against_the_universe(monkeypatch):
+    from engine import config, evaluate as ev, dayrules
+    assert config.DIRECTION_BREADTH == "off"                                            # live unchanged
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 0)
+    t = lambda sym, d, tm, b: {"date": "2026-12-10", "symbol": sym, "direction": d, "signal_time": tm, "exit_time": "15:15",
+                               "r_multiple": -0.5, "net_r": -0.5, "conviction": 50, "cost_r": 0.05, "composite": 0.5, "breadth": b}
+    c = [t("SBIN", "LONG", "11:30", -0.9), t("ITC", "LONG", "12:00", 0.0), t("TCS", "LONG", "12:15", 0.4)]
+    assert [x["symbol"] for x in ev.apply_filters(c, day_rules=True)] == ["SBIN", "ITC", "TCS"]
+    monkeypatch.setattr(ev, "DIRECTION_BREADTH", "on")
+    assert [x["symbol"] for x in ev.apply_filters(c, day_rules=True)] == ["ITC", "TCS"]   # a tie (0) is allowed
+    s = [dict(t("NTPC", "SHORT", "10:45", 0.3), direction="SHORT")]
+    assert ev.apply_filters(s, day_rules=True) == []

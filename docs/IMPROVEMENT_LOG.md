@@ -670,3 +670,29 @@ open-to-close 0.40 vs 0.38, 09:15–10:00 range 0.44 vs 0.44.
 (−0.094 vs −0.106), so the rule fixed in advance says don't sit out; the difference is well inside the noise (69
 trades, CI ±0.1R). NIFTY opens with a slightly larger gap after a Fed decision, but the day is not wider and the first
 45 minutes are the same; the engine's first entry is at 10:05, after the gap. No Fed-day rule is added.
+
+## 2026-12-10 — Review: one long against a falling market (−0.56R); breadth experiment registered
+
+**Live (first day with the one-open-per-direction cap; day after the Fed's quarter-point hike):** 19/19 checks,
+1 trade: SBIN long 11:30 (conviction 53) at 1140.6, closed 15:15 at 1131.1, −0.56R gross (best +0.08R, worst −0.77R;
+−0.59R at 15:05). NIFTY opened flat after the Fed (25,900 vs 25,913 the evening before; India VIX 14.45 → 14.54) and
+slid all day to ~25,760 (−0.5%). 55 of the 57 closest candidates leaned short, blocked mostly by HAWKES 52,
+STRUCTURE 46, CHASE 27. The cap did not act (one signal all day).
+**Replay (archive Yahoo bars):** 1 trade, HINDUNILVR short 10:15 −0.17R (−0.25R net). Live (Kite bars) took SBIN
+long instead. **Since 20 Nov:** 14 sessions, 23 trades, −3.77R gross.
+
+**What went wrong:** third time (20 Nov, 23 Nov, 10 Dec) the day's trades went against where the whole market was
+leaning. The NIFTY-direction filter (`nifty`) already failed its 4-year test on 21 Nov (TEST −0.001R, TRAIN +0.027R),
+so it is not re-tested. A related but different measure has never been tested: the engine's own breadth — how many
+of the scanned stocks lean long vs short at that checkpoint. At 11:30 today 9 leaned short and 3 long (−0.50).
+Disclosure: breadth is correlated with NIFTY's direction, so this is a close cousin of a failed idea; the rule below
+is fixed in advance and applied as written.
+
+**Change (backtest option, live unchanged):** `DIRECTION_BREADTH` (default `off`). `on` = take a long only if at
+least as many scanned stocks lean long as short at that checkpoint (a short: the reverse; a tie is allowed). Each
+backtest trade now carries `breadth` = (long − short) / (long + short) at its checkpoint.
+**Today's replay:** off and on identical (the replay's HINDUNILVR short agreed with breadth −0.73); the live SBIN long
+at 11:30 (breadth −0.50) would have been blocked.
+**Test (rule fixed now), 4-year Kite history, live rules (incl. the cap):** `DIRECTION_BREADTH` off vs on. `on` is
+adopted only if its TEST and TRAIN mean net R a trade are both not worse than `off`; then live gets it (separate,
+tested change, with the owner's go-ahead).
