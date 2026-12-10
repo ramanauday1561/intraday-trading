@@ -696,3 +696,6 @@ at 11:30 (breadth −0.50) would have been blocked.
 **Test (rule fixed now), 4-year Kite history, live rules (incl. the cap):** `DIRECTION_BREADTH` off vs on. `on` is
 adopted only if its TEST and TRAIN mean net R a trade are both not worse than `off`; then live gets it (separate,
 tested change, with the owner's go-ahead).
+**Smoke run (repo's Yahoo archive, 91 sessions 30 Jul–10 Dec, no news; not the decision):** off TRAIN n=26 −0.417R,
+TEST n=34 −0.102R; on TRAIN n=21 −0.317R, TEST n=26 −0.123R. Better in TRAIN, worse in TEST — the same split the
+`nifty` filter showed. The 4-year run on the VPS (`server/experiment.sh DIRECTION_BREADTH off on`) decides.
