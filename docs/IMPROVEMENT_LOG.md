@@ -699,3 +699,15 @@ tested change, with the owner's go-ahead).
 **Smoke run (repo's Yahoo archive, 91 sessions 30 Jul–10 Dec, no news; not the decision):** off TRAIN n=26 −0.417R,
 TEST n=34 −0.102R; on TRAIN n=21 −0.317R, TEST n=26 −0.123R. Better in TRAIN, worse in TEST — the same split the
 `nifty` filter showed. The 4-year run on the VPS (`server/experiment.sh DIRECTION_BREADTH off on`) decides.
+
+**Breadth, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN; live rules incl. cap 1):**
+
+| DIRECTION_BREADTH | TRAIN n, mean [95% CI] | TEST n, mean [95% CI] |
+|---|---|---|
+| off (live) | 415, −0.051 [−0.108, +0.003] | 307, −0.057 [−0.115, −0.001] |
+| on | 353, −0.043 [−0.100, +0.011] | 264, −0.064 [−0.123, −0.006] |
+
+**Decision: keep `off`.** Better in TRAIN by 0.008R but worse in TEST by 0.007R; the rule required not worse in both.
+Same split as the `nifty` filter (21 Nov): siding with the market's direction helped in the older 60% of the history
+and hurt in the most recent 40%. The `off` row equals the cap-1 result of 9 Dec, confirming the run used live settings.
+Market-direction filters (NIFTY, breadth) are now both tested and rejected; not re-tested in another form.
