@@ -711,3 +711,16 @@ TEST n=34 −0.102R; on TRAIN n=21 −0.317R, TEST n=26 −0.123R. Better in TRA
 Same split as the `nifty` filter (21 Nov): siding with the market's direction helped in the older 60% of the history
 and hurt in the most recent 40%. The `off` row equals the cap-1 result of 9 Dec, confirming the run used live settings.
 Market-direction filters (NIFTY, breadth) are now both tested and rejected; not re-tested in another form.
+
+## 2026-12-11 — Review: one long with a rally, flat (−0.03R); no change
+
+**Live:** 19/19 checks, 1 trade: RELIANCE long 11:00 (conviction 53) at 1284.2, closed 15:15 at 1283.6, −0.03R gross
+(≈ −0.11R net; best +0.33R, worst −0.54R). NIFTY gapped down (25,760 the evening before → 25,590 open, −0.7%), then
+rallied most of the day to ~25,930 at 15:15 (+1.3% from the open). 37 of the 57 closest candidates leaned long; blocked
+mostly by HAWKES 45, STRUCTURE 37, CHASE 29. The cap did not act (one signal).
+**Replay (archive Yahoo bars):** 1 trade, BAJFINANCE short 10:15, stopped at −1.0R (−1.07R net) as the market
+reversed up; live (Kite bars) did not take it. **Since 20 Nov:** 15 sessions, 24 trades, −3.80R gross.
+
+**No change.** Today's shape (gap down, then a reversal up) is already covered: the opening gap was one of the 4-year
+feature-study inputs (no predictive value), and the failed-gap fade (C) and gap-and-go (G) ideas found no edge after
+charges. Market-direction filters (NIFTY, breadth) and exit changes were tested and rejected. Nothing new to test.
