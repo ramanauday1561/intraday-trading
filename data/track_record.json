@@ -998,22 +998,44 @@
     }
    ],
    "net_r": -0.239
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "8e0ca2b",
+   "trades": [
+    {
+     "symbol": "BAJFINANCE",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1073.6,
+     "exit": 1094.1,
+     "reason": "STOP",
+     "r_multiple": -1.0,
+     "net_r": -1.067,
+     "conviction": 74,
+     "news_bucket": "no_news",
+     "stop_distance": 20.5,
+     "size_mult": 0.5
+    }
+   ],
+   "net_r": -1.067
   }
  ],
  "summary": {
-  "trades": 54,
-  "win_rate_pct": 40.7,
-  "avg_net_r": -0.058,
-  "total_net_r": -3.1,
-  "profit_factor": 0.69,
-  "sessions": 27,
-  "sessions_with_trades": 27,
+  "trades": 55,
+  "win_rate_pct": 40.0,
+  "avg_net_r": -0.076,
+  "total_net_r": -4.2,
+  "profit_factor": 0.62,
+  "sessions": 28,
+  "sessions_with_trades": 28,
   "net_r_ci95": [
-   -0.2,
-   0.091
+   -0.219,
+   0.069
   ],
   "from": "2026-11-02",
-  "to": "2026-12-10"
+  "to": "2026-12-11"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
