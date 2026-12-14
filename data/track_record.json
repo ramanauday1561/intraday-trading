@@ -1020,22 +1020,44 @@
     }
    ],
    "net_r": -1.067
+  },
+  {
+   "date": "2026-12-14",
+   "engine": "f006a24",
+   "trades": [
+    {
+     "symbol": "JSWSTEEL",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1317.2,
+     "exit": 1303.5,
+     "reason": "EOD",
+     "r_multiple": -0.684,
+     "net_r": -0.766,
+     "conviction": 100,
+     "news_bucket": "no_news",
+     "stop_distance": 20.03,
+     "size_mult": 0.5
+    }
+   ],
+   "net_r": -0.766
   }
  ],
  "summary": {
-  "trades": 55,
-  "win_rate_pct": 40.0,
-  "avg_net_r": -0.076,
-  "total_net_r": -4.2,
-  "profit_factor": 0.62,
-  "sessions": 28,
-  "sessions_with_trades": 28,
+  "trades": 56,
+  "win_rate_pct": 39.3,
+  "avg_net_r": -0.089,
+  "total_net_r": -5.0,
+  "profit_factor": 0.58,
+  "sessions": 29,
+  "sessions_with_trades": 29,
   "net_r_ci95": [
-   -0.219,
-   0.069
+   -0.232,
+   0.051
   ],
   "from": "2026-11-02",
-  "to": "2026-12-11"
+  "to": "2026-12-14"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
