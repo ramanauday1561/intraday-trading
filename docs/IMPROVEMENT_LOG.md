@@ -745,3 +745,8 @@ direction lock no longer blocks an HCLTECH short at 12:00 (cost 0.059R), +0.14R 
 **Test (rule fixed now), 4-year Kite history, live rules:** `COST_MAX_R` 0.10 vs 0.08 vs 0.06. A lower limit is
 adopted only if its TEST and TRAIN mean net R a trade are both not worse than 0.10; if both pass, the one with the
 better TEST mean is taken. Then live gets it (separate, tested change, with the owner's go-ahead).
+**Smoke run (repo's Yahoo archive, 93 sessions 30 Jul–14 Dec; not the decision):** 0.10 TRAIN n=27 −0.391R, TEST
+n=35 −0.162R; 0.08 TRAIN n=6 −0.160R, TEST n=30 −0.160R; 0.06 TRAIN n=0, TEST n=10 −0.121R. A lower limit removes
+most trades in calm stretches (Aug–Oct here), so a mean over a handful of trades would decide the test by luck.
+**Rule addition (made after this smoke run, before the 4-year result):** a lower limit must also keep at least half
+of 0.10's trades in BOTH TRAIN and TEST (as the 1-minute pullback rule of 4 Dec did).
