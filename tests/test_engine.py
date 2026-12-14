@@ -767,3 +767,8 @@ def test_breadth_experiment_is_off_by_default_and_blocks_trades_against_the_univ
     assert [x["symbol"] for x in ev.apply_filters(c, day_rules=True)] == ["ITC", "TCS"]   # a tie (0) is allowed
     s = [dict(t("NTPC", "SHORT", "10:45", 0.3), direction="SHORT")]
     assert ev.apply_filters(s, day_rules=True) == []
+
+
+def test_cost_threshold_default_is_unchanged():
+    from engine import config
+    assert config.COST_MAX_R == 0.10   # live unchanged until the 4-year test decides
