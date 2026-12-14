@@ -750,3 +750,18 @@ n=35 −0.162R; 0.08 TRAIN n=6 −0.160R, TEST n=30 −0.160R; 0.06 TRAIN n=0, T
 most trades in calm stretches (Aug–Oct here), so a mean over a handful of trades would decide the test by luck.
 **Rule addition (made after this smoke run, before the 4-year result):** a lower limit must also keep at least half
 of 0.10's trades in BOTH TRAIN and TEST (as the 1-minute pullback rule of 4 Dec did).
+
+**Cost limit, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN; live rules):**
+
+| COST_MAX_R | TRAIN n, mean [95% CI] | TEST n, mean [95% CI] |
+|---|---|---|
+| 0.10 (live) | 415, −0.051 [−0.108, +0.003] | 307, −0.057 [−0.115, −0.001] |
+| 0.08 | 173, −0.023 [−0.092, +0.044] | 135, −0.038 [−0.114, +0.036] |
+| 0.06 | 39, −0.009 [−0.144, +0.126] | 53, −0.093 [−0.198, +0.018] |
+
+**Decision under the rule as written: keep 0.10.** 0.08 is better per trade in both halves (TRAIN +0.028R, TEST
++0.019R) but keeps only 42% (TRAIN) and 44% (TEST) of 0.10's trades, below the at-least-half guard added on 14 Dec;
+0.06 fails both the guard and TEST. Disclosure: without that guard 0.08 would pass. What 0.08 would mean: on the TEST
+period, total ≈ −5.1R (135 × −0.038) vs −17.5R (307 × −0.057) — much less lost, mostly by trading less; still no edge
+(every CI includes or sits below zero). Changing the limit anyway is the owner's call, recorded as a departure from
+the pre-registered rule.
