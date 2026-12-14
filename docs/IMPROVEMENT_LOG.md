@@ -724,3 +724,24 @@ reversed up; live (Kite bars) did not take it. **Since 20 Nov:** 15 sessions, 24
 **No change.** Today's shape (gap down, then a reversal up) is already covered: the opening gap was one of the 4-year
 feature-study inputs (no predictive value), and the failed-gap fade (C) and gap-and-go (G) ideas found no edge after
 charges. Market-direction filters (NIFTY, breadth) and exit changes were tested and rejected. Nothing new to test.
+
+## 2026-12-14 — Review: one flat long (−0.04R); cost-threshold experiment registered
+
+**Live:** 19/19 checks, 1 trade: M&M long 12:30 (conviction 73) at 3517.0, closed 15:15 at 3514.6, −0.04R gross
+(≈ −0.1R net; best +0.13R, worst −0.24R; the 12:45 signal was M&M again, already in the journal). NIFTY opened higher
+(25,989 vs 25,929 on Friday), fell to ~25,813 by 12:15 and closed ~25,865 at 15:15 (−0.5% from the open); 41 of the
+57 closest candidates leaned short (HAWKES 46, STRUCTURE 43, CHASE 23). India VIX 14.84 → 14.95.
+**Replay (archive Yahoo bars):** 1 trade, JSWSTEEL long 10:15, −0.73R (−0.81R net); live (Kite bars) did not take it.
+**Since 20 Nov:** 16 sessions, 25 trades, −3.84R gross (≈ −6R after charges at ~0.08–0.1R a trade).
+
+**What the record says:** before charges the engine is about flat (4-year: +0.013R a trade); charges (~0.1R) are the
+loss. The `cost` filter (no entry when the round trip's charges exceed `COST_MAX_R` = 0.10R at the order server's
+sizing) was set on 18 Nov and never tuned. Charges are mostly a % of turnover, so a lower limit keeps only trades with
+wider stops (in % of price). The 4-year breakdown of 18 Nov showed net loss shrinking with cost (0.04–0.06R: −0.016R a
+trade; 0.12–0.2R: −0.133R) while gross stayed flat.
+**Change (backtest option, live unchanged):** `COST_MAX_R` reads an env override (default 0.10 as live).
+**Today's replay:** 0.10 → JSWSTEEL long (cost 0.087R) −0.81R net; 0.08 and 0.06 → JSWSTEEL skipped, so the
+direction lock no longer blocks an HCLTECH short at 12:00 (cost 0.059R), +0.14R net. One day.
+**Test (rule fixed now), 4-year Kite history, live rules:** `COST_MAX_R` 0.10 vs 0.08 vs 0.06. A lower limit is
+adopted only if its TEST and TRAIN mean net R a trade are both not worse than 0.10; if both pass, the one with the
+better TEST mean is taken. Then live gets it (separate, tested change, with the owner's go-ahead).

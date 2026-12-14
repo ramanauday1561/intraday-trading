@@ -144,7 +144,8 @@ ATR_RANGE_MODE = _os.environ.get("ATR_RANGE_MODE", "current")
 ENTRY_FILTERS = {f for f in _os.environ.get("ENTRY_FILTERS", "late,chase,cost").split(",") if f and f != "none"}
 LATE_LAST_BAR = (13, 30)
 CHASE_MAX_ATR = 0.75
-COST_MAX_R = 0.10
+# COST_MAX_R env override: experiment pre-registered 2026-12-14 (0.10 live vs 0.08 vs 0.06), backtest only until adopted.
+COST_MAX_R = float(_os.environ.get("COST_MAX_R", "0.10"))
 
 # Same-direction cap (pre-registered 2026-12-08, adopted 2026-12-09 after its 4-year test, docs/IMPROVEMENT_LOG.md):
 # no new trade while this many trades in the same direction are already open. 0 = no cap. Env override for experiments.
