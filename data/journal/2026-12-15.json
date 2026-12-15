@@ -1,0 +1,503 @@
+{
+ "date": "2026-12-15",
+ "mode": "live",
+ "updated": "2026-12-15T13:21:06+05:30",
+ "entries": [
+  {
+   "symbol": "HAL",
+   "name": "Hindustan Aeronautics",
+   "direction": "LONG",
+   "setup": "MOMENTUM",
+   "conviction": 62,
+   "signal_bar": "2026-12-15T11:30:00+05:30",
+   "signal_time": "11:30",
+   "ref_price": 5444.0,
+   "stop_distance": 93.16,
+   "rr": 2.0,
+   "option_idea": {
+    "action": "BUY CE",
+    "strike": 5450,
+    "type": "CE",
+    "expiry": "2026-12-29",
+    "days_to_expiry": 14,
+    "premium_est": 118.0,
+    "premium_stop_est": 71.42,
+    "premium_target_est": 211.16,
+    "live": true,
+    "note": "Real listed contract and last traded premium from Zerodha Kite. 1 lot = 150 shares. Exit levels are estimates (delta ~0.5; time decay and IV changes ignored).",
+    "tradingsymbol": "HAL26DEC5450CE",
+    "lot_size": 150,
+    "lot_cost": 17700.0
+   },
+   "breakeven_after_r": 1.0,
+   "size_mult": 1.0,
+   "contradiction": null,
+   "status": {
+    "state": "OPEN",
+    "fill": 5445.0,
+    "stop": 5351.84,
+    "stop_now": 5351.84,
+    "target": 5631.32,
+    "price": 5465.0,
+    "at": "13:15",
+    "r": 0.21
+   }
+  }
+ ],
+ "checks": {
+  "10:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "ICICIBANK",
+     "bias": "SHORT",
+     "composite": -0.441,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "POWERGRID",
+     "bias": "SHORT",
+     "composite": -0.435,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.394,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BAJFINANCE",
+     "bias": "SHORT",
+     "composite": -0.488,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "ICICIBANK",
+     "bias": "SHORT",
+     "composite": -0.476,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.457,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "KOTAKBANK",
+     "bias": "SHORT",
+     "composite": -0.532,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BAJFINANCE",
+     "bias": "SHORT",
+     "composite": -0.516,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "ICICIBANK",
+     "bias": "SHORT",
+     "composite": -0.497,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "NTPC",
+     "bias": "LONG",
+     "composite": 0.471,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "AXISBANK",
+     "bias": "SHORT",
+     "composite": -0.417,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "bias": "SHORT",
+     "composite": -0.365,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SBIN",
+     "bias": "SHORT",
+     "composite": -0.493,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.435,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "LONG",
+     "composite": 0.424,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.567,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "LONG",
+     "composite": 0.413,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HINDUNILVR",
+     "bias": "SHORT",
+     "composite": -0.387,
+     "blockers": [
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:30": {
+   "signals": 1,
+   "closest": [
+    {
+     "symbol": "TCS",
+     "bias": "LONG",
+     "composite": 0.47,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "INFY",
+     "bias": "LONG",
+     "composite": 0.44,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.397,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.406,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HDFCBANK",
+     "bias": "SHORT",
+     "composite": -0.399,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "LONG",
+     "composite": 0.375,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "WIPRO",
+     "bias": "LONG",
+     "composite": 0.443,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "LONG",
+     "composite": 0.36,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BAJFINANCE",
+     "bias": "SHORT",
+     "composite": -0.358,
+     "blockers": [
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "WIPRO",
+     "bias": "LONG",
+     "composite": 0.42,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "bias": "SHORT",
+     "composite": -0.39,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "LONG",
+     "composite": 0.38,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "M&M",
+     "bias": "LONG",
+     "composite": 0.485,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.468,
+     "blockers": [
+      "DAY_SAME_OPEN"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "LONG",
+     "composite": 0.441,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.435,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "LONG",
+     "composite": 0.41,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HINDALCO",
+     "bias": "LONG",
+     "composite": 0.408,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.52,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HCLTECH",
+     "bias": "LONG",
+     "composite": 0.383,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.372,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.626,
+     "blockers": [
+      "CHASE",
+      "COST"
+     ]
+    },
+    {
+     "symbol": "MARUTI",
+     "bias": "LONG",
+     "composite": 0.467,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.416,
+     "blockers": [
+      "HAWKES"
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "signals": 1,
+  "net_r_gross": 0.21,
+  "open": 1
+ }
+}
