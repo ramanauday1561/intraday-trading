@@ -765,3 +765,19 @@ of 0.10's trades in BOTH TRAIN and TEST (as the 1-minute pullback rule of 4 Dec 
 period, total ≈ −5.1R (135 × −0.038) vs −17.5R (307 × −0.057) — much less lost, mostly by trading less; still no edge
 (every CI includes or sits below zero). Changing the limit anyway is the owner's call, recorded as a departure from
 the pre-registered rule.
+
+## 2026-12-15 — Review: one long, +0.46R gross; first day the cap acted; no change
+
+**Live:** 19/19 checks, 1 trade: HAL long 11:30 (MOMENTUM, conviction 62) at 5445.0, closed 15:15 at 5488.0,
++0.46R gross (charges ≈ 0.074R, so ≈ +0.39R net; worst −0.09R, best +0.53R). NIFTY opened ~26,006 (prev close
+25,886), fell to ~25,875 by 10:45, rallied to ~25,996 at 13:15 and closed ~25,931 at 15:15. India VIX 14.95 → 14.3.
+33 of the 57 closest candidates leaned long; blocked mostly by HAWKES 48, STRUCTURE 42, CHASE 25, LATE_ENTRY 12.
+**The same-direction cap acted for the first time live:** LT long at 12:30 was blocked only by DAY_SAME_OPEN (HAL
+open). On the archive bars LT moved +0.8% from the next open to 15:15 (worst −0.26%, best +1.04%); with a stop like
+HAL's (1.7% of price) that is about +0.5R gross forgone. At 13:15 and 13:30 LT was also blocked by CHASE and COST.
+**Replay (archive Yahoo bars):** 0 trades; live (Kite bars) took HAL. Replay and live have now differed on 11, 14 and
+15 Dec because the repo archive holds Yahoo bars while live and the 4-year tests use Kite bars.
+**Since 20 Nov:** 17 sessions, 26 trades, −3.38R gross.
+
+**No change.** A winning day gives no reason to change rules. The cap's forgone LT gain is one day against a 4-year
+test that already counted such misses (cap 1: TEST −0.057R vs −0.069R a trade with fewer trades). Nothing new to test.
