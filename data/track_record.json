@@ -1051,7 +1051,7 @@
   },
   {
    "date": "2026-12-16",
-   "engine": "cfdde86",
+   "engine": "b65d667",
    "trades": [
     {
      "symbol": "TCS",
@@ -1067,22 +1067,37 @@
      "news_bucket": "no_news",
      "stop_distance": 52.61,
      "size_mult": 0.5
+    },
+    {
+     "symbol": "RELIANCE",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:30",
+     "entry": 1256.5,
+     "exit": 1241.6,
+     "reason": "EOD",
+     "r_multiple": 0.764,
+     "net_r": 0.684,
+     "conviction": 97,
+     "news_bucket": "no_news",
+     "stop_distance": 19.49,
+     "size_mult": 0.5
     }
    ],
-   "net_r": 0.229
+   "net_r": 0.913
   }
  ],
  "summary": {
-  "trades": 57,
-  "win_rate_pct": 40.4,
-  "avg_net_r": -0.083,
-  "total_net_r": -4.7,
-  "profit_factor": 0.6,
+  "trades": 58,
+  "win_rate_pct": 41.4,
+  "avg_net_r": -0.07,
+  "total_net_r": -4.0,
+  "profit_factor": 0.66,
   "sessions": 31,
   "sessions_with_trades": 30,
   "net_r_ci95": [
-   -0.224,
-   0.067
+   -0.215,
+   0.079
   ],
   "from": "2026-11-02",
   "to": "2026-12-16"
