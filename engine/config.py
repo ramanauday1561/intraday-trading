@@ -147,9 +147,10 @@ CHASE_MAX_ATR = 0.75
 # COST_MAX_R env override: experiment pre-registered 2026-12-14 (0.10 live vs 0.08 vs 0.06), backtest only until adopted.
 COST_MAX_R = float(_os.environ.get("COST_MAX_R", "0.10"))
 
-# Same-direction cap (pre-registered 2026-12-08, adopted 2026-12-09 after its 4-year test, docs/IMPROVEMENT_LOG.md):
-# no new trade while this many trades in the same direction are already open. 0 = no cap. Env override for experiments.
-DAY_MAX_OPEN_SAME = int(_os.environ.get("DAY_MAX_OPEN_SAME", "1"))
+# Same-direction cap (pre-registered 2026-12-08, live 2026-12-09..2026-12-16, removed 2026-12-16 at the owner's
+# request; docs/IMPROVEMENT_LOG.md): no new trade while this many trades in the same direction are already open.
+# 0 = no cap (live). Env override for experiments.
+DAY_MAX_OPEN_SAME = int(_os.environ.get("DAY_MAX_OPEN_SAME", "0"))
 
 # Breadth experiment (pre-registered 2026-12-10, docs/IMPROVEMENT_LOG.md): "on" = take a long only if at least as many
 # of the scanned stocks lean long as short at that checkpoint (a short: the reverse). "off" = as live. Backtest only.
