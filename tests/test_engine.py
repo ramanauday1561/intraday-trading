@@ -525,11 +525,13 @@ def test_day_rules_direction_lock_and_loss_limit(monkeypatch):
     assert sigs[1]["risk"]["blockers"][0]["code"] == "DAY_DIRECTION"
 
 
-def test_same_direction_cap_is_one_by_default_and_counts_only_open_trades(monkeypatch):
+def test_same_direction_cap_is_off_by_default_and_counts_only_open_trades(monkeypatch):
     from engine import dayrules, config, evaluate as ev
-    assert config.DAY_MAX_OPEN_SAME == 1                                                  # live since 2026-12-09
+    assert config.DAY_MAX_OPEN_SAME == 0                                                  # removed 2026-12-16 (owner)
+    assert dayrules.gate("LONG", "10:30", [{"direction": "LONG", "exit_time": None, "r": None}]) is None  # no cap live
+    monkeypatch.setattr(dayrules, "DAY_MAX_OPEN_SAME", 1)                                 # the option, when set to 1
     taken = [{"direction": "LONG", "exit_time": None, "r": None}, {"direction": "LONG", "exit_time": "10:20", "r": -0.4}]
-    assert dayrules.gate("LONG", "10:30", taken)["code"] == "DAY_SAME_OPEN"              # default: one long still open
+    assert dayrules.gate("LONG", "10:30", taken)["code"] == "DAY_SAME_OPEN"              # cap 1: one long still open
     assert dayrules.gate("LONG", "10:30", taken, max_same=0) is None                     # 0 = no cap
     assert dayrules.gate("LONG", "10:30", taken, max_same=2) is None                     # the 10:20 one has closed
     assert dayrules.gate("LONG", "10:15", taken, max_same=2)["code"] == "DAY_SAME_OPEN"  # both open at 10:15

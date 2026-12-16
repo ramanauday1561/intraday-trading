@@ -801,3 +801,16 @@ cost the 4-year test already counted: cap 1 removed 34–39% of trades and still
 hurt is the selective reading the pre-registered rules exist to prevent. Variants that would have helped today
 (swap to a stronger later signal, allow a second trade while the first is open) are fitted to these two days; not
 registered.
+
+## 2026-12-16 — Same-direction cap removed at the owner's request (back to no cap)
+
+**Change (live):** `DAY_MAX_OPEN_SAME` default 1 → 0. Every signal that passes the filters is taken again, as before
+9 Dec; the direction lock and the −2R daily loss limit stay. The option stays available for experiments.
+**Owner's decision, a departure from the pre-registered result**, recorded as such: the cap passed its 4-year test
+(cap 1 TRAIN −0.051R n=415 vs no cap −0.051R n=632; TEST −0.057R n=307 vs −0.069R n=501), and its live record is 6
+sessions (9–16 Dec). The owner chose to remove it after it blocked later winners on 15 Dec (LT) and 16 Dec (TCS,
+RELIANCE). What to expect: about 1.5–1.6× as many trades and charges; the 4-year TEST mean was 0.012R a trade worse
+without the cap; neither setting has an edge after charges.
+**Backtest on today's data, no cap (archive Yahoo bars):** 16 Dec — TCS short 11:15 +0.30R and RELIANCE short 11:30
++0.78R gross (avg +0.47R net); with the cap only TCS was taken. 15 Dec — no trade either way on these bars.
+Live check: a TCS short at 11:15 is now allowed while a BHARTIARTL short is open.
