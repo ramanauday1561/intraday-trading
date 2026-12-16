@@ -781,3 +781,23 @@ HAL's (1.7% of price) that is about +0.5R gross forgone. At 13:15 and 13:30 LT w
 
 **No change.** A winning day gives no reason to change rules. The cap's forgone LT gain is one day against a 4-year
 test that already counted such misses (cap 1: TEST −0.057R vs −0.069R a trade with fewer trades). Nothing new to test.
+
+## 2026-12-16 — Review: one short on a falling day, −0.34R; the cap blocked two winners; no change
+
+**Live:** 19/19 checks, 1 trade: BHARTIARTL short 10:30 (MOMENTUM, conviction 92) at 2005.8, closed 15:15 at 2016.4,
+−0.34R gross (charges ≈ 0.082R, so ≈ −0.42R net; best +0.04R, worst −0.53R). NIFTY fell most of the day: prev close
+25,940, open ~25,791, ~25,653 at 15:15 (−1.1%). India VIX 14.2 → 14.5. 51 of the 57 closest candidates leaned short;
+blocked mostly by STRUCTURE 44, HAWKES 35, CHASE 31, LATE_ENTRY 12.
+**The cap blocked two shorts while BHARTIARTL was open:** TCS at 11:15 and RELIANCE at 11:30 (DAY_SAME_OPEN their only
+blocker). On the archive bars, from the next open to 15:15: TCS +0.59% (replay +0.30R gross), RELIANCE +1.19% (with a
+stop like TCS's, 2.0% of price, about +0.6R). Together about +0.9R gross forgone; the day would have been ≈ +0.5R
+gross instead of −0.34R.
+**Replay (archive Yahoo bars):** 1 trade, TCS short 11:15, +0.30R (+0.24R net); live (Kite bars) signalled
+BHARTIARTL first, which then held the one short slot. **Since 20 Nov:** 18 sessions, 27 trades, −3.72R gross.
+
+**No change.** Two days in a row the cap blocked later winners (LT on 15 Dec, TCS and RELIANCE today). That is the
+cost the 4-year test already counted: cap 1 removed 34–39% of trades and still came out no worse per trade (TEST
+−0.057R vs −0.069R). Two days are too few to reverse a test over ~1,000 sessions, and judging a filter by the days it
+hurt is the selective reading the pre-registered rules exist to prevent. Variants that would have helped today
+(swap to a stronger later signal, allow a second trade while the first is open) are fitted to these two days; not
+registered.
