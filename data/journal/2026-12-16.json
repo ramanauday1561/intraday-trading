@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-16",
+ "mode": "live",
+ "updated": "2026-12-16T10:21:05+05:30",
+ "entries": [],
+ "checks": {
+  "10:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SBIN",
+     "bias": "SHORT",
+     "composite": -0.477,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "INFY",
+     "bias": "SHORT",
+     "composite": -0.448,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ICICIBANK",
+     "bias": "SHORT",
+     "composite": -0.432,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "INFY",
+     "bias": "SHORT",
+     "composite": -0.577,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "RELIANCE",
+     "bias": "SHORT",
+     "composite": -0.472,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TATASTEEL",
+     "bias": "LONG",
+     "composite": 0.401,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "signals": 0,
+  "net_r_gross": 0.0,
+  "open": 0
+ }
+}
