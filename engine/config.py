@@ -152,6 +152,9 @@ COST_MAX_R = float(_os.environ.get("COST_MAX_R", "0.10"))
 # 0 = no cap (live). Env override for experiments.
 DAY_MAX_OPEN_SAME = int(_os.environ.get("DAY_MAX_OPEN_SAME", "0"))
 
+# Direction lock on/off (on = live since 2026-11-09). "off" only for the 4-year experiment registered 2026-12-17.
+DAY_DIRECTION_LOCK = _os.environ.get("DAY_DIRECTION_LOCK", "on").strip().lower()
+
 # Breadth experiment (pre-registered 2026-12-10, docs/IMPROVEMENT_LOG.md): "on" = take a long only if at least as many
 # of the scanned stocks lean long as short at that checkpoint (a short: the reverse). "off" = as live. Backtest only.
 DIRECTION_BREADTH = _os.environ.get("DIRECTION_BREADTH", "off").strip().lower()
