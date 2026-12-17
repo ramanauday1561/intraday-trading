@@ -814,3 +814,29 @@ without the cap; neither setting has an edge after charges.
 **Backtest on today's data, no cap (archive Yahoo bars):** 16 Dec — TCS short 11:15 +0.30R and RELIANCE short 11:30
 +0.78R gross (avg +0.47R net); with the cap only TCS was taken. 15 Dec — no trade either way on these bars.
 Live check: a TCS short at 11:15 is now allowed while a BHARTIARTL short is open.
+
+## 2026-12-17 — Review: one long, +0.29R; direction-lock experiment registered
+
+**Live (first day with no same-direction cap):** 19/19 checks, 1 trade: CIPLA long 10:15 (MOMENTUM, conviction 63) at
+1520.4, closed 15:15 at 1526.3, +0.29R gross (charges ≈ 0.088R, so ≈ +0.20R net; worst −0.18R, best +0.54R). The
+pharma index rose all day (+1.6%). NIFTY: prev close 25,651, open ~25,596, low ~25,511 at 09:45, ~25,642 at 15:15.
+India VIX 14.55 → 14.2. Closest candidates: 30 short, 27 long (STRUCTURE 47, HAWKES 39, CHASE 21, LATE_ENTRY 12).
+**Missed:** ITC long — live saw it at 12:00 after a jump (CHASE); on the archive bars it signalled at 11:45 and hit its
+2R target. TCS short 12:30 — blocked only by the direction lock (day's first trade was long); from the next open to
+15:15 it fell 1.59% (worst −0.32%), about +0.8R with a 2% stop.
+**Replay (archive Yahoo bars):** CIPLA long +0.33R and ITC long +2.0R (target), avg +1.07R net.
+**Since 20 Nov:** 19 sessions, 28 trades, −3.43R gross.
+
+**Why test the direction lock:** it went live on 9 Nov on in-sample evidence only (trades against the day's first
+signal averaged −0.13R on the same 69 sessions it was found on; see 9 Nov). It has never been tested on the 4-year
+Kite history; every 4-year run since then used it as part of the live rules.
+**Change (backtest option, live unchanged):** `DAY_DIRECTION_LOCK` = `on` (default, live) / `off`. With `off`, the
+daily loss limit still applies. Test added.
+**Today's replay:** `on` → CIPLA, ITC (2 trades, +1.07R net avg); `off` → also INFY short 13:30, +0.12R (3 trades,
++0.73R net avg). The TCS short is not in the replay (Yahoo bars).
+**Test (rule fixed now), 4-year Kite history, live rules (no cap):** `DAY_DIRECTION_LOCK` on vs off. `off` is adopted
+only if its TEST and TRAIN mean net R a trade are both not worse than `on`. No minimum-trades guard is needed (`off`
+can only add trades). Then live changes only with the owner's go-ahead.
+**Smoke run (repo's Yahoo archive, 96 sessions 30 Jul–17 Dec, 57 TRAIN; not the decision):** on TRAIN n=48 −0.340R,
+TEST n=76 −0.138R; off TRAIN n=64 −0.238R, TEST n=95 −0.133R. `off` is better in both, but by a hair in TEST and on
+few trades.
