@@ -1085,22 +1085,59 @@
     }
    ],
    "net_r": 0.913
+  },
+  {
+   "date": "2026-12-17",
+   "engine": "252660b",
+   "trades": [
+    {
+     "symbol": "CIPLA",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1520.0,
+     "exit": 1526.5,
+     "reason": "EOD",
+     "r_multiple": 0.313,
+     "net_r": 0.22,
+     "conviction": 70,
+     "news_bucket": "no_news",
+     "stop_distance": 20.79,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "ITC",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "11:45",
+     "entry": 295.2,
+     "exit": 303.44,
+     "reason": "TARGET",
+     "r_multiple": 2.0,
+     "net_r": 1.912,
+     "conviction": 53,
+     "news_bucket": "no_news",
+     "stop_distance": 4.12,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": 2.132
   }
  ],
  "summary": {
-  "trades": 58,
-  "win_rate_pct": 41.4,
-  "avg_net_r": -0.07,
-  "total_net_r": -4.0,
-  "profit_factor": 0.66,
-  "sessions": 31,
-  "sessions_with_trades": 30,
+  "trades": 60,
+  "win_rate_pct": 43.3,
+  "avg_net_r": -0.032,
+  "total_net_r": -1.9,
+  "profit_factor": 0.84,
+  "sessions": 32,
+  "sessions_with_trades": 31,
   "net_r_ci95": [
-   -0.215,
-   0.079
+   -0.189,
+   0.136
   ],
   "from": "2026-11-02",
-  "to": "2026-12-16"
+  "to": "2026-12-17"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
