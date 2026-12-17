@@ -11,7 +11,7 @@ Otherwise there is no cap on the number of trades: every other signal that passe
 The same function is used by the live app (run.py) and by the replays/backtests (evaluate.apply_filters),
 so the live list and the track record follow identical rules.
 """
-from .config import DAY_LOSS_LIMIT_R, DAY_MAX_OPEN_SAME
+from .config import DAY_LOSS_LIMIT_R, DAY_MAX_OPEN_SAME, DAY_DIRECTION_LOCK
 
 CLOSED = ("STOPPED", "BREAKEVEN", "TARGET", "CLOSED_1515")
 
@@ -27,7 +27,7 @@ def gate(direction, signal_time, taken, limit=DAY_LOSS_LIMIT_R, max_same=None):
         return {"code": "DAY_LOSS_LIMIT",
                 "message": f"Today's closed trades total {booked:+.2f}R, at or below the {limit:.0f}R daily loss limit: no new trades today."}
     first = taken[0]["direction"]
-    if direction != first:
+    if DAY_DIRECTION_LOCK != "off" and direction != first:
         return {"code": "DAY_DIRECTION",
                 "message": f"Today's first trade was {first}; trades against it are skipped for the rest of the day."}
     max_same = DAY_MAX_OPEN_SAME if max_same is None else max_same

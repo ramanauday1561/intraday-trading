@@ -774,3 +774,14 @@ def test_breadth_experiment_is_off_by_default_and_blocks_trades_against_the_univ
 def test_cost_threshold_default_is_unchanged():
     from engine import config
     assert config.COST_MAX_R == 0.10   # live unchanged until the 4-year test decides
+
+
+def test_direction_lock_is_on_by_default_and_can_be_switched_off_for_experiments(monkeypatch):
+    from engine import dayrules, config
+    assert config.DAY_DIRECTION_LOCK == "on"                                              # live unchanged
+    taken = [{"direction": "LONG", "exit_time": None, "r": None}]
+    assert dayrules.gate("SHORT", "12:30", taken)["code"] == "DAY_DIRECTION"
+    monkeypatch.setattr(dayrules, "DAY_DIRECTION_LOCK", "off")
+    assert dayrules.gate("SHORT", "12:30", taken) is None                                 # off: opposite trade allowed
+    lost = [{"direction": "LONG", "exit_time": "11:00", "r": -2.1}]
+    assert dayrules.gate("SHORT", "12:30", lost)["code"] == "DAY_LOSS_LIMIT"              # loss limit still applies
