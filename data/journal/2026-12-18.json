@@ -1,0 +1,696 @@
+{
+ "date": "2026-12-18",
+ "mode": "live",
+ "updated": "2026-12-18T15:36:06+05:30",
+ "entries": [
+  {
+   "symbol": "DRREDDY",
+   "name": "Dr. Reddy's",
+   "direction": "LONG",
+   "setup": "MOMENTUM",
+   "conviction": 78,
+   "signal_bar": "2026-12-18T12:00:00+05:30",
+   "signal_time": "12:00",
+   "ref_price": 1381.3,
+   "stop_distance": 21.79,
+   "rr": 2.0,
+   "option_idea": {
+    "action": "BUY CE",
+    "strike": 1380,
+    "type": "CE",
+    "expiry": "2026-12-29",
+    "days_to_expiry": 11,
+    "premium_est": 30.5,
+    "premium_stop_est": 19.6,
+    "premium_target_est": 52.29,
+    "live": true,
+    "note": "Real listed contract and last traded premium from Zerodha Kite. 1 lot = 625 shares. Exit levels are estimates (delta ~0.5; time decay and IV changes ignored).",
+    "tradingsymbol": "DRREDDY26DEC1380CE",
+    "lot_size": 625,
+    "lot_cost": 19062.0
+   },
+   "breakeven_after_r": 1.0,
+   "size_mult": 1.0,
+   "contradiction": null,
+   "status": {
+    "state": "CLOSED_1515",
+    "fill": 1381.9,
+    "stop": 1360.11,
+    "stop_now": 1360.11,
+    "target": 1425.48,
+    "price": 1382.1,
+    "at": "15:15",
+    "r": 0.01
+   }
+  }
+ ],
+ "checks": {
+  "10:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.415,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HAL",
+     "bias": "LONG",
+     "composite": 0.4,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.378,
+     "blockers": [
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.611,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "HAL",
+     "bias": "LONG",
+     "composite": 0.409,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.341,
+     "blockers": [
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.669,
+     "blockers": [
+      "CHASE"
+     ]
+    },
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.487,
+     "blockers": [
+      "COST",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HAL",
+     "bias": "LONG",
+     "composite": 0.409,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "RELIANCE",
+     "bias": "LONG",
+     "composite": 0.524,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.523,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.494,
+     "blockers": [
+      "CHASE",
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SBIN",
+     "bias": "LONG",
+     "composite": 0.551,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "LT",
+     "bias": "LONG",
+     "composite": 0.52,
+     "blockers": [
+      "CHASE",
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.516,
+     "blockers": [
+      "CHASE",
+      "COST",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SBIN",
+     "bias": "LONG",
+     "composite": 0.579,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.515,
+     "blockers": [
+      "CHASE",
+      "COST",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.506,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SBIN",
+     "bias": "LONG",
+     "composite": 0.569,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.503,
+     "blockers": [
+      "CHASE",
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.472,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "SBIN",
+     "bias": "LONG",
+     "composite": 0.566,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "NTPC",
+     "bias": "LONG",
+     "composite": 0.449,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.439,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:00": {
+   "signals": 1,
+   "closest": [
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.494,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "SBIN",
+     "bias": "LONG",
+     "composite": 0.485,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "bias": "LONG",
+     "composite": 0.425,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.596,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.501,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "DRREDDY",
+     "bias": "LONG",
+     "composite": 0.44,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    }
+   ]
+  },
+  "12:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.61,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.495,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "DRREDDY",
+     "bias": "LONG",
+     "composite": 0.47,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.584,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "DRREDDY",
+     "bias": "LONG",
+     "composite": 0.527,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.507,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.616,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HCLTECH",
+     "bias": "LONG",
+     "composite": 0.447,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "bias": "LONG",
+     "composite": 0.418,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.617,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "M&M",
+     "bias": "SHORT",
+     "composite": -0.425,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "DRREDDY",
+     "bias": "LONG",
+     "composite": 0.421,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    }
+   ]
+  },
+  "13:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.458,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "bias": "LONG",
+     "composite": 0.374,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "AXISBANK",
+     "bias": "SHORT",
+     "composite": -0.313,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "CIPLA",
+     "bias": "LONG",
+     "composite": 0.446,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "bias": "LONG",
+     "composite": 0.37,
+     "blockers": [
+      "LATE_ENTRY",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.344,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "HAL",
+     "bias": "LONG",
+     "composite": 0.55,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HINDALCO",
+     "bias": "LONG",
+     "composite": 0.404,
+     "blockers": [
+      "LATE_ENTRY",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.401,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "ONGC",
+     "bias": "LONG",
+     "composite": 0.573,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "COST",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HAL",
+     "bias": "LONG",
+     "composite": 0.554,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HINDALCO",
+     "bias": "LONG",
+     "composite": 0.461,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "HAL",
+     "bias": "LONG",
+     "composite": 0.571,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "SBIN",
+     "bias": "LONG",
+     "composite": 0.534,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "HINDALCO",
+     "bias": "LONG",
+     "composite": 0.488,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "signals": 1,
+  "net_r_gross": 0.01,
+  "open": 0
+ }
+}

@@ -1122,22 +1122,44 @@
     }
    ],
    "net_r": 2.132
+  },
+  {
+   "date": "2026-12-18",
+   "engine": "b75cdce",
+   "trades": [
+    {
+     "symbol": "ICICIBANK",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:45",
+     "entry": 1649.5,
+     "exit": 1644.6,
+     "reason": "EOD",
+     "r_multiple": -0.21,
+     "net_r": -0.297,
+     "conviction": 62,
+     "news_bucket": "no_news",
+     "stop_distance": 23.35,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -0.297
   }
  ],
  "summary": {
-  "trades": 60,
-  "win_rate_pct": 43.3,
-  "avg_net_r": -0.032,
-  "total_net_r": -1.9,
-  "profit_factor": 0.84,
-  "sessions": 32,
-  "sessions_with_trades": 31,
+  "trades": 61,
+  "win_rate_pct": 42.6,
+  "avg_net_r": -0.036,
+  "total_net_r": -2.2,
+  "profit_factor": 0.82,
+  "sessions": 33,
+  "sessions_with_trades": 32,
   "net_r_ci95": [
-   -0.189,
-   0.136
+   -0.197,
+   0.12
   ],
   "from": "2026-11-02",
-  "to": "2026-12-17"
+  "to": "2026-12-18"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
