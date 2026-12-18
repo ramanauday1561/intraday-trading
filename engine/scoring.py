@@ -8,7 +8,7 @@ from . import indicators as ind
 from . import lpp as lppmod
 from . import options_idea
 from . import charges
-from .config import (SCORING_INPUTS, ATR_RANGE_MODE, CHASE_MAX_ATR, COST_CAPITAL, COST_MAX_R, COST_RISK_PCT, ENTRY_FILTERS, LATE_LAST_BAR, BAR_MINUTES, ENTRY_FIRST_BAR, ENTRY_LAST_BAR, EXIT_BREAKEVEN_R, EXIT_STOP_MULT, EXIT_TARGET_R, LEVERAGE, CIRCUIT_WARN_PCT, DEFAULT_BAND_PCT, IST, MIN_TURNOVER_CR, OVERRIDE_MIN_CONVICTION, REGIME_WEIGHTS,
+from .config import (HAWKES_GATE, SCORING_INPUTS, ATR_RANGE_MODE, CHASE_MAX_ATR, COST_CAPITAL, COST_MAX_R, COST_RISK_PCT, ENTRY_FILTERS, LATE_LAST_BAR, BAR_MINUTES, ENTRY_FIRST_BAR, ENTRY_LAST_BAR, EXIT_BREAKEVEN_R, EXIT_STOP_MULT, EXIT_TARGET_R, LEVERAGE, CIRCUIT_WARN_PCT, DEFAULT_BAND_PCT, IST, MIN_TURNOVER_CR, OVERRIDE_MIN_CONVICTION, REGIME_WEIGHTS,
                      SCORE_THRESHOLD, VPIN_TOXIC)
 from .market import oi_quadrant
 
@@ -213,7 +213,7 @@ def analyse_stock(c):
             blockers.append({"code": "STRUCTURE", "message": "Range-bound long only valid at/below Value Area Low."})
         if direction == "SHORT" and not ltp >= vah * 0.998:
             blockers.append({"code": "STRUCTURE", "message": "Range-bound short only valid at/above Value Area High."})
-    if direction != "NO_TRADE" and setup in ("MOMENTUM", "BREAKAWAY") and not (hk["surge_buy"] if direction == "LONG" else hk["surge_sell"]) \
+    if HAWKES_GATE != "off" and direction != "NO_TRADE" and setup in ("MOMENTUM", "BREAKAWAY") and not (hk["surge_buy"] if direction == "LONG" else hk["surge_sell"]) \
             and (hk["buy"] if direction == "LONG" else hk["sell"]) < 0.15:
         blockers.append({"code": "HAWKES", "message": "Breakout lacks self-exciting order flow (Hawkes branching ratio low)."})
 
