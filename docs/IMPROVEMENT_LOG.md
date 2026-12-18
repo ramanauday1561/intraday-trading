@@ -852,3 +852,33 @@ few trades.
 trades, so more charges. The `on` row equals the no-cap row of the 8 Dec cap test, confirming the run used live
 settings. The 9 Nov in-sample finding (trades against the day's first signal do worse) holds on the 4-year history,
 though the gap is small. Not re-tested in another form.
+
+## 2026-12-18 — Review: one flat long (+0.01R); HAWKES-gate experiment registered
+
+**Live:** 19/19 checks, 1 trade: DRREDDY long 12:00 (MOMENTUM, conviction 78) at 1381.9, closed 15:15 at 1382.1,
++0.01R gross (charges ≈ 0.08R, so ≈ −0.07R net; worst −0.36R, best +0.41R). A steady up day: NIFTY prev close
+25,663, ~25,588 at 09:15, ~25,797 at 15:15 (+0.5%); India VIX 14.17 → 13.4 (falling all day). 51 of the 57 closest
+candidates leaned long, blocked mostly by HAWKES 50, CHASE 38, STRUCTURE 37, LATE_ENTRY 12, COST 11.
+**Single-blocker near misses:** SUNPHARMA long 10:30 (CHASE only), +2.09% from the next open to 15:15 (about +1R);
+RELIANCE long 10:45 (HAWKES only), −0.24% (the gate was right).
+**Replay (archive Yahoo bars):** 1 trade, ICICIBANK long 10:45, −0.22R (−0.30R net); live took DRREDDY instead.
+**Since 20 Nov:** 20 sessions, 29 trades, −3.42R gross.
+
+**Why test the HAWKES gate:** it is the most frequent blocker on almost every day (here 50 of 57 near misses) and it
+has never been tested on its own: it came with the original engine (a MOMENTUM/BREAKAWAY signal needs a Hawkes
+branching ratio ≥ 0.15 or a surge in its direction). Today is not evidence for removing it (its one sole-blocker case
+lost); the reason is that the engine's most active gate is untested.
+**Change (backtest option, live unchanged):** `HAWKES_GATE` = `on` (default, live) / `off`. Tests added.
+**Today's replay:** `on` → 1 trade (ICICIBANK, −0.30R net); `off` → 13 trades, 10 winners, avg +0.16R net (+2.1R in
+total at equal risk). One trending day.
+**Smoke run (repo's Yahoo archive, 97 sessions 30 Jul–18 Dec, 58 TRAIN; not the decision):** on TRAIN n=48 −0.340R,
+TEST n=77 −0.140R; off TRAIN n=245 −0.037R, TEST n=292 −0.072R. Per trade `off` is better in both; but it takes ~5×
+the trades, so in total TEST is worse (≈ −21.0R vs −10.8R) while TRAIN is better (≈ −9.1R vs −16.3R).
+**Test (rule fixed now, after the smoke run and before the 4-year result), 4-year Kite history, live rules:**
+`HAWKES_GATE` on vs off. `off` is adopted only if, in BOTH TRAIN and TEST, (a) its mean net R a trade is not worse
+than `on` and (b) its total net R (n × mean) is not worse than `on`. (b) is needed because the means are negative:
+more trades at a slightly better mean can still lose more in total. Disclosure: (b) was added after seeing the smoke
+run, where it is what fails.
+**Before any live use:** `off` means about 5 trades a day, often at the same time. At 5% risk a trade that can put
+25%+ of capital at risk at once, and the order server's margin per position would also have to fit. Sizing would
+need its own decision; a pass alone does not switch it on.
