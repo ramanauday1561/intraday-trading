@@ -840,3 +840,15 @@ can only add trades). Then live changes only with the owner's go-ahead.
 **Smoke run (repo's Yahoo archive, 96 sessions 30 Jul–17 Dec, 57 TRAIN; not the decision):** on TRAIN n=48 −0.340R,
 TEST n=76 −0.138R; off TRAIN n=64 −0.238R, TEST n=95 −0.133R. `off` is better in both, but by a hair in TEST and on
 few trades.
+
+**Direction lock, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN; live rules, no cap):**
+
+| DAY_DIRECTION_LOCK | TRAIN n, mean [95% CI] | TEST n, mean [95% CI] |
+|---|---|---|
+| on (live) | 632, −0.051 [−0.100, −0.007] | 501, −0.069 [−0.123, −0.016] |
+| off | 777, −0.059 [−0.098, −0.020] | 646, −0.076 [−0.118, −0.034] |
+
+**Decision: keep `on`.** `off` is worse in both halves (TRAIN −0.008R, TEST −0.007R a trade) and adds ~23–29% more
+trades, so more charges. The `on` row equals the no-cap row of the 8 Dec cap test, confirming the run used live
+settings. The 9 Nov in-sample finding (trades against the day's first signal do worse) holds on the 4-year history,
+though the gap is small. Not re-tested in another form.
