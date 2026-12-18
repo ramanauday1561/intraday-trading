@@ -785,3 +785,16 @@ def test_direction_lock_is_on_by_default_and_can_be_switched_off_for_experiments
     assert dayrules.gate("SHORT", "12:30", taken) is None                                 # off: opposite trade allowed
     lost = [{"direction": "LONG", "exit_time": "11:00", "r": -2.1}]
     assert dayrules.gate("SHORT", "12:30", lost)["code"] == "DAY_LOSS_LIMIT"              # loss limit still applies
+
+
+def test_hawkes_gate_is_on_by_default():
+    from engine import config, scoring
+    assert config.HAWKES_GATE == "on" and scoring.HAWKES_GATE == "on"                     # live unchanged
+
+
+def test_hawkes_gate_off_only_removes_the_hawkes_blocker():
+    import os, subprocess, sys
+    code = "from engine import config, scoring; print(config.HAWKES_GATE, scoring.HAWKES_GATE)"
+    out = subprocess.run([sys.executable, "-c", code], env=dict(os.environ, HAWKES_GATE="off"),
+                         capture_output=True, text=True, check=True).stdout.split()
+    assert out == ["off", "off"]                                                          # experiment reads the env
