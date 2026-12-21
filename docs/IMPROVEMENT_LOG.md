@@ -913,3 +913,9 @@ one to use. **Since 20 Nov:** 21 sessions, 32 trades, −2.50R gross.
 **No change.** A day that worked as designed gives no reason to change rules. The remaining untested gate, STRUCTURE,
 is not registered: the HAWKES result (21 Dec) showed the engine's gates remove trades that are worse on average, and
 testing gate after gate raises the chance that one passes by luck.
+
+**Kite-bar replay of 21 Dec (VPS, `server/replay_day.sh`):** the same 3 trades as live, at the same times and prices:
+SBIN short 12:15 1093.4 → 1081.0 (+0.61R), KOTAKBANK short 12:30 519.65 → 519.9 (−0.03R), RELIANCE short 13:30
+1235.0 → 1230.2 (+0.18R); avg +0.25R gross, +0.18R net. Live and the backtest agree on Kite bars, so the earlier
+mismatches came from the Yahoo bars. The R values differ from live (+0.70 / −0.03 / +0.25) only because the replay's
+stop distances differ (SBIN ≈ 20.2 vs 17.67 live; RELIANCE ≈ 27.1 vs 19.02), so the same price move is a smaller R.
