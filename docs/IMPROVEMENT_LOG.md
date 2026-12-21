@@ -894,3 +894,22 @@ need its own decision; a pass alone does not switch it on.
 −0.005R a trade) and, at ~4× the trades, the total is far worse. The `on` row equals the earlier live-settings runs
 (632 / 501), confirming the run used live settings. The gate removes trades that are worse on average than the ones it
 keeps; the smoke run's better per-trade mean for `off` did not hold on the Kite history. Not re-tested in another form.
+
+## 2026-12-21 — Review: three shorts on a falling day, +0.92R gross; no change
+
+**Live:** 19/19 checks, 3 trades, all shorts with the market, all closed 15:15:
+SBIN 12:15 (conviction 87) +0.70R (best +0.88R, worst −0.08R); KOTAKBANK 12:30 (78) −0.03R (best +0.27R, worst
+−0.20R); RELIANCE 13:30 (82) +0.25R (best +0.29R, worst −0.04R). +0.92R gross; charges ≈ 0.08R a trade, ≈ +0.68R net.
+NIFTY: prev close 25,808, open ~25,730, ~25,542 at 15:15 (−1.0%). India VIX 13.38 → 13.6. 51 of the 57 closest
+candidates leaned short (STRUCTURE 48, HAWKES 39, CHASE 21, LATE_ENTRY 12). SBIN and RELIANCE were blocked by
+STRUCTURE alone several times before they qualified.
+**No cap helped a little today:** with the old cap 1, KOTAKBANK and RELIANCE would have been blocked while SBIN was
+open (+0.70R gross instead of +0.92R).
+**Replay (archive Yahoo bars):** 2 trades, both longs — BHARTIARTL 11:00 −0.32R, HCLTECH 12:30 +0.12R; the first
+long then blocked the shorts by the direction lock. The Yahoo replay has now differed from live on most days since
+11 Dec, so for a day's comparison the Kite-bar replay on the VPS (`server/replay_day.sh DATE`, since 19 Nov) is the
+one to use. **Since 20 Nov:** 21 sessions, 32 trades, −2.50R gross.
+
+**No change.** A day that worked as designed gives no reason to change rules. The remaining untested gate, STRUCTURE,
+is not registered: the HAWKES result (21 Dec) showed the engine's gates remove trades that are worse on average, and
+testing gate after gate raises the chance that one passes by luck.
