@@ -882,3 +882,15 @@ run, where it is what fails.
 **Before any live use:** `off` means about 5 trades a day, often at the same time. At 5% risk a trade that can put
 25%+ of capital at risk at once, and the order server's margin per position would also have to fit. Sizing would
 need its own decision; a pass alone does not switch it on.
+
+**HAWKES gate, 4-year result (Kite 5-minute, 2022-10-11..2026-11-26, 1,017 sessions, 610 TRAIN; live rules):**
+
+| HAWKES_GATE | TRAIN n, mean [95% CI], total | TEST n, mean [95% CI], total |
+|---|---|---|
+| on (live) | 632, −0.051 [−0.100, −0.007], ≈ −32.2R | 501, −0.069 [−0.123, −0.016], ≈ −34.6R |
+| off | 2,671, −0.078 [−0.107, −0.047], ≈ −208.3R | 1,855, −0.074 [−0.112, −0.037], ≈ −137.3R |
+
+**Decision: keep `on`.** `off` fails both parts of the rule in both halves: the mean is worse (TRAIN −0.027R, TEST
+−0.005R a trade) and, at ~4× the trades, the total is far worse. The `on` row equals the earlier live-settings runs
+(632 / 501), confirming the run used live settings. The gate removes trades that are worse on average than the ones it
+keeps; the smoke run's better per-trade mean for `off` did not hold on the Kite history. Not re-tested in another form.
