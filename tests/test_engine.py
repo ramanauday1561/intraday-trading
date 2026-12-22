@@ -798,3 +798,17 @@ def test_hawkes_gate_off_only_removes_the_hawkes_blocker():
     out = subprocess.run([sys.executable, "-c", code], env=dict(os.environ, HAWKES_GATE="off"),
                          capture_output=True, text=True, check=True).stdout.split()
     assert out == ["off", "off"]                                                          # experiment reads the env
+
+
+def test_save_journal_never_replaces_a_saved_day_with_a_poorer_copy(tmp_path):
+    from engine import archive
+    full = {"date": "2026-12-21", "mode": "live", "entries": [{"symbol": "SBIN"}] * 3, "checks": {f"c{i}": {} for i in range(19)},
+            "summary": {"net_r_gross": 0.92}}
+    poor = {"date": "2026-12-21", "mode": "live", "entries": [], "checks": {"11:45": {}}, "summary": {"net_r_gross": 0.0}}
+    assert archive.save_journal(full, root=str(tmp_path)) == "2026-12-21"
+    assert archive.save_journal(poor, root=str(tmp_path)) == "2026-12-21"
+    kept = json.load(open(tmp_path / "2026-12-21.json"))
+    assert len(kept["checks"]) == 19 and len(kept["entries"]) == 3                       # the full day survives
+    more = dict(full, checks={**full["checks"], "c19": {}})
+    archive.save_journal(more, root=str(tmp_path))
+    assert len(json.load(open(tmp_path / "2026-12-21.json"))["checks"]) == 20             # a fuller copy still replaces it

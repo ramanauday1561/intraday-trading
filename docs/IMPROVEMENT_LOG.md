@@ -919,3 +919,43 @@ SBIN short 12:15 1093.4 → 1081.0 (+0.61R), KOTAKBANK short 12:30 519.65 → 51
 1235.0 → 1230.2 (+0.18R); avg +0.25R gross, +0.18R net. Live and the backtest agree on Kite bars, so the earlier
 mismatches came from the Yahoo bars. The R values differ from live (+0.70 / −0.03 / +0.25) only because the replay's
 stop distances differ (SBIN ≈ 20.2 vs 17.67 live; RELIANCE ≈ 27.1 vs 19.02), so the same price move is a smaller R.
+
+## 2026-12-22 — Review: DRREDDY long −0.58R (real trade closed flat by a stop-order network error); two fixes
+
+**Live:** 19/19 checks, 1 signal: DRREDDY long 11:00 (MOMENTUM, conviction 60) at 1331.7; the journal (holding to
+15:15) shows −0.58R gross (≈ −0.65R net). A falling day: NIFTY prev close 25,554, low ~25,280 at 12:45, ~25,434 at
+15:15 (−0.5%); 53 of the 57 closest candidates leaned short. The long was against the market; the direction lock then
+blocked an HDFCBANK short at 11:45, which would have lost (−0.53% to 15:15), so the lock was right.
+**The real trade:** bought 38 at 1,331.50 (11:06:05); sending the stop-loss failed with `network: URLError` (it never
+reached Kite: no DRREDDY stop in the day's Kite order book); by design the server closed at once, sold at 1,331.90
+(11:06:24), −₹39.07 after ₹54.27 charges. Held, it would have lost about 0.6R.
+**Replay (archive Yahoo bars):** HINDUNILVR short 10:15 +0.26R, NTPC short 11:15 +0.07R; live (Kite bars) signalled
+DRREDDY instead. The Kite-bar replay (`server/replay_day.sh`) is the comparison to use.
+
+**Fix 1 — order server (`server/orders_server.py`):** a stop order that fails with a network error is tried again up to
+`SL_RETRIES` = 3 times, `SL_RETRY_WAIT` = 2 s apart (at most ~8 s without an exchange stop). Before each retry it looks
+in Kite's order book for a pending stop of its own for that trade (a send whose reply was lost) and uses it, so a stop
+is never placed twice. If the price reaches the stop level meanwhile, the trade is closed at once. A non-network
+refusal, or the last retry failing, closes the trade as before; closing while a retry is pending cancels any such
+stop found at Kite. 5 new order-server tests.
+**Fix 2 — journal archive (`engine/archive.py`):** the 21 Dec journal (19 checks, 3 trades, +0.92R) was overwritten
+that night by a 1-check, 0-trade copy: a Pages build after the close (23:43 IST, triggered by a merge) wrote a
+near-empty journal, and the nightly archive used it because the VPS copy could not be reached at that moment.
+7 Dec (19 checks, 0 trades) was lost the same way. `save_journal` now never replaces a saved day with a copy that has
+fewer checks or entries; both days are restored from git history. 1 new test. All other saved days match their
+fullest version in history.
+
+**Why the record is negative (owner's question), from the restored journals, 4 Nov–22 Dec, 60 trades:**
+
+| Period | Trades | Gross R a trade | Net R a trade (95% CI) | Net total |
+|---|---|---|---|---|
+| All (4 Nov on) | 60 | −0.109 | −0.183 [−0.283, −0.087] | −10.95R |
+| Real money (26 Nov on) | 26 | −0.073 | −0.153 [−0.286, −0.011] | −3.98R |
+| Since the 15:15 exit (7 Dec on) | 18 | −0.034 | −0.115 [−0.283, +0.065] | −2.07R |
+
+No unwanted change: the live settings are exactly those decided (scoring on tested inputs; late, chase and cost
+filters, cost limit 0.10R; direction lock and −2R day limit on; HAWKES gate on; no same-direction cap; stop 2×, target
+2R, breakeven at 1R, exit 15:15; 28-stock core list). Every other idea since 9 Nov was tested and stayed off. The 4-year
+test of these rules expects about −0.06R a trade after charges (no edge; charges ≈ 0.08R a trade exceed a gross
+≈ +0.01R). Live has been worse (−0.18R), below the 4-year expectation's range on 60 trades, though the last 18
+(since 7 Dec) are closer (−0.12R).
