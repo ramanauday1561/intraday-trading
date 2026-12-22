@@ -1181,22 +1181,59 @@
     }
    ],
    "net_r": -0.337
+  },
+  {
+   "date": "2026-12-22",
+   "engine": "93b470a",
+   "trades": [
+    {
+     "symbol": "HINDUNILVR",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 2156.0,
+     "exit": 2148.4,
+     "reason": "EOD",
+     "r_multiple": 0.242,
+     "net_r": 0.156,
+     "conviction": 52,
+     "news_bucket": "no_news",
+     "stop_distance": 31.35,
+     "size_mult": 1.0
+    },
+    {
+     "symbol": "NTPC",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:15",
+     "entry": 316.1,
+     "exit": 315.8,
+     "reason": "EOD",
+     "r_multiple": 0.067,
+     "net_r": -0.019,
+     "conviction": 62,
+     "news_bucket": "no_news",
+     "stop_distance": 4.5,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": 0.137
   }
  ],
  "summary": {
-  "trades": 63,
-  "win_rate_pct": 42.9,
-  "avg_net_r": -0.04,
-  "total_net_r": -2.5,
-  "profit_factor": 0.8,
-  "sessions": 34,
-  "sessions_with_trades": 33,
+  "trades": 65,
+  "win_rate_pct": 43.1,
+  "avg_net_r": -0.037,
+  "total_net_r": -2.4,
+  "profit_factor": 0.81,
+  "sessions": 35,
+  "sessions_with_trades": 34,
   "net_r_ci95": [
-   -0.2,
-   0.111
+   -0.185,
+   0.113
   ],
   "from": "2026-11-02",
-  "to": "2026-12-21"
+  "to": "2026-12-22"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
