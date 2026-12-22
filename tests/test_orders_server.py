@@ -17,6 +17,7 @@ class FakeKite:
 
     def __init__(self):
         self.o, self.n, self.px, self.fail, self.margin_x = {}, 0, {"INFY": (1000.0, 999.9, 1000.1)}, set(), 5.0
+        self.net_fail, self.net_after_send = 0, False      # SL sends that fail on the network (optionally after reaching Kite)
 
     def instruments(self):
         return [{"tradingsymbol": "INFY", "instrument_type": "EQ", "segment": "NSE", "tick_size": "0.1"},
@@ -29,11 +30,17 @@ class FakeKite:
     def place(self, symbol, side, qty, order_type, price, trigger=None):
         if order_type in self.fail:
             raise S.KiteError("refused")
+        if order_type == "SL" and self.net_fail > 0 and not self.net_after_send:
+            self.net_fail -= 1
+            raise S.KiteError("network: URLError")
         self.n += 1
         oid = str(self.n)
         self.o[oid] = {"order_id": oid, "tradingsymbol": symbol, "transaction_type": side, "quantity": qty, "order_type": order_type,
                        "price": price, "trigger_price": trigger, "status": "TRIGGER PENDING" if order_type == "SL" else "OPEN",
                        "filled_quantity": 0, "average_price": 0, "tag": S.TAG, "exchange": "NSE", "product": "MIS"}
+        if order_type == "SL" and self.net_fail > 0 and self.net_after_send:   # reached Kite, the reply was lost
+            self.net_fail -= 1
+            raise S.KiteError("network: TimeoutError")
         return oid
 
     def modify(self, oid, price, order_type="LIMIT", trigger=None):
@@ -314,3 +321,51 @@ def test_capital_from_ignores_earlier_days_and_stops_at_zero(eng):
     eng.limits["capital_from"] = ""
     with pytest.raises(ValueError, match="capital is used up"):
         eng.add(SIG)
+
+
+def sl_orders(e):
+    return [o for o in e.kite.o.values() if o["order_type"] == "SL"]
+
+
+def test_stop_lost_to_the_network_is_tried_again(eng):
+    eng.kite.net_fail = 1
+    t = enter(eng)
+    assert t["status"] == "open" and not t.get("sl_id") and not sl_orders(eng)           # not closed, retry pending
+    eng.tick()                                                                         # too soon: waits
+    assert not sl_orders(eng)
+    eng.c["t"] += S.SL_RETRY_WAIT
+    eng.tick()
+    assert t["status"] == "open" and t["sl_id"] and len(sl_orders(eng)) == 1
+    assert eng.kite.o[t["sl_id"]]["trigger_price"] == t["stop"] and eng.kite.o[t["sl_id"]]["quantity"] == t["filled"]
+
+
+def test_stop_that_keeps_failing_closes_the_trade(eng):
+    eng.kite.net_fail = S.SL_RETRIES + 1
+    t = enter(eng)
+    for _ in range(S.SL_RETRIES):
+        eng.c["t"] += S.SL_RETRY_WAIT
+        eng.tick()
+    assert t["status"] == "exiting" and t["why"] == "no stop order could be placed; closed" and not sl_orders(eng)
+
+
+def test_stop_that_reached_kite_is_found_not_sent_twice(eng):
+    eng.kite.net_fail, eng.kite.net_after_send = 1, True
+    t = enter(eng)
+    assert t["status"] == "open" and not t.get("sl_id") and len(sl_orders(eng)) == 1
+    eng.tick()
+    assert t["sl_id"] == sl_orders(eng)[0]["order_id"] and len(sl_orders(eng)) == 1
+
+
+def test_price_through_the_stop_while_retrying_closes_at_once(eng):
+    eng.kite.net_fail = 1
+    t = enter(eng)
+    eng.kite.px["INFY"] = (975.0, 974.9, 975.1)                                       # below the stop (980)
+    eng.tick()
+    assert t["status"] == "exiting" and "stop level reached" in t["why"] and not sl_orders(eng)
+
+
+def test_exit_while_retrying_cancels_a_stop_that_reached_kite(eng):
+    eng.kite.net_fail, eng.kite.net_after_send = 1, True
+    t = enter(eng)
+    eng.exit(t["id"])                                                                  # before the next tick adopts it
+    assert t["status"] == "exiting" and sl_orders(eng)[0]["status"] == "CANCELLED"
