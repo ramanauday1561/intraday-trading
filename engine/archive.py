@@ -126,7 +126,19 @@ def save_journal(log, root=None):
     if not log or log.get("mode") != "live" or not log.get("date"):
         return None
     os.makedirs(root, exist_ok=True)
-    with open(os.path.join(root, f"{log['date']}.json"), "w") as f:
+    path = os.path.join(root, f"{log['date']}.json")
+    try:
+        with open(path) as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = None
+    size = lambda L: (len(L.get("checks") or {}), len(L.get("entries") or []))
+    if old and old.get("date") == log["date"] and size(log) < size(old):
+        # never replace a saved day with a poorer copy (21 Dec 2026: a late Pages run's 1-check journal overwrote
+        # the VPS journal's 19 checks and 3 trades while the VPS could not be reached)
+        print(f"kept the saved journal for {log['date']}: it has more checks/entries {size(old)} than this copy {size(log)}")
+        return log["date"]
+    with open(path, "w") as f:
         json.dump(log, f, indent=1)
     days = []
     for name in sorted(os.listdir(root)):
