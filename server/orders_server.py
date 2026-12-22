@@ -55,6 +55,7 @@ OPEN_T, LAST_ENTRY_T, EXIT_T = "09:15", "14:45", "15:15"
 ENTRY_TRIES, ENTRY_WAIT, EXIT_WAIT, SL_WAIT = 3, 10, 5, 10       # re-prices; seconds between them
 THROUGH = 0.001                 # a "now" limit order is priced this far through the best price (0.1%)
 SL_GAP = 0.003                  # the stop order's limit is this far beyond its trigger
+SL_RETRIES, SL_RETRY_WAIT = 3, 2    # a stop order lost to a network error is tried again this many times, seconds apart
 BAR_MIN, SIGNAL_MAX_AGE = 5, 300    # a signal is acted on up to this many seconds after its 5-minute bar closed
 MAX_DRIFT = 0.5                 # ... and only while the price is within this many stop distances of the signal's
 LEVERAGE = 5.0                  # as engine/config.py: notional capped at 5x capital, and the margin guess
@@ -458,16 +459,55 @@ class Engine:
         self._levels(t)
         trig, price = self._sl_prices(t, t["stop"])
         t["status"], t["since"] = "open", self.clock()
+        t["sl_tries"] = 0
+        self._place_stop(t, trig, price)
+
+    def _place_stop(self, t, trig, price):
+        """Send the stop order. A network error (the order may not have reached Kite) is tried again on the next ticks,
+        up to SL_RETRIES times; Kite refusing it, or the last try failing, closes the trade: never hold one without a stop."""
         try:
             t["sl_id"] = self.kite.place(t["symbol"], "SELL" if t["side"] == "LONG" else "BUY", t["filled"], "SL", price, trigger=trig)
-        except KiteError as e:                                         # no stop at the exchange: do not hold the trade
+        except KiteError as e:
             t["sl_id"] = None
             self.log(t, f"the stop order was refused: {e}")
+            if str(e).startswith("network:"):
+                t["sl_net_fail"] = True
+            if str(e).startswith("network:") and t.get("sl_tries", 0) < SL_RETRIES:
+                t["sl_retry_at"] = self.clock() + SL_RETRY_WAIT
+                return self.log(t, f"trying the stop order again ({t.get('sl_tries', 0) + 1} of {SL_RETRIES})")
+            t.pop("sl_retry_at", None)
             return self._exit(t, "no stop order could be placed; closed")
+        t.pop("sl_retry_at", None)
         self.log(t, f"stop-loss at the exchange: trigger {trig}, limit {price}")
+
+    def _stray_stop(self, t, orders):
+        """A pending stop order of ours for this trade that Kite has although we have no id for it (a send that timed
+        out after reaching Kite)."""
+        side = "SELL" if t["side"] == "LONG" else "BUY"
+        return next((oid for oid, o in orders.items() if o.get("tag") == TAG and o.get("tradingsymbol") == t["symbol"]
+                     and o.get("transaction_type") == side and o.get("order_type") == "SL"
+                     and o.get("status") in ("TRIGGER PENDING", "OPEN") and int(o.get("quantity") or 0) == t["filled"]), None)
+
+    def _retry_stop(self, t, orders, ltp):
+        s = 1 if t["side"] == "LONG" else -1
+        found = self._stray_stop(t, orders)
+        if found:                                                     # an earlier try did reach Kite: use that order
+            t["sl_id"] = found
+            t.pop("sl_retry_at", None)
+            return self.log(t, "found the stop order at the exchange")
+        if ltp is not None and s * (ltp - t["stop"]) <= 0:            # the stop level passed while unprotected
+            t.pop("sl_retry_at", None)
+            return self._exit(t, "stop level reached before the stop order was placed; closed")
+        if self.clock() < t["sl_retry_at"]:
+            return
+        t["sl_tries"] = t.get("sl_tries", 0) + 1
+        trig, price = self._sl_prices(t, t["stop"])
+        self._place_stop(t, trig, price)
 
     def _open(self, t, orders, ltp, bid, ask):
         s, long_ = (1 if t["side"] == "LONG" else -1), t["side"] == "LONG"
+        if not t.get("sl_id") and t.get("sl_retry_at") is not None:
+            return self._retry_stop(t, orders, ltp)
         if not t.get("sl_id"):
             return self._exit(t, t.get("why") or "no stop order; closed")
         o = orders.get(t["sl_id"], {})
@@ -523,6 +563,12 @@ class Engine:
         if t["status"] != "open":
             return
         t["why"] = why
+        t.pop("sl_retry_at", None)
+        if not t.get("sl_id") and t.get("sl_net_fail"):               # a stop send that failed on the network may still
+            try:                                                      # have reached Kite: cancel it before closing
+                t["sl_id"] = self._stray_stop(t, self.kite.orders())
+            except KiteError:
+                pass
         if t.get("sl_id"):
             try:
                 self.kite.cancel(t["sl_id"])
