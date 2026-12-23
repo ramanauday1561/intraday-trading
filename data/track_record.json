@@ -1218,22 +1218,59 @@
     }
    ],
    "net_r": 0.137
+  },
+  {
+   "date": "2026-12-23",
+   "engine": "e8562af",
+   "trades": [
+    {
+     "symbol": "SBIN",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1081.5,
+     "exit": 1083.5,
+     "reason": "EOD",
+     "r_multiple": -0.111,
+     "net_r": -0.186,
+     "conviction": 55,
+     "news_bucket": "no_news",
+     "stop_distance": 18.09,
+     "size_mult": 1.0
+    },
+    {
+     "symbol": "NTPC",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:15",
+     "entry": 318.55,
+     "exit": 316.55,
+     "reason": "EOD",
+     "r_multiple": 0.447,
+     "net_r": 0.361,
+     "conviction": 69,
+     "news_bucket": "no_news",
+     "stop_distance": 4.47,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": 0.175
   }
  ],
  "summary": {
-  "trades": 65,
-  "win_rate_pct": 43.1,
-  "avg_net_r": -0.037,
-  "total_net_r": -2.4,
-  "profit_factor": 0.81,
-  "sessions": 35,
-  "sessions_with_trades": 34,
+  "trades": 67,
+  "win_rate_pct": 43.3,
+  "avg_net_r": -0.033,
+  "total_net_r": -2.2,
+  "profit_factor": 0.82,
+  "sessions": 36,
+  "sessions_with_trades": 35,
   "net_r_ci95": [
-   -0.185,
-   0.113
+   -0.169,
+   0.11
   ],
   "from": "2026-11-02",
-  "to": "2026-12-22"
+  "to": "2026-12-23"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
