@@ -959,3 +959,19 @@ filters, cost limit 0.10R; direction lock and −2R day limit on; HAWKES gate on
 test of these rules expects about −0.06R a trade after charges (no edge; charges ≈ 0.08R a trade exceed a gross
 ≈ +0.01R). Live has been worse (−0.18R), below the 4-year expectation's range on 60 trades, though the last 18
 (since 7 Dec) are closer (−0.12R).
+
+## 2026-12-23 — Review: three longs on a choppy day, +0.51R gross; no change
+
+**Live:** 19/19 checks, 3 trades, all longs, all closed 15:15: HINDUNILVR 10:45 (conviction 69) +0.58R (best +0.59R,
+worst −0.35R); SBIN 12:45 (60) −0.11R (best +0.31R, worst −0.20R); BHARTIARTL 12:45 (46) +0.04R (best +0.18R, worst
+−0.26R). +0.51R gross; charges ≈ 0.08R a trade, ≈ +0.27R net. NIFTY flat and choppy: prev close 25,446, ~25,366 at
+11:45, ~25,495 at 14:15, ~25,445 at 15:15; India VIX 13.33 → 13.1. Closest candidates 34 short / 23 long (STRUCTURE
+46, HAWKES 46, CHASE 25, LATE_ENTRY 12). The two 12:45 longs came as NIFTY turned up from its low; neither ran.
+**Replay (archive Yahoo bars):** SBIN short 10:15 −0.12R, NTPC short 11:15 +0.49R; not comparable with live (Kite).
+**Live record (journal, after estimated charges):** all since 4 Nov 63 trades, −0.170R a trade (−10.69R); real
+money since 26 Nov 29 trades, −0.128R (−3.71R); since the 15:15 exit (7 Dec) 21 trades, −0.086R (−1.80R), gross
+−0.005R: about break-even before charges, as the 4-year test expects.
+
+**No change.** Nothing in today's trades points to an untested idea. The record since 7 Dec is in line with the
+4-year expectation (≈ −0.06R a trade after charges): the engine is about flat before charges and the charges are the
+loss.
