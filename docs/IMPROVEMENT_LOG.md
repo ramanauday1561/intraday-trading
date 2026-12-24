@@ -975,3 +975,21 @@ money since 26 Nov 29 trades, −0.128R (−3.71R); since the 15:15 exit (7 Dec)
 **No change.** Nothing in today's trades points to an untested idea. The record since 7 Dec is in line with the
 4-year expectation (≈ −0.06R a trade after charges): the engine is about flat before charges and the charges are the
 loss.
+
+## 2026-12-24 — Review: four shorts on a falling day, +0.49R gross; no change
+
+**Live:** 19/19 checks, 4 trades, all shorts with the market, all closed 15:15: CIPLA 10:15 (conviction 100) +0.33R
+(best +0.38R, worst −0.34R); AXISBANK 10:30 (49) +0.01R (best +0.22R, worst −0.31R); INFY 11:30 (90) +0.14R (best
++0.34R, worst −0.05R); TCS 11:45 (100) +0.01R (best +0.35R, worst −0.09R). +0.49R gross; charges ≈ 0.06–0.09R a
+trade, ≈ +0.20R net. NIFTY: prev close 25,460, open ~25,490, slid to ~25,269 at 15:15 (−0.75%); India VIX 13.06 →
+12.7. All 57 closest candidates leaned short (HAWKES 49, STRUCTURE 45, CHASE 40, LATE_ENTRY 12, COST 5).
+**What went wrong:** the market drifted rather than trended, so three of the four peaked at +0.22R to +0.35R and closed
+near flat; charges took about 60% of the gross gain.
+**Replay (archive Yahoo bars):** CIPLA short 10:15 +0.36R, HAL short 10:15 +0.59R, TCS short 11:45 −0.01R, LT short
+13:30 +0.02R (avg +0.16R net); CIPLA and TCS match live.
+**Live record (journal, after estimated charges):** all since 4 Nov 67 trades, −0.156R a trade (−10.48R); real money
+since 26 Nov 33 trades, −0.106R (−3.51R); since the 15:15 exit (7 Dec) 25 trades, +0.015R gross and −0.064R net
+(−1.60R), now in line with the 4-year expectation (≈ −0.06R after charges).
+
+**No change.** Giving back open gains on drifting days is the exit question already tested (breakeven, earlier exits,
+targets: none moved results by more than ~0.01R a trade over 4 years). Nothing new to test.
