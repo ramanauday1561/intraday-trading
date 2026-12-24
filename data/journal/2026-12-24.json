@@ -1,0 +1,818 @@
+{
+ "date": "2026-12-24",
+ "mode": "live",
+ "updated": "2026-12-24T15:36:09+05:30",
+ "entries": [
+  {
+   "symbol": "CIPLA",
+   "name": "Cipla",
+   "direction": "SHORT",
+   "setup": "MOMENTUM",
+   "conviction": 100,
+   "signal_bar": "2026-12-24T10:15:00+05:30",
+   "signal_time": "10:15",
+   "ref_price": 1539.7,
+   "stop_distance": 25.22,
+   "rr": 2.0,
+   "option_idea": {
+    "action": "BUY PE",
+    "strike": 1540,
+    "type": "PE",
+    "expiry": "2026-12-29",
+    "days_to_expiry": 5,
+    "premium_est": 11.5,
+    "premium_stop_est": 0.05,
+    "premium_target_est": 36.72,
+    "live": true,
+    "note": "Real listed contract and last traded premium from Zerodha Kite. 1 lot = 425 shares. Exit levels are estimates (delta ~0.5; time decay and IV changes ignored).",
+    "tradingsymbol": "CIPLA26DEC1540PE",
+    "lot_size": 425,
+    "lot_cost": 4888.0
+   },
+   "breakeven_after_r": 1.0,
+   "size_mult": 0.5,
+   "contradiction": null,
+   "status": {
+    "state": "CLOSED_1515",
+    "fill": 1540.0,
+    "stop": 1565.22,
+    "stop_now": 1565.22,
+    "target": 1489.56,
+    "price": 1531.8,
+    "at": "15:15",
+    "r": 0.33
+   }
+  },
+  {
+   "symbol": "AXISBANK",
+   "name": "Axis Bank",
+   "direction": "SHORT",
+   "setup": "MOMENTUM",
+   "conviction": 49,
+   "signal_bar": "2026-12-24T10:30:00+05:30",
+   "signal_time": "10:30",
+   "ref_price": 1394.5,
+   "stop_distance": 20.43,
+   "rr": 2.0,
+   "option_idea": {
+    "action": "BUY PE",
+    "strike": 1390,
+    "type": "PE",
+    "expiry": "2026-12-29",
+    "days_to_expiry": 5,
+    "premium_est": 8.25,
+    "premium_stop_est": 0.05,
+    "premium_target_est": 28.68,
+    "live": true,
+    "note": "Real listed contract and last traded premium from Zerodha Kite. 1 lot = 625 shares. Exit levels are estimates (delta ~0.5; time decay and IV changes ignored).",
+    "tradingsymbol": "AXISBANK26DEC1390PE",
+    "lot_size": 625,
+    "lot_cost": 5156.0
+   },
+   "breakeven_after_r": 1.0,
+   "size_mult": 1.0,
+   "contradiction": null,
+   "status": {
+    "state": "CLOSED_1515",
+    "fill": 1394.5,
+    "stop": 1414.93,
+    "stop_now": 1414.93,
+    "target": 1353.64,
+    "price": 1394.2,
+    "at": "15:15",
+    "r": 0.01
+   }
+  },
+  {
+   "symbol": "INFY",
+   "name": "Infosys",
+   "direction": "SHORT",
+   "setup": "MOMENTUM",
+   "conviction": 90,
+   "signal_bar": "2026-12-24T11:30:00+05:30",
+   "signal_time": "11:30",
+   "ref_price": 1086.7,
+   "stop_distance": 22.93,
+   "rr": 2.0,
+   "option_idea": {
+    "action": "BUY PE",
+    "strike": 1080,
+    "type": "PE",
+    "expiry": "2026-12-29",
+    "days_to_expiry": 5,
+    "premium_est": 8.25,
+    "premium_stop_est": 0.05,
+    "premium_target_est": 31.18,
+    "live": true,
+    "note": "Real listed contract and last traded premium from Zerodha Kite. 1 lot = 400 shares. Exit levels are estimates (delta ~0.5; time decay and IV changes ignored).",
+    "tradingsymbol": "INFY26DEC1080PE",
+    "lot_size": 400,
+    "lot_cost": 3300.0
+   },
+   "breakeven_after_r": 1.0,
+   "size_mult": 1.0,
+   "contradiction": null,
+   "status": {
+    "state": "CLOSED_1515",
+    "fill": 1086.8,
+    "stop": 1109.73,
+    "stop_now": 1109.73,
+    "target": 1040.94,
+    "price": 1083.5,
+    "at": "15:15",
+    "r": 0.14
+   }
+  },
+  {
+   "symbol": "TCS",
+   "name": "Tata Consultancy Services",
+   "direction": "SHORT",
+   "setup": "MOMENTUM",
+   "conviction": 100,
+   "signal_bar": "2026-12-24T11:45:00+05:30",
+   "signal_time": "11:45",
+   "ref_price": 2474.1,
+   "stop_distance": 49.59,
+   "rr": 2.0,
+   "option_idea": {
+    "action": "BUY PE",
+    "strike": 2480,
+    "type": "PE",
+    "expiry": "2026-12-29",
+    "days_to_expiry": 5,
+    "premium_est": 27.15,
+    "premium_stop_est": 2.36,
+    "premium_target_est": 76.74,
+    "live": true,
+    "note": "Real listed contract and last traded premium from Zerodha Kite. 1 lot = 225 shares. Exit levels are estimates (delta ~0.5; time decay and IV changes ignored).",
+    "tradingsymbol": "TCS26DEC2480PE",
+    "lot_size": 225,
+    "lot_cost": 6109.0
+   },
+   "breakeven_after_r": 1.0,
+   "size_mult": 0.5,
+   "contradiction": null,
+   "status": {
+    "state": "CLOSED_1515",
+    "fill": 2474.1,
+    "stop": 2523.69,
+    "stop_now": 2523.69,
+    "target": 2374.92,
+    "price": 2473.8,
+    "at": "15:15",
+    "r": 0.01
+   }
+  }
+ ],
+ "checks": {
+  "10:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "HINDUNILVR",
+     "bias": "SHORT",
+     "composite": -0.525,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.513,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.474,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:15": {
+   "signals": 1,
+   "closest": [
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.64,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "HINDUNILVR",
+     "bias": "SHORT",
+     "composite": -0.611,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.601,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:30": {
+   "signals": 1,
+   "closest": [
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.696,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "HINDUNILVR",
+     "bias": "SHORT",
+     "composite": -0.578,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "LT",
+     "bias": "SHORT",
+     "composite": -0.576,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "10:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.665,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "LT",
+     "bias": "SHORT",
+     "composite": -0.562,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.546,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.604,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "SHORT",
+     "composite": -0.561,
+     "blockers": [
+      "COST",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.529,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "ONGC",
+     "bias": "SHORT",
+     "composite": -0.587,
+     "blockers": [
+      "COST",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "bias": "SHORT",
+     "composite": -0.539,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.522,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:30": {
+   "signals": 1,
+   "closest": [
+    {
+     "symbol": "HCLTECH",
+     "bias": "SHORT",
+     "composite": -0.599,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "SHORT",
+     "composite": -0.582,
+     "blockers": [
+      "COST",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.54,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "11:45": {
+   "signals": 1,
+   "closest": [
+    {
+     "symbol": "HCLTECH",
+     "bias": "SHORT",
+     "composite": -0.617,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "SHORT",
+     "composite": -0.575,
+     "blockers": []
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "SHORT",
+     "composite": -0.564,
+     "blockers": [
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "TCS",
+     "bias": "SHORT",
+     "composite": -0.649,
+     "blockers": [
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.559,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.558,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "TCS",
+     "bias": "SHORT",
+     "composite": -0.634,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.589,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "NTPC",
+     "bias": "SHORT",
+     "composite": -0.514,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.585,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "SHORT",
+     "composite": -0.534,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    },
+    {
+     "symbol": "NTPC",
+     "bias": "SHORT",
+     "composite": -0.532,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "12:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.577,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "NTPC",
+     "bias": "SHORT",
+     "composite": -0.546,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "bias": "SHORT",
+     "composite": -0.457,
+     "blockers": [
+      "STRUCTURE"
+     ]
+    }
+   ]
+  },
+  "13:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "NTPC",
+     "bias": "SHORT",
+     "composite": -0.532,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "M&M",
+     "bias": "SHORT",
+     "composite": -0.495,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.489,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "M&M",
+     "bias": "SHORT",
+     "composite": -0.482,
+     "blockers": [
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "WIPRO",
+     "bias": "SHORT",
+     "composite": -0.393,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "JSWSTEEL",
+     "bias": "SHORT",
+     "composite": -0.379,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "HCLTECH",
+     "bias": "SHORT",
+     "composite": -0.539,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.52,
+     "blockers": [
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "M&M",
+     "bias": "SHORT",
+     "composite": -0.502,
+     "blockers": [
+      "CHASE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "13:45": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.619,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "M&M",
+     "bias": "SHORT",
+     "composite": -0.522,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ONGC",
+     "bias": "SHORT",
+     "composite": -0.502,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "COST",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:00": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.616,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.553,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "M&M",
+     "bias": "SHORT",
+     "composite": -0.497,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:15": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.609,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.546,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "MARUTI",
+     "bias": "SHORT",
+     "composite": -0.431,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  },
+  "14:30": {
+   "signals": 0,
+   "closest": [
+    {
+     "symbol": "BEL",
+     "bias": "SHORT",
+     "composite": -0.621,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "TATASTEEL",
+     "bias": "SHORT",
+     "composite": -0.492,
+     "blockers": [
+      "LATE_ENTRY",
+      "HAWKES"
+     ]
+    },
+    {
+     "symbol": "ITC",
+     "bias": "SHORT",
+     "composite": -0.491,
+     "blockers": [
+      "LATE_ENTRY",
+      "CHASE",
+      "STRUCTURE",
+      "HAWKES"
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "signals": 4,
+  "net_r_gross": 0.49,
+  "open": 0
+ }
+}

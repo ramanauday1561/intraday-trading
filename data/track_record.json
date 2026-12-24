@@ -1255,22 +1255,89 @@
     }
    ],
    "net_r": 0.175
+  },
+  {
+   "date": "2026-12-24",
+   "engine": "3dca52d",
+   "trades": [
+    {
+     "symbol": "CIPLA",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1539.9,
+     "exit": 1531.4,
+     "reason": "EOD",
+     "r_multiple": 0.336,
+     "net_r": 0.259,
+     "conviction": 100,
+     "news_bucket": "no_news",
+     "stop_distance": 25.3,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "HAL",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 5719.5,
+     "exit": 5659.5,
+     "reason": "EOD",
+     "r_multiple": 0.58,
+     "net_r": 0.51,
+     "conviction": 81,
+     "news_bucket": "no_news",
+     "stop_distance": 103.5,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "TCS",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:45",
+     "entry": 2473.6,
+     "exit": 2473.9,
+     "reason": "EOD",
+     "r_multiple": -0.006,
+     "net_r": -0.069,
+     "conviction": 100,
+     "news_bucket": "news_opposed",
+     "stop_distance": 49.84,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "LT",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "13:30",
+     "entry": 4225.9,
+     "exit": 4225.0,
+     "reason": "EOD",
+     "r_multiple": 0.018,
+     "net_r": -0.077,
+     "conviction": 60,
+     "news_bucket": "no_news",
+     "stop_distance": 51.15,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": 0.623
   }
  ],
  "summary": {
-  "trades": 67,
-  "win_rate_pct": 43.3,
-  "avg_net_r": -0.033,
-  "total_net_r": -2.2,
-  "profit_factor": 0.82,
-  "sessions": 36,
-  "sessions_with_trades": 35,
+  "trades": 71,
+  "win_rate_pct": 43.7,
+  "avg_net_r": -0.023,
+  "total_net_r": -1.6,
+  "profit_factor": 0.88,
+  "sessions": 37,
+  "sessions_with_trades": 36,
   "net_r_ci95": [
-   -0.169,
-   0.11
+   -0.155,
+   0.122
   ],
   "from": "2026-11-02",
-  "to": "2026-12-23"
+  "to": "2026-12-24"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
