@@ -993,3 +993,24 @@ since 26 Nov 33 trades, −0.106R (−3.51R); since the 15:15 exit (7 Dec) 25 tr
 
 **No change.** Giving back open gains on drifting days is the exit question already tested (breakeven, earlier exits,
 targets: none moved results by more than ~0.01R a trade over 4 years). Nothing new to test.
+
+## 2026-12-28 — Review: two longs, +0.03R gross; no change
+
+**Live (journal):** 19/19 checks, 2 trades, both longs, both closed 15:15: RELIANCE 10:15 (conviction 80) −0.37R (best +0.11R,
+worst −0.61R); KOTAKBANK 13:15 (44) +0.40R (best +0.56R, worst −0.07R). +0.03R gross; charges ≈ 0.09R a trade,
+≈ −0.14R net. NIFTY: prev close 25,264, first bar down to ~25,185, ~25,357 at 11:15, ~25,289 at 12:15, ~25,353 at
+15:15; India VIX 12.7 → 13.0. Closest candidates 31 short / 26 long (STRUCTURE 41, HAWKES 32, CHASE 13, LATE_ENTRY
+12, COST 6). The direction lock was the only blocker on two shorts: ITC 11:45 (−0.53% by 15:15, a loss avoided) and
+M&M 12:15 (0.34% by 15:15, before charges; positive = the short would have gained).
+**Replay (archive Yahoo bars):** BAJFINANCE long +0.24R, RELIANCE long −0.37R, HDFCBANK long −0.01R, HINDUNILVR long
++0.27R (avg −0.05R net); RELIANCE matches live.
+**Live record (journal, after estimated charges):** all since 4 Nov 69 trades, −0.154R a trade (−10.62R); real money
+since 26 Nov 35 trades, −0.104R (−3.65R); since the 15:15 exit (7 Dec) 27 trades, +0.015R gross, −0.064R net (−1.74R).
+
+**Journal vs real orders.** The journal counts every signal at full size. The order server shrinks a trade to the
+margin left and skips it below half size (MIN_FIT 0.5). Modelled on the 35 journal trades since 26 Nov (₹20,000
+carried forward, 5% risk × size_mult, 5× leverage, estimated charges): 23 full size, 3 smaller, 9 skipped. Net ≈
+−₹2,616 with the margin limit vs ≈ −₹3,028 at full size. An estimate: the Money tab and Kite hold the real figures.
+Today KOTAKBANK fits at about 108 of 117 shares. The R records above are the signals' record, not the account's.
+
+**No change.** Two ordinary trades; nothing points to an untested idea.
