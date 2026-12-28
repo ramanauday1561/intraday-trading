@@ -1322,22 +1322,89 @@
     }
    ],
    "net_r": 0.623
+  },
+  {
+   "date": "2026-12-28",
+   "engine": "40a992b",
+   "trades": [
+    {
+     "symbol": "BAJFINANCE",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1080.0,
+     "exit": 1084.5,
+     "reason": "EOD",
+     "r_multiple": 0.229,
+     "net_r": 0.16,
+     "conviction": 86,
+     "news_bucket": "no_news",
+     "stop_distance": 19.64,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "RELIANCE",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1235.9,
+     "exit": 1229.7,
+     "reason": "EOD",
+     "r_multiple": -0.365,
+     "net_r": -0.457,
+     "conviction": 80,
+     "news_bucket": "no_news",
+     "stop_distance": 16.97,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "HDFCBANK",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 858.85,
+     "exit": 858.75,
+     "reason": "EOD",
+     "r_multiple": -0.009,
+     "net_r": -0.104,
+     "conviction": 61,
+     "news_bucket": "no_news",
+     "stop_distance": 11.42,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "HINDUNILVR",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:45",
+     "entry": 2132.9,
+     "exit": 2141.1,
+     "reason": "EOD",
+     "r_multiple": 0.248,
+     "net_r": 0.166,
+     "conviction": 45,
+     "news_bucket": "no_news",
+     "stop_distance": 33.08,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -0.235
   }
  ],
  "summary": {
-  "trades": 71,
-  "win_rate_pct": 43.7,
-  "avg_net_r": -0.023,
-  "total_net_r": -1.6,
-  "profit_factor": 0.88,
-  "sessions": 37,
-  "sessions_with_trades": 36,
+  "trades": 75,
+  "win_rate_pct": 44.0,
+  "avg_net_r": -0.025,
+  "total_net_r": -1.8,
+  "profit_factor": 0.86,
+  "sessions": 38,
+  "sessions_with_trades": 37,
   "net_r_ci95": [
    -0.155,
-   0.122
+   0.108
   ],
   "from": "2026-11-02",
-  "to": "2026-12-24"
+  "to": "2026-12-28"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
