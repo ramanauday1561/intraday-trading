@@ -1033,3 +1033,12 @@ real money since 26 Nov 35 trades, −0.104R (−3.65R); since the 15:15 exit (7
 
 **No change.** One missed HINDALCO winner is not a case against HAWKES: switched off over 4 years it took ~4× the
 trades at a worse average and total in both TRAIN and TEST (see 18 Dec). CHASE stays likewise.
+
+**Kite-bar replay of 29 Dec (VPS), and a replay bug fixed:** it showed ONGC short 11:00, 215.65 → 214.75 (+0.34R), which
+live did not take. Live was right. `replay_day.sh` added only the last 5 days of Kite bars, so sessions between runs
+were missing from the VPS history; the price jumps across those gaps inflated ONGC's daily ATR (≈ 3.80 against 3.01
+with complete data), widened its stop, and hid the COST block (true charges ≈ 0.105R, limit 0.10R). Reproduced on
+the archive: with 27 Nov–15 Dec and 22–23 Dec removed, the replay gives the same ONGC trade and no COST blocks; with
+complete history it does not. Fix: fetch 100 days (still one Kite request a symbol). Affected: only this replay tool.
+Live reads its own fresh Kite daily bars, and the 4-year experiments ran on history ending 26 Nov, before the gaps.
+Earlier VPS replays (e.g. 21 Dec, which matched live) may have had the same gaps.
