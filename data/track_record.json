@@ -1389,22 +1389,44 @@
     }
    ],
    "net_r": -0.235
+  },
+  {
+   "date": "2026-12-29",
+   "engine": "8888432",
+   "trades": [
+    {
+     "symbol": "ONGC",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:00",
+     "entry": 215.65,
+     "exit": 214.75,
+     "reason": "EOD",
+     "r_multiple": 0.396,
+     "net_r": 0.297,
+     "conviction": 88,
+     "news_bucket": "no_news",
+     "stop_distance": 2.27,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": 0.297
   }
  ],
  "summary": {
-  "trades": 75,
-  "win_rate_pct": 44.0,
-  "avg_net_r": -0.025,
-  "total_net_r": -1.8,
-  "profit_factor": 0.86,
-  "sessions": 38,
-  "sessions_with_trades": 37,
+  "trades": 76,
+  "win_rate_pct": 44.7,
+  "avg_net_r": -0.02,
+  "total_net_r": -1.6,
+  "profit_factor": 0.88,
+  "sessions": 39,
+  "sessions_with_trades": 38,
   "net_r_ci95": [
-   -0.155,
-   0.108
+   -0.138,
+   0.104
   ],
   "from": "2026-11-02",
-  "to": "2026-12-28"
+  "to": "2026-12-29"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
