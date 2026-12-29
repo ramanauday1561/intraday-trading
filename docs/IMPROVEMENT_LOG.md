@@ -1014,3 +1014,22 @@ carried forward, 5% risk × size_mult, 5× leverage, estimated charges): 23 full
 Today KOTAKBANK fits at about 108 of 117 shares. The R records above are the signals' record, not the account's.
 
 **No change.** Two ordinary trades; nothing points to an untested idea.
+
+## 2026-12-29 — Review: no trades on a falling day; no change
+
+**Live:** 19/19 checks, live data, 0 signals, so 0 trades. The 6th zero-trade session of 37 journals since 4 Nov. NIFTY: prev
+close 25,352, ~25,417 at 09:45, then a slow slide to ~25,186 at 15:15 (−0.65%); India VIX 12.99 → 13.2. Closest
+candidates 55 short / 2 long: the engine read the direction correctly and the gates stopped every one (STRUCTURE 44,
+HAWKES 38, CHASE 22, LATE_ENTRY 12, COST 5).
+**Near misses (one blocker only; hindsight, archive Yahoo bars, approximate 2×ATR stop, before charges, held to 15:15
+unless the stop or target was reached):** BEL short 10:15 (CHASE) +0.70R (peaked above +1R, so breakeven could have
+closed it flat); POWERGRID long 10:15 (STRUCTURE) stopped, −1R; JSWSTEEL short 10:45 (HAWKES) −0.42R; JSWSTEEL short
+11:00 (HAWKES) stopped, −1R; RELIANCE short 11:15 (HAWKES) +0.11R; HINDALCO short 11:30 (HAWKES) reached the 2R target;
+KOTAKBANK short 12:15 (HAWKES) +0.22R; RELIANCE short 12:45 (STRUCTURE) stopped, −1R. Three of eight stopped; the
+gain is mostly one stock.
+**Replay (archive Yahoo bars):** one trade, POWERGRID long 12:00 −0.45R (−0.54R net); live took none.
+**Live record unchanged (journal, after estimated charges):** all since 4 Nov 69 trades, −0.154R a trade (−10.62R);
+real money since 26 Nov 35 trades, −0.104R (−3.65R); since the 15:15 exit (7 Dec) 27 trades, −0.064R (−1.74R).
+
+**No change.** One missed HINDALCO winner is not a case against HAWKES: switched off over 4 years it took ~4× the
+trades at a worse average and total in both TRAIN and TEST (see 18 Dec). CHASE stays likewise.
