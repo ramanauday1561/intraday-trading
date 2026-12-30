@@ -1042,3 +1042,23 @@ the archive: with 27 Nov–15 Dec and 22–23 Dec removed, the replay gives the 
 complete history it does not. Fix: fetch 100 days (still one Kite request a symbol). Affected: only this replay tool.
 Live reads its own fresh Kite daily bars, and the 4-year experiments ran on history ending 26 Nov, before the gaps.
 Earlier VPS replays (e.g. 21 Dec, which matched live) may have had the same gaps.
+
+## 2026-12-30 — Review: one long, stopped −1R; no engine change; passcode lock fixed
+
+**Live:** 19/19 checks, 1 trade: AXISBANK long 10:15 (conviction 100), 1,411.20 → stop 1,392.01 at 12:20, −1.00R (never in
+profit; −1.09R after charges). The first full stop-out since before 20 Nov. It was bought in the bar that made the day's
+high (1,412.70). NIFTY: prev close 25,223, up to ~25,470 at 09:45, then down to ~25,070 at 13:45 and ~25,100 at 15:15
+(≈ −0.5% on the day, −1.5% from the morning high); India VIX 13.12 → 13.4. Closest candidates 48 short / 9 long (HAWKES
+51, STRUCTURE 41, CHASE 39, LATE_ENTRY 12, COST 3); no short was stopped by the direction lock alone.
+**The stop worked:** held to 15:15 the trade would have been about −1.0R as well (≈ 1,391), and it was worse in between
+(low 1,386.30).
+**Replay (archive Yahoo bars):** the same single trade, AXISBANK long 10:15, −1.00R (−1.09R net).
+**Live record (journal, after estimated charges):** all since 4 Nov 70 trades, −0.167R a trade (−11.71R); real money since
+26 Nov 36 trades, −0.132R (−4.74R); since the 15:15 exit (7 Dec) 28 trades, −0.021R gross, −0.101R net (−2.83R).
+
+**No engine change.** One stop-out at the planned size is the plan working, not a rule failing. "Do not buy when the
+market turns" was tested as the NIFTY-direction and breadth filters and rejected over 4 years.
+**Order server (sign-in only, no order logic):** a request with no passcode counted as a wrong one, so ten page loads by a
+browser or a bot could lock the app (and its Stop everything button) out for an hour. It is still refused but no longer
+counted; ten wrong passcodes still lock it.
+**29 Dec replay, confirmed:** after the 100-day fix the VPS replay shows no trades and 15 COST blocks, matching live.
