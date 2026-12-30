@@ -1411,22 +1411,44 @@
     }
    ],
    "net_r": 0.297
+  },
+  {
+   "date": "2026-12-30",
+   "engine": "c21aa63",
+   "trades": [
+    {
+     "symbol": "AXISBANK",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1411.0,
+     "exit": 1391.74,
+     "reason": "STOP",
+     "r_multiple": -1.0,
+     "net_r": -1.088,
+     "conviction": 100,
+     "news_bucket": "no_news",
+     "stop_distance": 19.26,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -1.088
   }
  ],
  "summary": {
-  "trades": 76,
-  "win_rate_pct": 44.7,
-  "avg_net_r": -0.02,
-  "total_net_r": -1.6,
-  "profit_factor": 0.88,
-  "sessions": 39,
-  "sessions_with_trades": 38,
+  "trades": 77,
+  "win_rate_pct": 44.2,
+  "avg_net_r": -0.034,
+  "total_net_r": -2.6,
+  "profit_factor": 0.82,
+  "sessions": 40,
+  "sessions_with_trades": 39,
   "net_r_ci95": [
-   -0.138,
-   0.104
+   -0.161,
+   0.096
   ],
   "from": "2026-11-02",
-  "to": "2026-12-29"
+  "to": "2026-12-30"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
