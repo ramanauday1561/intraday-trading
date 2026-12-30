@@ -277,6 +277,15 @@ def test_money_is_this_apps_own_and_guard(eng):
     assert g.ok("x" * 24) and not g.ok("no")
 
 
+def test_missing_passcode_never_locks_but_wrong_ones_do():
+    t = [0.0]
+    g = S.Guard("x" * 24, clock=lambda: t[0])
+    assert not any(g.ok("") for _ in range(50)) and g.ok("x" * 24)      # browsers and bots: refused, no lock
+    assert not any(g.ok("bad") for _ in range(10)) and not g.ok("x" * 24)   # guesses still lock it
+    t[0] = 3601
+    assert g.ok("x" * 24)
+
+
 def test_shared_session(tmp_path):
     import base64
     import hashlib

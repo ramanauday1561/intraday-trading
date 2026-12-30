@@ -27,7 +27,7 @@ record is too short to tell. This trades them anyway, at the owner's request.
 
 Privacy: trades, orders and P&L stay on this server's disk and the owner's phone; nothing goes to the repository and
 the log prints no prices or quantities. The phone talks over HTTPS (Caddy) with a long passcode made at setup;
-10 wrong passcodes in an hour lock the API for an hour.
+10 wrong passcodes in an hour lock the API for an hour (a request with no passcode is refused but not counted).
 
 Usage: python3 server/orders_server.py     (systemd runs it; settings from the environment, see setup.sh)
 """
@@ -720,11 +720,13 @@ class Guard:
         self.passcode, self.clock, self.fails = passcode.encode(), clock, []
 
     def ok(self, given):
+        if not given:       # a browser or bot opening the address: refused, but not a guess, so it can't lock the app out
+            return False
         now = self.clock()
         self.fails = [t for t in self.fails if now - t < 3600]
         if len(self.fails) >= 10:
             return False
-        if given and hmac.compare_digest(given.encode(), self.passcode):
+        if hmac.compare_digest(given.encode(), self.passcode):
             return True
         self.fails.append(now)
         return False
@@ -752,9 +754,11 @@ def handler(engine, guard, origin):
 
         def _auth(self):
             h = self.headers.get("Authorization", "")
-            if guard.ok(h[7:] if h.startswith("Bearer ") else ""):
+            given = h[7:] if h.startswith("Bearer ") else ""
+            if guard.ok(given):
                 return True
-            self._send(401, {"error": "wrong passcode (10 wrong in an hour lock the server for an hour)"})
+            self._send(401, {"error": "wrong passcode (10 wrong in an hour lock the server for an hour)" if given else
+                             "no passcode: this address is only for the app"})
             return False
 
         def do_GET(self):
