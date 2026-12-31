@@ -1062,3 +1062,35 @@ market turns" was tested as the NIFTY-direction and breadth filters and rejected
 browser or a bot could lock the app (and its Stop everything button) out for an hour. It is still refused but no longer
 counted; ten wrong passcodes still lock it.
 **29 Dec replay, confirmed:** after the 100-day fix the VPS replay shows no trades and 15 COST blocks, matching live.
+
+## 2026-12-31 — Review: four shorts into a rising market, −2.01R gross; day report added; no engine change
+
+**Live (journal):** 19/19 checks, 4 shorts, all closed 15:15: BAJFINANCE 10:45 (conviction 89) −0.65R (best +0.20R);
+BHARTIARTL 11:30 (74) −0.74R (best +0.02R); ONGC 11:45 (100) −0.69R (best +0.11R); INFY 11:45 (56) +0.07R (best +0.28R).
+−2.01R gross, −2.33R after charges: the second-worst day after 9 Nov. NIFTY: prev close 25,149, ~25,056 at 09:15, flat
+near 25,080–25,125 until 12:45, then up to ~25,252 at 15:15 (+0.4%); India VIX 13.34 → 13.4. The shorts came in the flat
+stretch below the previous close; the afternoon rise took all of them. The −2R day limit counts closed trades only, and
+none closed before 15:15, so it could not act.
+**Margin model:** BAJFINANCE full size, BHARTIARTL cut (18 of 28 shares), ONGC and INFY skipped: ≈ −₹1,008.
+**Replay (archive Yahoo bars):** 5 shorts, −0.22R a trade gross, −1.47R net; BHARTIARTL and INFY also in live.
+**Live record (journal, after estimated charges; 95% CI resampling sessions):** all since 4 Nov 74 trades, −0.190R a trade
+[−0.297, −0.090] (−14.04R); real money since 26 Nov 40 trades, −0.177R [−0.334, −0.042] (−7.07R); since 7 Dec 32 trades,
+−0.161R [−0.342, −0.003] (−5.16R). All three intervals are below zero, before charges too (−0.115R, −0.097R, −0.081R).
+Conviction does not separate good from bad: 80+ −0.178R (23 trades), under 80 −0.195R (51).
+
+**Exposure, before/after (not adopted; the owner decides).** 105 archive sessions (Yahoo bars, live rules, after charges),
+and the live journal since 26 Nov with the order server's margin rules, ₹20,000 carried forward:
+
+| | trades | net R | avg R | PF | max DD | journal since 26 Nov, 5% risk | 2% risk | 1% risk |
+|---|---|---|---|---|---|---|---|---|
+| no cap (live) | 146 | −29.03 | −0.199 | 0.36 | 29.1R | ₹15,433 | ₹17,508 | ₹18,757 |
+| cap 1 a direction | 73 | −17.68 | −0.242 | 0.33 | 17.7R | ₹16,565 | ₹18,584 | ₹19,297 |
+
+Both only lose less by trading less; neither makes the average trade better here (cap 1's 4-year result was equal on
+TRAIN, +0.012R on TEST). The archive replay is in-sample for rules chosen on these months.
+**Assumptions:** signals use only bars up to the checkpoint; entry at that bar's close, so real lag is not in it; charges by
+Zerodha's schedule plus 0.01% slippage a side; stop before target within a bar.
+
+**Added: `server/day_report.py`** (read-only, on the VPS): each signal taken or refused and why, real fills against the
+signal's price, stop slippage, lag, charges, net, missing exchange stops, and the account's real drawdown and profit
+factor. Reviews so far could only model these. No engine or order-server code changed; today's replay is identical.
