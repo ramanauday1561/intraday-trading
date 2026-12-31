@@ -1433,22 +1433,74 @@
     }
    ],
    "net_r": -1.088
+  },
+  {
+   "date": "2026-12-31",
+   "engine": "ceb8e97",
+   "trades": [
+    {
+     "symbol": "JSWSTEEL",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:00",
+     "entry": 1301.5,
+     "exit": 1300.0,
+     "reason": "EOD",
+     "r_multiple": 0.082,
+     "net_r": -0.005,
+     "conviction": 49,
+     "news_bucket": "no_news",
+     "stop_distance": 18.23,
+     "size_mult": 1.0
+    },
+    {
+     "symbol": "BHARTIARTL",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "11:30",
+     "entry": 1937.0,
+     "exit": 1958.5,
+     "reason": "EOD",
+     "r_multiple": -0.75,
+     "net_r": -0.835,
+     "conviction": 73,
+     "news_bucket": "no_news",
+     "stop_distance": 28.67,
+     "size_mult": 1.0
+    },
+    {
+     "symbol": "TATASTEEL",
+     "direction": "SHORT",
+     "setup": "MOMENTUM",
+     "signal_time": "12:45",
+     "entry": 156.39,
+     "exit": 156.45,
+     "reason": "EOD",
+     "r_multiple": -0.025,
+     "net_r": -0.105,
+     "conviction": 47,
+     "news_bucket": "no_news",
+     "stop_distance": 2.44,
+     "size_mult": 1.0
+    }
+   ],
+   "net_r": -0.945
   }
  ],
  "summary": {
-  "trades": 77,
-  "win_rate_pct": 44.2,
-  "avg_net_r": -0.034,
-  "total_net_r": -2.6,
-  "profit_factor": 0.82,
-  "sessions": 40,
-  "sessions_with_trades": 39,
+  "trades": 80,
+  "win_rate_pct": 42.5,
+  "avg_net_r": -0.045,
+  "total_net_r": -3.6,
+  "profit_factor": 0.77,
+  "sessions": 41,
+  "sessions_with_trades": 40,
   "net_r_ci95": [
-   -0.161,
-   0.096
+   -0.167,
+   0.082
   ],
   "from": "2026-11-02",
-  "to": "2026-12-30"
+  "to": "2026-12-31"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }
