@@ -1094,3 +1094,34 @@ Zerodha's schedule plus 0.01% slippage a side; stop before target within a bar.
 **Added: `server/day_report.py`** (read-only, on the VPS): each signal taken or refused and why, real fills against the
 signal's price, stop slippage, lag, charges, net, missing exchange stops, and the account's real drawdown and profit
 factor. Reviews so far could only model these. No engine or order-server code changed; today's replay is identical.
+
+## 2027-01-01 — Review: four shorts, −0.94R gross; drawdown stop added to the order server (off until switched on)
+
+**Live (journal):** 19/19 checks, 4 shorts, all closed 15:15: POWERGRID 10:15 (conviction 82) −0.58R (best +0.25R, worst
+−0.74R); RELIANCE 10:45 (57) −0.21R (best +0.38R); HCLTECH 11:00 (62) −0.09R (best +0.25R); TCS 13:30 (87) −0.06R (best
++0.29R). −0.94R gross, −1.24R after charges. NIFTY: prev close 25,259, ~25,198 at 09:15, up to ~25,330 at 13:15, a dip to
+~25,233 at 13:45, ~25,310 at 15:15 (+0.2%); India VIX 13.42 → 13.3. TCS was sold into that dip.
+**Margin model:** POWERGRID full (half size: toxic-flow rule), RELIANCE 42 of 47 shares, HCLTECH and TCS skipped: ≈ −₹468.
+**Replay (archive Yahoo bars):** 3 longs, −0.65R a trade gross, −2.16R net; none matches live.
+**Live record (journal, after estimated charges):** all since 4 Nov 78 trades, −0.196R a trade (−15.28R); real money since
+26 Nov 44 trades, −0.189R (−8.31R); since 7 Dec 36 trades, −0.178R (−6.40R). Modelled account ≈ ₹14,965 of ₹20,000.
+**Not a live bug:** over the same dates the backtest loses too (since 26 Nov −0.132R on 59 trades; live −0.189R on 44), and
+every month of the archive backtest since August is negative.
+
+**Added: `INTRADAY_MAX_DRAWDOWN_PCT` (order server; 0 = off, the default).** Failure it addresses: only daily limits
+existed, so nothing stopped a slow loss. When on, no new trade starts once the capital is that % below its highest day
+start; it stays so until the owner changes it; open trades are still managed; the app shows it as Locked. Simulated at 5%
+risk with the margin rules (₹20,000 start; journal since 26 Nov / 106 archive sessions):
+
+| stop | journal: end, max DD, halted | archive: end, max DD, halted |
+|---|---|---|
+| off | ₹14,965, 25.2%, never | ₹7,840, 60.8%, never |
+| 15% | ₹16,441, 17.8%, 31 Dec | ₹16,964, 15.2%, 16 Sep |
+| 20% | ₹15,433, 22.8%, 1 Jan | ₹15,973, 20.1%, 22 Sep |
+| 25% | ₹14,965, 25.2%, not yet | ₹14,619, 26.9%, 1 Oct |
+
+It saves money by not trading, it does not improve a trade; a system with an edge would sometimes be stopped too early.
+20% is a round convention, not fitted. It acts on finished days, so a fall can overshoot it by one day's loss.
+**Fixed with it:** a `money.json` that could not be read counted as "no results" and was then written over with one day,
+losing the record. It is now left alone (with a log line), and blocks new trades while the drawdown stop is on. With the
+stop off, sizing still falls back to INTRADAY_CAPITAL in that case, as before.

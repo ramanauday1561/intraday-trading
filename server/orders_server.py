@@ -199,6 +199,15 @@ class Engine:
         except (OSError, ValueError, AttributeError):
             return {}
 
+    def _history_broken(self):
+        """The results file is there but can't be read: it must not be taken for "no results yet", or written over."""
+        try:
+            return bool(self.history_path) and not isinstance(json.load(open(self.history_path)), dict)
+        except FileNotFoundError:
+            return False
+        except (OSError, ValueError):
+            return True
+
     def _record_day(self):
         """Write today's row (real trades only, net after charges) and return (row, history)."""
         mine = [t for t in self.state["trades"] if t.get("avg_in") and not t.get("practice")]
@@ -206,7 +215,9 @@ class Engine:
         ch = round(sum(t.get("charges", t.get("charges_est", 0)) for t in mine), 2)
         day = {"v": 2, "pnl": round(net + ch, 2), "charges": ch, "net": net, "trades": len(mine)}
         hist = self._history()
-        if self.history_path:
+        if self._history_broken():
+            print(f"{self.history_path} can't be read: {self.state['day']} is not recorded there", flush=True)
+        elif self.history_path:
             hist[self.state["day"]] = day
             with open(self.history_path + ".tmp", "w") as fh:
                 json.dump(hist, fh)
@@ -220,6 +231,26 @@ class Engine:
         hist = self._history() if hist is None else hist
         since, today = self.limits.get("capital_from") or "", self.state["day"]
         return round(self.limits["capital"] + sum(v["net"] for d, v in hist.items() if since <= d < today), 2)
+
+    def halted(self):
+        """Why no new trade may start, or None. The drawdown stop (INTRADAY_MAX_DRAWDOWN_PCT, 0 = off): once the capital is
+        that far below its highest day start, new trades stay blocked until the owner changes the setting. Open trades are
+        still managed. Counted from finished days, like capital(); a results file that can't be read blocks too."""
+        pct = self.limits.get("max_dd_pct") or 0
+        if pct <= 0:
+            return None
+        hist = self._history()
+        if self._history_broken():
+            return "the results file (money.json) can't be read, so the drawdown stop can't be checked"
+        since, today = self.limits.get("capital_from") or "", self.state["day"]
+        cap = peak = self.limits["capital"]
+        for d in sorted(hist):
+            if since <= d < today:
+                cap += hist[d]["net"]
+                peak = max(peak, cap)
+        if cap > peak * (1 - pct / 100):
+            return None
+        return f"drawdown stop: capital is {100 * (1 - cap / peak):.1f}% below its peak (INTRADAY_MAX_DRAWDOWN_PCT {pct:g})"
 
     def save(self):
         tmp = self.path + ".tmp"
@@ -280,6 +311,8 @@ class Engine:
                 raise ValueError("no Kite login today")
             if self.state["locked"]:
                 raise ValueError(f"locked for today: {self.state['locked']}")
+            if why := self.halted():
+                raise ValueError(why)
             if not (OPEN_T <= hm(now) < LAST_ENTRY_T) or now.weekday() >= 5:
                 raise ValueError(f"trades are taken from {OPEN_T} to {LAST_ENTRY_T} on market days")
             tick = self.tick_of(sym)
@@ -348,7 +381,7 @@ class Engine:
         with self.lock:
             hide = ("entry_id", "sl_id", "exit_id")
             return {"day": self.state["day"], "now": self.now().isoformat(timespec="seconds"), "kite": bool(self.kite),
-                    "mode": self.mode, "locked": self.state["locked"], "limits": self.limits, "used": round(self.used(), 2),
+                    "mode": self.mode, "locked": self.state["locked"] or self.halted(), "limits": self.limits, "used": round(self.used(), 2),
                     "day_pnl": round(self._pnl_today(), 2),
                     "practice_pnl": round(sum(self._pnl(t) for t in self.state["trades"] if t.get("practice")), 2),
                     "trades": [{k: v for k, v in t.items() if k not in hide} for t in self.state["trades"]]}
@@ -795,6 +828,7 @@ def limits_from_env():
     e = os.environ.get
     return {"capital": float(e("INTRADAY_CAPITAL", "20000")), "risk_pct": float(e("INTRADAY_RISK_PCT", "5")),
             "max_loss_day": float(e("INTRADAY_MAX_LOSS_DAY", "5000")), "max_open": int(e("INTRADAY_MAX_OPEN", "0")),
+            "max_dd_pct": float(e("INTRADAY_MAX_DRAWDOWN_PCT") or 0),
             "capital_from": e("INTRADAY_CAPITAL_FROM", "").strip()}
 
 

@@ -378,3 +378,57 @@ def test_exit_while_retrying_cancels_a_stop_that_reached_kite(eng):
     t = enter(eng)
     eng.exit(t["id"])                                                                  # before the next tick adopts it
     assert t["status"] == "exiting" and sl_orders(eng)[0]["status"] == "CANCELLED"
+
+
+def days(eng, **nets):
+    json.dump({f"2026-11-{d[1:]}": {"v": 2, "net": n, "pnl": n, "charges": 0.0, "trades": 1} for d, n in nets.items()}, open(eng.history_path, "w"))
+
+
+def test_drawdown_stop_is_off_by_default(eng, monkeypatch):
+    monkeypatch.delenv("INTRADAY_MAX_DRAWDOWN_PCT", raising=False)
+    assert S.limits_from_env()["max_dd_pct"] == 0
+    days(eng, d13=-9000.0)
+    assert eng.halted() is None and eng.view()["locked"] is None and eng.add(SIG)
+
+
+def test_drawdown_stop_blocks_new_trades_from_the_peak_and_stays(eng):
+    eng.limits["max_dd_pct"] = 20.0
+    days(eng, d11=5000.0, d12=-4999.0)                         # peak 25,000: 20,001 is just inside 20%
+    assert eng.halted() is None
+    days(eng, d11=5000.0, d12=-5000.0)                         # exactly 20% below the peak, though level with the start
+    with pytest.raises(ValueError, match="drawdown stop: capital is 20.0% below"):
+        eng.add(SIG)
+    assert not eng.kite.o and "drawdown stop" in eng.view()["locked"] and eng.state["locked"] is None
+    eng.c["now"] = DAY + timedelta(days=3)                     # not a daily lock: still on days later
+    eng._new_day()
+    assert eng.halted()
+    eng.limits["capital_from"] = "2026-11-13"                  # a new run from a later date starts clean
+    assert eng.halted() is None
+
+
+def test_drawdown_stop_still_manages_an_open_trade(eng):
+    t = enter(eng)
+    eng.limits["max_dd_pct"] = 20.0
+    days(eng, d13=-9000.0)
+    eng.kite.px["INFY"] = (1041.0, 1040.9, 1041.1)
+    eng.tick()
+    assert eng.halted() and t["status"] == "exiting" and t["why"] == "target reached"
+    eng.kite.fill(t["exit_id"], 1040.9)
+    eng.tick()
+    assert t["status"] == "closed"
+
+
+def test_an_unreadable_results_file_is_kept_and_blocks_when_the_stop_is_on(eng):
+    with open(eng.history_path, "w") as f:
+        f.write('{"2026-11-13": {"v": 2, "ne')
+    before = open(eng.history_path).read()
+    assert eng.halted() is None                                # stop off: as before
+    eng.limits["max_dd_pct"] = 20.0
+    with pytest.raises(ValueError, match="can't be read"):
+        eng.add(SIG)
+    eng.money()
+    eng.c["now"] = DAY + timedelta(days=1)
+    eng._new_day()
+    assert open(eng.history_path).read() == before             # never written over with one day
+    os.remove(eng.history_path)
+    assert eng.halted() is None                                # no file yet = the first day

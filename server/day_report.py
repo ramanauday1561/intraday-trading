@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
 BAR_MIN = 5
-KEYS = ("INTRADAY_CAPITAL", "INTRADAY_CAPITAL_FROM", "INTRADAY_RISK_PCT", "INTRADAY_MAX_LOSS_DAY")   # nothing secret
+KEYS = ("INTRADAY_CAPITAL", "INTRADAY_CAPITAL_FROM", "INTRADAY_RISK_PCT", "INTRADAY_MAX_LOSS_DAY", "INTRADAY_MAX_DRAWDOWN_PCT")   # nothing secret
 
 
 def settings(lines):
@@ -99,7 +99,8 @@ def report(day, trades, money, log, state, env):
     risk, loss = env.get("INTRADAY_RISK_PCT"), env.get("INTRADAY_MAX_LOSS_DAY")
     if risk and loss and cap > 0:
         out.append(f"LIMITS risk {float(risk):g}% a trade (Rs{cap * float(risk) / 100:.0f}), daily loss stop Rs{float(loss):.0f} = "
-                   f"{100 * float(loss) / cap:.0f}% of capital")
+                   f"{100 * float(loss) / cap:.0f}% of capital, drawdown stop "
+                   f"{env.get('INTRADAY_MAX_DRAWDOWN_PCT') or '0'}% (0 = off)")
     return "\n".join(out)
 
 
