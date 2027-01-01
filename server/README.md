@@ -21,7 +21,8 @@ Added 16 Nov 2026 at the owner's request. It runs on the same Mumbai VPS as the 
 ## Limits (in `/etc/intraday-orders.env`, not on the phone)
 
 `INTRADAY_CAPITAL` (20000), `INTRADAY_RISK_PCT` (5), `INTRADAY_MAX_LOSS_DAY` (5000: everything is closed and nothing
-new is taken that day), `INTRADAY_MAX_OPEN` (0 = as many as the capital fits), `INTRADAY_MODE` (`real`, `practice` =
+new is taken that day), `INTRADAY_MAX_OPEN` (0 = as many as the capital fits), `INTRADAY_MAX_DRAWDOWN_PCT` (0 = off; e.g. 20: no new trades
+once the capital is 20% below its highest day start, until you change this; open trades are still managed), `INTRADAY_MODE` (`real`, `practice` =
 no orders, fills at Kite's live prices, or `off`). After a change: `systemctl restart intraday-orders`.
 
 ## Setup and updates (VPS Web console, as root)

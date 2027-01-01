@@ -45,7 +45,7 @@ def test_report_shows_refusals_missing_stops_and_the_record_without_secrets():
     money = {"2026-12-30": {"v": 2, "net": -1000}, "2026-12-31": {"v": 2, "net": 0}, "2026-12-29": {"net": 77}, "2027-01-01": {"v": 2, "net": 9}}
     txt = R.report("2026-12-31", R.rows([json.dumps(trade())]), money, log, state, env)
     assert "ONGC SHORT not taken" in txt and "NO STOP AT THE EXCHANGE: INFY" in txt and "day net Rs-22.00 on 1 closed" in txt
-    assert "Rs20000 -> Rs18978" in txt and "26% of capital" in txt and "hush" not in txt and "kite session" not in txt
+    assert "Rs20000 -> Rs18978" in txt and "26% of capital, drawdown stop 0% (0 = off)" in txt and "hush" not in txt and "kite session" not in txt
     empty = R.report("2026-12-29", [], {}, [], {}, {})
     assert "no signals reached" in empty and "day net Rs0.00 on 0 closed" in empty
 
