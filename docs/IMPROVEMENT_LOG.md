@@ -1125,3 +1125,29 @@ It saves money by not trading, it does not improve a trade; a system with an edg
 **Fixed with it:** a `money.json` that could not be read counted as "no results" and was then written over with one day,
 losing the record. It is now left alone (with a log line), and blocks new trades while the drawdown stop is on. With the
 stop off, sizing still falls back to INTRADAY_CAPITAL in that case, as before.
+
+## 2027-01-01 — Holding for days to months (pre-registered before any result; owner: "suggest any other strategy")
+
+Nine weeks live, the engine's 4-year tests, 8 other intraday rules and a feature study all say the same: same-day moves of these
+stocks are not predictable by more than one round trip of charges (~0.126%). Not tested so far: holding for days to
+months, where the usual move is many times the charges. Data: daily Kite candles. Small account: ₹15,000, whole shares.
+
+**Rules (fixed now; signal at a day's close, trade at the next day's open; long only, no leverage):**
+- **S1 NIFTY trend:** month-end: hold NIFTYBEES if its close is above its 200-day average, else cash.
+- **S2 ETF rotation:** month-end: of NIFTYBEES, JUNIORBEES and GOLDBEES hold the one with the best 126-day return, if it
+  is above zero, else cash.
+- **S3 ETF blend:** NIFTYBEES, JUNIORBEES and GOLDBEES a third each, rebalanced each January.
+- **S4 Stock momentum:** month-end: the 3 of the 28 core stocks with the best return from 252 to 21 days ago, equal
+  weight, only while NIFTY is above its 200-day average, else cash.
+- **S5 Weekly reversal:** every 5th session: the 3 of the 28 with the worst 5-day return, equal weight, only while NIFTY
+  is above its 200-day average; held 5 sessions.
+- **S6 Pullback:** up to 3 positions: a stock above its 200-day average with 2-day RSI below 10 (lowest first); sold when
+  it closes above its 5-day average or after 10 sessions.
+
+**Costs:** Zerodha delivery: no brokerage; STT 0.1% a side on stocks (ETFs 0.001% on the sale); stamp 0.015% on buys;
+exchange 0.00297% and SEBI 0.0001% a side, 18% GST on those; ₹15.34 DP charge a stock sold; slippage 0.05% a side. Cash
+earns nothing. Dividends on stocks, and income tax, are left out.
+**Split:** 60/40 by date. **Pass mark:** in BOTH parts net return a year > 0 and Sharpe at least that of its benchmark, and
+over the whole period a smaller worst fall than the benchmark. Benchmarks: S1–S3 buy and hold NIFTYBEES; S4–S6 buy and
+hold all 28 stocks equally (not NIFTY: the list was chosen from today's large companies, so it flatters any stock rule).
+Nothing is re-tuned after the results. A pass is a candidate for the owner's decision, not a change to live trading.
