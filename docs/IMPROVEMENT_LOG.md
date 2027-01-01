@@ -1151,3 +1151,14 @@ earns nothing. Dividends on stocks, and income tax, are left out.
 over the whole period a smaller worst fall than the benchmark. Benchmarks: S1–S3 buy and hold NIFTYBEES; S4–S6 buy and
 hold all 28 stocks equally (not NIFTY: the list was chosen from today's large companies, so it flatters any stock rule).
 Nothing is re-tuned after the results. A pass is a candidate for the owner's decision, not a change to live trading.
+
+**Amendment (after checking the data, still before any result):**
+- Kite's daily *opening* prices of the three ETFs are unusable: on dozens of days they are 12–20% away from the previous
+  close while the close is normal. ETF trades (and their benchmark) therefore fill at the next day's **close**. Stock
+  opens are clean and stay as registered.
+- Left open above, fixed now: a holding that stays selected is left alone (no top-up, except S3's January rebalance); new
+  names share the free cash equally; a share dearer than its slot is skipped and the money stays in cash. The ₹15.34 DP
+  charge is taken on ETF sales too. The 28-stock benchmark is held in fractions of a share (28 whole-share positions don't fit
+  in ₹15,000). Sharpe is from daily returns, 252 days a year, nothing subtracted for a risk-free rate.
+- Data: ETFs from 2015, stocks from 2016-01-25 (HAL from 2018-03-28). Each rule starts once its longest look-back is full; its
+  benchmark starts the same day. Four special holiday sessions that Kite lacks for most symbols are dropped.
