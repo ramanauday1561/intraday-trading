@@ -1125,3 +1125,65 @@ It saves money by not trading, it does not improve a trade; a system with an edg
 **Fixed with it:** a `money.json` that could not be read counted as "no results" and was then written over with one day,
 losing the record. It is now left alone (with a log line), and blocks new trades while the drawdown stop is on. With the
 stop off, sizing still falls back to INTRADAY_CAPITAL in that case, as before.
+
+## 2027-01-01 — Holding for days to months (pre-registered before any result; owner: "suggest any other strategy")
+
+Nine weeks live, the engine's 4-year tests, 8 other intraday rules and a feature study all say the same: same-day moves of these
+stocks are not predictable by more than one round trip of charges (~0.126%). Not tested so far: holding for days to
+months, where the usual move is many times the charges. Data: daily Kite candles. Small account: ₹15,000, whole shares.
+
+**Rules (fixed now; signal at a day's close, trade at the next day's open; long only, no leverage):**
+- **S1 NIFTY trend:** month-end: hold NIFTYBEES if its close is above its 200-day average, else cash.
+- **S2 ETF rotation:** month-end: of NIFTYBEES, JUNIORBEES and GOLDBEES hold the one with the best 126-day return, if it
+  is above zero, else cash.
+- **S3 ETF blend:** NIFTYBEES, JUNIORBEES and GOLDBEES a third each, rebalanced each January.
+- **S4 Stock momentum:** month-end: the 3 of the 28 core stocks with the best return from 252 to 21 days ago, equal
+  weight, only while NIFTY is above its 200-day average, else cash.
+- **S5 Weekly reversal:** every 5th session: the 3 of the 28 with the worst 5-day return, equal weight, only while NIFTY
+  is above its 200-day average; held 5 sessions.
+- **S6 Pullback:** up to 3 positions: a stock above its 200-day average with 2-day RSI below 10 (lowest first); sold when
+  it closes above its 5-day average or after 10 sessions.
+
+**Costs:** Zerodha delivery: no brokerage; STT 0.1% a side on stocks (ETFs 0.001% on the sale); stamp 0.015% on buys;
+exchange 0.00297% and SEBI 0.0001% a side, 18% GST on those; ₹15.34 DP charge a stock sold; slippage 0.05% a side. Cash
+earns nothing. Dividends on stocks, and income tax, are left out.
+**Split:** 60/40 by date. **Pass mark:** in BOTH parts net return a year > 0 and Sharpe at least that of its benchmark, and
+over the whole period a smaller worst fall than the benchmark. Benchmarks: S1–S3 buy and hold NIFTYBEES; S4–S6 buy and
+hold all 28 stocks equally (not NIFTY: the list was chosen from today's large companies, so it flatters any stock rule).
+Nothing is re-tuned after the results. A pass is a candidate for the owner's decision, not a change to live trading.
+
+**Amendment (after checking the data, still before any result):**
+- Kite's daily *opening* prices of the three ETFs are unusable: on dozens of days they are 12–20% away from the previous
+  close while the close is normal. ETF trades (and their benchmark) therefore fill at the next day's **close**. Stock
+  opens are clean and stay as registered.
+- Left open above, fixed now: a holding that stays selected is left alone (no top-up, except S3's January rebalance); new
+  names share the free cash equally; a share dearer than its slot is skipped and the money stays in cash. The ₹15.34 DP
+  charge is taken on ETF sales too. The 28-stock benchmark is held in fractions of a share (28 whole-share positions don't fit
+  in ₹15,000). Sharpe is from daily returns, 252 days a year, nothing subtracted for a risk-free rate.
+- Data: ETFs from 2015, stocks from 2016-01-25 (HAL from 2018-03-28). Each rule starts once its longest look-back is full; its
+  benchmark starts the same day. Four special holiday sessions that Kite lacks for most symbols are dropped.
+
+**Result (`engine/swing_lab.py`, run once; ₹15,000; benchmark in brackets):**
+
+| Rule | First 60%: a year, Sharpe | Last 40%: a year, Sharpe | All: a year, worst fall | Verdict |
+|---|---|---|---|---|
+| S1 NIFTY trend | +9.0%, 0.82 (+11.7%, 0.77) | +7.3%, 0.83 (+12.3%, 1.05) | +8.3%, −19.2% (+11.9%, −36.3%) | fail |
+| S2 ETF rotation | +13.3%, 0.89 (+11.7%, 0.77) | +20.3%, 1.04 (+12.3%, 1.05) | +16.0%, −30.3% (+11.9%, −36.3%) | fail, by 0.01 Sharpe |
+| **S3 ETF blend** | +11.0%, 1.02 (+11.7%, 0.77) | +17.1%, 1.39 (+12.3%, 1.05) | **+13.4%, −23.7%** (+11.9%, −36.3%) | **PASS** |
+| S4 Stock momentum | +11.1%, 0.61 (+16.3%, 0.92) | +25.4%, 1.23 (+12.7%, 0.96) | +16.7%, −24.6% (+14.8%, −37.3%) | fail |
+| S5 Weekly reversal | −28.7%, −1.81 (+16.3%, 0.92) | −24.5%, −2.77 (+12.7%, 0.96) | −27.0%, −95.6% (+14.8%, −37.3%) | fail |
+| S6 Pullback | −15.5%, −0.88 (+16.3%, 0.92) | −21.3%, −2.14 (+12.7%, 0.96) | −17.9%, −86.0% (+14.8%, −37.3%) | fail |
+
+ETF rules 2015-10-21..2027-01-01, stock rules 2017-02-02..2027-01-01.
+
+**Checks on S3 (diagnostics, not used to change the rule):** a separate no-cost calculation ends at ₹60,697 against the
+simulator's ₹59,550. Higher Sharpe than NIFTY from all 10 start dates tried (one every 250 sessions). Any one-year hold:
+lost money 4% of the time, worst −13.2% (NIFTY 13%, −29.5%). Calendar years −3.6% (part of 2015) to +28.4%; 2026 −2.1%.
+- It is not a prediction rule: it is three funds held together. Much of its lead is gold (+71.8% in 2025). Without gold
+  the blend makes +12.5% a year with a worst fall of −34.9%, about the same as NIFTY.
+- The lead is not statistically certain: the 95% interval of the Sharpe difference is [−0.08, +0.68], and of the yearly
+  return [+6%, +22%]. In the last 40% its worst fall (−16.1%) was slightly deeper than NIFTY's (−15.2%).
+- S5 and S6 also lose with ₹10 lakh (−5.7% and −3.3% a year), so charges on a small account are not the only reason. S2
+  passes at ₹10 lakh, but ₹15,000 is the registered size, so it stays a fail.
+
+**Decision:** S3 is the only candidate, for the owner to decide. Live trading is unchanged.
