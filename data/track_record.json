@@ -1485,22 +1485,74 @@
     }
    ],
    "net_r": -0.945
+  },
+  {
+   "date": "2027-01-01",
+   "engine": "89212d7",
+   "trades": [
+    {
+     "symbol": "INFY",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 1090.0,
+     "exit": 1076.2,
+     "reason": "EOD",
+     "r_multiple": -0.679,
+     "net_r": -0.746,
+     "conviction": 50,
+     "news_bucket": "no_news",
+     "stop_distance": 20.32,
+     "size_mult": 0.5
+    },
+    {
+     "symbol": "TCS",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:15",
+     "entry": 2514.3,
+     "exit": 2503.8,
+     "reason": "EOD",
+     "r_multiple": -0.217,
+     "net_r": -0.282,
+     "conviction": 38,
+     "news_bucket": "news_aligned",
+     "stop_distance": 48.42,
+     "size_mult": 1.0
+    },
+    {
+     "symbol": "MARUTI",
+     "direction": "LONG",
+     "setup": "MOMENTUM",
+     "signal_time": "10:30",
+     "entry": 13044.0,
+     "exit": 12835.37,
+     "reason": "STOP",
+     "r_multiple": -1.0,
+     "net_r": -1.078,
+     "conviction": 86,
+     "news_bucket": "no_news",
+     "stop_distance": 208.63,
+     "size_mult": 0.5
+    }
+   ],
+   "net_r": -2.106
   }
  ],
  "summary": {
-  "trades": 80,
-  "win_rate_pct": 42.5,
-  "avg_net_r": -0.045,
-  "total_net_r": -3.6,
-  "profit_factor": 0.77,
-  "sessions": 41,
-  "sessions_with_trades": 40,
+  "trades": 83,
+  "win_rate_pct": 41.0,
+  "avg_net_r": -0.069,
+  "total_net_r": -5.7,
+  "profit_factor": 0.68,
+  "sessions": 42,
+  "sessions_with_trades": 41,
   "net_r_ci95": [
-   -0.167,
-   0.082
+   -0.201,
+   0.06
   ],
   "from": "2026-11-02",
-  "to": "2026-12-31"
+  "to": "2027-01-01"
  },
  "note": "Replayed after each close with the rules in force that day (see 'engine'); net R includes 0.06% round-trip costs. Not a broker statement."
 }

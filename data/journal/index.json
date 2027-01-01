@@ -194,6 +194,11 @@
    "date": "2026-12-31",
    "signals": 4,
    "net_r_gross": -2.01
+  },
+  {
+   "date": "2027-01-01",
+   "signals": 4,
+   "net_r_gross": -0.94
   }
  ]
 }
