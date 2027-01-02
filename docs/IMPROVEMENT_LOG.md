@@ -1264,3 +1264,9 @@ least 1% of price (so ₹1,000 of risk fits 5× margin on ₹20,000). Everything
 - **Pass mark:** TRAIN expectancy > 0; TEST expectancy > 0 with the **99.5%** confidence bound above zero (5% shared over 10 tests); profit
   factor ≥ 1.15; ≥ 150 TEST trades; at least 3 of 2023, 2024, 2025, 2026 positive, and no year more than half of the profit.
 - TEST is opened once, for the chosen variation, and reported whatever it shows. No live code before the owner decides.
+
+**TRAIN result, and the lock (written before TEST was opened).** 1,357 sessions, 436 trades, ₹1,000 risk. Net expectancy: A −0.065R, B −0.072R, C −0.080R,
+D −0.079R (gross +0.069, +0.062, +0.054, +0.055R; costs about 0.13R). **Every version fails the first pass mark on TRAIN, so the rule is rejected whatever
+TEST shows.** A (1.5R target) loses least and is locked for the single TEST run the owner asked to see.
+Data notes: RELIANCE's hourly candles before 2020-06 are unadjusted by 0.95% and were rescaled to the daily series. Days without all six 09:15–14:15 candles
+(special sessions) are skipped. "15:15" is the close of the 14:15 candle.
