@@ -1236,3 +1236,31 @@ above it, otherwise cover at the close. Equal positions: a third of ₹20,000 ×
   unchanged. The engine's 4-year figure stays −0.069R a trade (501 TEST trades); its other 4-year metrics were not stored.
 
 12 versions were tried on TRAIN, one was opened on TEST. That is the 9th new intraday rule tested and rejected. It is not to be re-tuned.
+
+## 2027-01-02 — "Failed-rally short" (10th intraday rule, pre-registered before its hourly data was downloaded)
+
+Owner's brief: one short-only rule, not a gap fade; fixed ₹1,000 risk (5% of ₹20,000); ~0.17% round trip; a real target or trailing
+stop; at most 4 variations; a higher bar because it is the 10th test. The owner keeps the current engine live at 5%.
+
+**Hypothesis (trapped buyers):** in the first hour traders buy a rising stock with borrowed intraday (MIS) money. They must be out the
+same day: brokers close them around 15:15–15:20. If the stock then falls below the whole first hour's range, every one of
+them is losing, and their stops and forced exits are sell orders still to come. Nothing forces new buyers in. It is a flow later
+in the day, not a mispriced opening, so it needs no gap.
+- **False starts:** nothing is traded in the first two hours' noise: the first hour only defines the range, and an entry needs a full hourly
+  close below it, after buyers have already tried and failed.
+- **Risk-reward:** the stop is tight for the move (half a day's range), with a target or trail at 1.5–2R instead of waiting for 15:15.
+
+**Rule (hourly candles 09:15, 10:15, …):** at the close of the 10:15, 11:15 or 12:15 candle, short a stock if
+1. its first-hour high was at least 0.25 × ATR (14 days, to yesterday) above its open (there was a rally);
+2. the candle closes below the first-hour low and below the session VWAP (it failed);
+3. NIFTY is below its own open, and the stock is down more than NIFTY since the open.
+Enter at the next candle's open. One trade a day: the first signal; if several, the one weakest against NIFTY. Stop = 0.5 × ATR, at
+least 1% of price (so ₹1,000 of risk fits 5× margin on ₹20,000). Everything still open is closed at 15:15.
+- **The only 4 variations (exit):** A target 1.5R; B target 2R; C target 2R, stop to entry after 1R; D no target, stop trails 1R behind the
+  lowest low of completed candles. Chosen on TRAIN by net expectancy.
+- **Costs:** 0.17% of position value a round trip. If one candle touches both stop and target, the stop counts. A gap through the stop fills at the open.
+- **Data:** hourly Kite candles of NIFTY and the 10 of the 28 stocks with the highest median daily turnover from 2017-04 to 2022-09 (TRAIN only; the most
+  MIS trading and the smallest spreads). TRAIN 2017-04..2022-09, TEST 2022-10..2027-01-01.
+- **Pass mark:** TRAIN expectancy > 0; TEST expectancy > 0 with the **99.5%** confidence bound above zero (5% shared over 10 tests); profit
+  factor ≥ 1.15; ≥ 150 TEST trades; at least 3 of 2023, 2024, 2025, 2026 positive, and no year more than half of the profit.
+- TEST is opened once, for the chosen variation, and reported whatever it shows. No live code before the owner decides.
