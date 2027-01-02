@@ -1371,3 +1371,40 @@ half the profit; better than 95% of random entries; still positive at double sli
   resampled from TEST): median end ₹19,261, 5–95% ₹15,858–23,710, 38% chance of profit, 11% chance of a 20% drawdown, under 0.1% of halving. Live intraday at its 4-year average and full size: median end ₹7,264, 82% chance
   of halving; it reaches the 20% stop after a median 34 sessions (17 at its recent pace).
 - Rejected. Nothing built, no orders wired, live intraday unchanged.
+
+## 2027-01-02 — Relative strength rotation on the 2017 cohort (pre-registered before any result; owner's design and kill criteria)
+
+Research only: no order code, and live intraday settings are not touched.
+
+**Hypothesis:** stocks that rose most smoothly over the last 3–6 months keep leading for some months (momentum; risk-adjusting avoids names that rose on one jump), and momentum crashes come mostly in falling
+markets, so it is held only while NIFTY is above its 200-day average. It needs no timing, and each cost is spread over months.
+
+**Costs (Zerodha delivery, 2027):** brokerage ₹0; STT 0.1% each side; stamp 0.015% on the buy; NSE 0.00307% + SEBI 0.0001%, plus 18% GST, each side; slippage 0.05% a side; DP ₹15.34 a sale. On the ₹6,667 positions this rule
+really uses, a round trip is 0.32% + 0.23% DP = **about 0.55% (₹37)**, not 0.40%: the DP charge is fixed, so three small positions cost more than one of ₹20,000.
+
+**Universe:** the NIFTY 50 as listed in May 2017 (51 symbols), frozen: later entrants are never added, fallen members (YES Bank, Indiabulls, Zee, IndusInd, Tata Motors) stay. Not available in Kite: HDFC Ltd (merged 2023) and TATAMTRDVR
+(cancelled 2024). Sector ETFs were not used: most have no 2017 history.
+- Demergers: a holder receives the new shares, but a price series may show only the drop. Every overnight move beyond 10% is listed; where it is a documented demerger, earlier prices are scaled by that open gap. The result without this
+  adjustment is reported too. Dividends are left out on both sides (strategy and NIFTY).
+
+**Rule:**
+1. Check day, at the close: rank the cohort by (return over L sessions) / (standard deviation of daily returns over L sessions). Names whose single share costs more than a third of the equity cannot be bought and are skipped when buying.
+2. NIFTY's close above its 200-day average: keep holdings still ranked 1–5, sell the others, fill empty slots from the top, up to **3 names**. Otherwise sell everything and hold cash at 0%.
+3. Trades fill at the next session's open. Cash is split equally over the empty slots; holdings are not trimmed. Whole shares, ₹20,000 start, profits stay in.
+4. **The only 4 variations:** L = 126 or 63 sessions × check at month-end, or twice a month (month-end and the last session up to the 15th).
+
+**Windows:** TRAIN 2017-04-01..2022-09-30, TEST 2022-10-01..2027-01-01, each starting with ₹20,000 in cash; the first check is the last session before. The version with the best net TRAIN Sharpe is locked and run on TEST once. Positions open at
+the end are valued at the last close less selling costs and count as trades.
+
+**R:** there is no stop, so 1R = 5% of equity at entry (₹1,000 on ₹20,000), the same unit as every earlier test. +0.10R on a third of the equity is a net 1.5% a trade.
+
+**Kill criteria on TEST (the owner's; all must pass):**
+1. Net expectancy above +0.10R a trade, and gross profit at least 2 × total costs.
+2. Against buying NIFTY 50 at the first open and holding: higher CAGR or higher Sharpe, and a smaller maximum drawdown.
+3. Net result at or above the 95th percentile of 1,000 random portfolios: same check days, market filter, number of names and costs, random names, each holding dropped at the locked version's own rate.
+4. Still profitable at 0.10% slippage a side.
+5. No year gives more than 60% of the total net profit, and at most one of 2023–2026 loses.
+6. No look-ahead: cutting off later data leaves every earlier trade unchanged.
+
+**Not a clean window, stated in advance:** S4 (12-month momentum on today's 28 large caps) made +25% a year on nearly the same recent years, so we already know momentum did well there. A pass here is therefore weaker evidence than it looks. S4 failed
+because its older half lagged and its stock list had hindsight; this cohort removes the hindsight.
