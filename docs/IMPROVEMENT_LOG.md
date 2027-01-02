@@ -1330,3 +1330,19 @@ if none passes, the rule is rejected and the least bad is still shown on TEST on
 half the profit; better than 95% of random entries; still positive at double slippage; positive on the no-hindsight cohort.
 - **Honest power limit:** one position at 5% risk gives only ~20 trades a year. With ~90 TEST trades the 99.5% bound needs about +0.25R a trade, so a small real edge would fail. If everything holds except that bound,
   and the 95% bound is above zero, the verdict is "promising, not proven": still no live orders.
+
+**TRAIN result, and the lock (written before TEST was opened).** 325 events, 252 after the filters, on 206 days. ₹1,000 risk, costs included:
+
+| | Trades | Net | Win | PF | Expectancy | Random entries, same exits | Beats random | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| A 5 nights | 112 | +₹6,647 | 49% | 1.34 | +0.053R | −0.003R | 83% | fail |
+| **B 10 nights** | 70 | +₹16,431 | 54% | 2.15 | **+0.232R** [95%: +0.027, +0.445] | +0.039R | **98%** | **pass, locked** |
+| C 20 nights | 47 | +₹15,902 | 57% | 2.15 | +0.335R | +0.106R | 90% | fail (also under 60 trades) |
+| D 20 nights, trailing | 52 | +₹13,438 | 52% | 1.92 | +0.248R | +0.089R | 86% | fail (also under 60 trades) |
+
+- B is the only version opened on TEST. Warning signs already visible: 70 trades, 2020 alone gives +0.71R a trade, 2021 and 2022 are about zero, and four versions were tried.
+- **Corporate actions:** the 11 known bonuses, splits, rights issues and the Jio demerger show no false jump in Kite's daily prices (largest: RELIANCE −4.8% at the 2023 demerger open, to be checked
+  if a trade spans it). The only overnight move above 10% in 11 years is real (TATASTEEL, 23 March 2020).
+- **Cohort with no hindsight:** NIFTY 50 as listed on Wikipedia on 2017-05-10. Fetched besides our own stocks: YESBANK, TMPV (Tata Motors), INDUSINDBK, VEDL, SAMMAANCAP (Indiabulls Housing), ZEEL, BANKBARODA,
+  BPCL, IOC, LUPIN, AUROPHARMA, COALINDIA, ADANIPORTS, EICHERMOT, TATAPOWER, HEROMOTOCO. HDFC Ltd is delisted and not in Kite. Not fetched (smaller turnover expected): ACC, AMBUJACEM, ASIANPAINT,
+  BAJAJ-AUTO, BOSCHLTD, GAIL, GRASIM, INFRATEL, TATAMTRDVR, TECHM, ULTRACEMCO. HAL and BEL were not members and are left out.
