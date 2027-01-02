@@ -1216,3 +1216,23 @@ above it, otherwise cover at the close. Equal positions: a third of ₹20,000 ×
 - **Pass mark (as for ideas A–H):** mean net return a trade > 0 in TRAIN and TEST, the TEST 95% CI (by day) above zero, ≥ 150 TEST trades. And, since
   the auction price may not be obtainable, still > 0 net when filled at the 09:20 price on the repo's 5-minute archive.
 - No live code unless it passes.
+
+**Result: fails. Not built, nothing changed live.** Chosen on TRAIN: L = 252, gap ≥ 0.5% (₹20,000, fixed size):
+
+| | Trades | Gross a trade | Net a trade [95% CI] | Win | PF | Net ₹ | Worst fall ₹ | Sharpe |
+|---|---|---|---|---|---|---|---|---|
+| TRAIN 2017-02..2022-09 | 3,181 | +0.261% | +0.090% [+0.009, +0.170] | 56% | 1.13 | +95,351 | −21,352 | 0.94 |
+| **TEST 2022-10..2027-01** | 2,074 | +0.134% | **−0.037% [−0.114, +0.044]** | 50% | 0.94 | −24,026 | −34,795 | −0.45 |
+| Walk-forward 2019..2027-01 | 3,803 | +0.203% | +0.032% [−0.037, +0.100] | 54% | 1.05 | +41,005 | −38,392 | 0.34 |
+| Last 106 sessions | 198 | −0.141% | −0.314% [−0.568, −0.064] | 41% | 0.60 | −19,941 | −21,597 | −3.63 |
+| Current engine, same 106 sessions | 149 | −0.189% | −0.312% [−0.449, −0.175] | 34% | 0.35 | −25,535 | −25,535 | −6.18 |
+
+- **Why:** the opening premium exists in both halves, but halved after 2022 (0.26% → 0.13% a trade) while costs are ~0.17%. By year, gross: 2021 +0.44%,
+  2023 +0.10%, 2024 +0.30%, 2025 +0.08%, 2026 +0.03%. Fading looks like the likely story, though 2024 breaks the line.
+- **Better fills don't save it:** with zero slippage TEST is +0.023% [−0.054, +0.104]. Walk-forward from 2022-10 is −0.011%.
+- **Fills check (5-minute archive):** −0.26% net a trade at the 09:20 price, −0.25% at 09:30. Fails as well.
+- **Market exposure:** daily P&L correlates −0.49 with NIFTY's open-to-close move: short-only, so a rising day hurts it.
+- **No look-ahead:** the signal uses candles to yesterday and today's opening price; cutting the data at three dates left every earlier trade
+  unchanged. The engine's 4-year figure stays −0.069R a trade (501 TEST trades); its other 4-year metrics were not stored.
+
+12 versions were tried on TRAIN, one was opened on TEST. That is the 9th new intraday rule tested and rejected. It is not to be re-tuned.
