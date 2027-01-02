@@ -1293,3 +1293,81 @@ Data notes: RELIANCE's hourly candles before 2020-06 are unadjusted by 0.95% and
 - Ruin at 5% on ₹20,000: a full stop costs about ₹1,090 live (₹1,140 new rule). 5 / 6 / 7 / 8 full stops in a row: −27 / −33 / −38 / −44% at fixed size, −24 / −29 / −32 /
   −36% when sizing from what is left. Longest losing run seen: 9 (new, TEST), 8 (live replay).
 - Rejected. Nothing built; live is unchanged. 10 intraday rules tested, 0 passed.
+
+## 2027-01-02 — "Volume-shock carry": one multi-day rule (pre-registered before any result; owner's request)
+
+Research only. Live intraday is not touched; the owner keeps its 20% drawdown stop. No live order code without the owner's explicit approval.
+
+**Friction first (₹20,000 position, cash delivery / CNC, long only):** brokerage ₹0; STT 0.1% on each side; stamp 0.015% on the buy; exchange + SEBI + GST 0.0036% a side: 0.222%
+= ₹44. DP charge ₹15.34 a sale (0.077%). Slippage 0.05% a side, ₹20. **Total ≈ ₹80 = 0.40%.** Financing ₹0: no margin funding (at roughly 15% a year it would eat ~0.04% a day,
+half the net daily drift). Shorts cannot be held overnight in the cash market, and one futures lot is far larger than this account.
+- Drift measured on 2016–2022-09 (28 stocks): +0.153% a night, −0.074% a day session. **One night earns 0.15% and costs 0.40%: nightly trading loses by arithmetic.**
+  Buying at a close and selling at an open n nights later earns n × 0.153 − (n−1) × 0.074%: n=5 +0.47%, n=10 +0.86%, n=20 +1.65%. So the hold must be 5+ nights.
+- With a 5% stop, R = ₹1,000 and costs are **0.08R: the gross expectancy must be above +0.08R to break even.** Intraday the same costs were 0.13–0.16R (new rules).
+- Drift alone is not an edge: it is the market's return, had cheaper by holding. The rule must also beat random entries with the same exits.
+
+**Hypothesis:** when a large stock rises hard on abnormal volume and closes near its high, large buyers are usually not finished: they split orders over days, and prices
+underreact to news (post-earnings drift; the high-volume premium, Gervais, Kaniel and Mingelgrin 2001). Following it overnight collects the nights, and costs are paid once. Not tested here
+before: S4 was 12-month momentum, S5/S6 bought falls, and G ("gap and go") was sold the same day.
+
+**Rule (daily candles; ATR = 14 days, to the day before):**
+1. Event, day t: close up at least 1.0 × ATR; volume at least 1.5 × its previous 20-day average; close in the top 30% of the day's range; NIFTY's close above its 200-day average.
+2. Filters, day t+1: skip if it opens more than 2% from day t's close, either way (gap filter), or closes below the middle of day t's range (failed). Skip if the next session is a
+   Union Budget or general-election counting day. Kite has no results calendar, so results dates cannot be filtered: a stated weakness.
+3. Buy at the close of t+1 (after the signal is known, and after the weak day session). One position at a time; if several, the highest volume ratio.
+4. Risk 5% of ₹20,000 = ₹1,000. Stop distance = the larger of 2.5 × ATR and 5% of price, so the position never needs more than ₹20,000 cash. Whole shares. The stop rests all day; a gap
+   through it fills at the open.
+5. **Exit at the open. The only 4 variations:** A after 5 nights; B after 10; C after 20; D after at most 20, with the stop trailing one stop distance below the highest close.
+
+**Data:** the 10 stocks of the last test (highest median turnover 2017-04..2022-09). TRAIN 2017-04..2022-09-30, TEST 2022-10-01..2027-01-01. These daily candles were used for earlier,
+different rules, so TEST is unseen by this rule but not by us; the bar is raised for that.
+- **Corporate actions:** known split, bonus, rights and demerger dates and every overnight move above 10% are checked. Dividends are not added (slightly against the rule).
+- **Survivorship:** the 10 come from a list made in 2026. So the locked version is also run on a cohort with no hindsight: NIFTY 50 members of April 2017 including those that later collapsed or
+  left, traded as the 10 with the highest turnover of the previous 12 months, re-picked every April. Members Kite no longer lists are named.
+
+**Pass mark.** TRAIN: net expectancy > 0, profit factor ≥ 1.15, ≥ 60 trades, and better than 95% of 1,000 random-entry runs (same stocks, market filter, exits). Best expectancy among those that pass is locked;
+if none passes, the rule is rejected and the least bad is still shown on TEST once. TEST: expectancy > 0 with the **99.5%** lower bound above zero; profit factor ≥ 1.15; ≥ 60 trades; 3 of 4 of 2023–2026 positive, none more than
+half the profit; better than 95% of random entries; still positive at double slippage; positive on the no-hindsight cohort.
+- **Honest power limit:** one position at 5% risk gives only ~20 trades a year. With ~90 TEST trades the 99.5% bound needs about +0.25R a trade, so a small real edge would fail. If everything holds except that bound,
+  and the 95% bound is above zero, the verdict is "promising, not proven": still no live orders.
+
+**TRAIN result, and the lock (written before TEST was opened).** 325 events, 252 after the filters, on 206 days. ₹1,000 risk, costs included:
+
+| | Trades | Net | Win | PF | Expectancy | Random entries, same exits | Beats random | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| A 5 nights | 112 | +₹6,647 | 49% | 1.34 | +0.053R | −0.003R | 83% | fail |
+| **B 10 nights** | 70 | +₹16,431 | 54% | 2.15 | **+0.232R** [95%: +0.027, +0.445] | +0.039R | **98%** | **pass, locked** |
+| C 20 nights | 47 | +₹15,902 | 57% | 2.15 | +0.335R | +0.106R | 90% | fail (also under 60 trades) |
+| D 20 nights, trailing | 52 | +₹13,438 | 52% | 1.92 | +0.248R | +0.089R | 86% | fail (also under 60 trades) |
+
+- B is the only version opened on TEST. Warning signs already visible: 70 trades, 2020 alone gives +0.71R a trade, 2021 and 2022 are about zero, and four versions were tried.
+- **Corporate actions:** the 11 known bonuses, splits, rights issues and the Jio demerger show no false jump in Kite's daily prices (largest: RELIANCE −4.8% at the 2023 demerger open, to be checked
+  if a trade spans it). The only overnight move above 10% in 11 years is real (TATASTEEL, 23 March 2020).
+- **Cohort with no hindsight:** NIFTY 50 as listed on Wikipedia on 2017-05-10. Fetched besides our own stocks: YESBANK, TMPV (Tata Motors), INDUSINDBK, VEDL, SAMMAANCAP (Indiabulls Housing), ZEEL, BANKBARODA,
+  BPCL, IOC, LUPIN, AUROPHARMA, COALINDIA, ADANIPORTS, EICHERMOT, TATAPOWER, HEROMOTOCO. HDFC Ltd is delisted and not in Kite. Not fetched (smaller turnover expected): ACC, AMBUJACEM, ASIANPAINT,
+  BAJAJ-AUTO, BOSCHLTD, GAIL, GRASIM, INFRATEL, TATAMTRDVR, TECHM, ULTRACEMCO. HAL and BEL were not members and are left out.
+
+**TEST result (2022-10-01..2027-01-01, 1,054 sessions, version B, opened once): FAIL.**
+
+| ₹20,000, ₹1,000 risk a trade, costs included | Swing B, TRAIN | **Swing B, TEST** | Swing B, no-hindsight cohort, TEST | Live intraday, last 106 sessions |
+|---|---|---|---|---|
+| Net P&L (gross) | +₹16,431 (+₹21,012) | **−₹2,409 (+₹1,526)** | −₹3,625 (+₹438) | −₹25,535 |
+| Trades / win rate | 70 / 54.3% | 55 / 41.8% | 56 / 44.6% | 149 / 33.6% |
+| Profit factor | 2.15 | 0.85 | 0.79 | 0.35 |
+| Max drawdown (daily marks) | ₹2,700 | ₹6,415 | ₹6,959 | ₹25,535 |
+| Sharpe | 1.10 | −0.22 | −0.32 | −6.18 |
+| Expectancy | +0.232R | **−0.057R** | −0.064R | −0.209R (4-year TEST −0.069R) |
+| Avg win / loss | +0.83R / −0.48R | +0.63R / −0.55R | +0.58R / −0.59R | +0.32R / −0.48R |
+
+- TEST bounds: 95% −0.241 to +0.132R; 99.5% −0.313 to +0.228R. Beats only 37% of random entries (random: −0.018R). 55 trades, under the 60 required.
+- By year: 2022 (Q4) +0.159R (5 trades), 2023 +0.149R (15), 2024 −0.274R (16), 2025 −0.010R (13), 2026 −0.273R (6): 1 of 4 full years positive.
+- **Why:** the edge itself vanished. Over the nights held the stocks made 1.97% on TRAIN against NIFTY's 0.97%; on TEST 0.21% against NIFTY's 0.28%. Gross is +0.019R against 0.076R of costs.
+- Slippage a side 0.05 / 0.10 / 0.15 / 0.20%: −0.057 / −0.075 / −0.094 / −0.112R.
+- **Survivorship mattered:** TRAIN falls from +0.232R to +0.125R [−0.070, +0.326] on the no-hindsight cohort, and to −0.093R if all 40 cohort stocks are traded.
+- Look-ahead: 25 random data cut-offs changed no finished trade. Corporate actions: no trade spans the RELIANCE, Tata Motors (2025-10-14) or Vedanta (2026-04-30) demergers or the 2020 YES Bank gaps.
+- Walk-forward (version re-picked each January on all earlier trades, without the TRAIN pass mark): 2019–2026 74 trades, +0.131R [−0.084, +0.339]; 2023–2026 32 trades, +0.102R [−0.190, +0.391]. It beats random
+  entries 82% and 68% of the time, so it is not evidence of an edge. It mostly picked C, which failed TRAIN; switching to C now would be choosing after seeing TEST.
+- **Ruin at 5%:** 12 stop-outs in 10 years averaged −1.10R, worst −1.35R (an overnight gap). 5 / 6 / 7 / 8 full stops: −27 / −32 / −38 / −43% fixed, −24 / −28 / −32 / −36% compounding. One year (13 trades,
+  resampled from TEST): median end ₹19,261, 5–95% ₹15,858–23,710, 38% chance of profit, 11% chance of a 20% drawdown, under 0.1% of halving. Live intraday at its 4-year average and full size: median end ₹7,264, 82% chance
+  of halving; it reaches the 20% stop after a median 34 sessions (17 at its recent pace).
+- Rejected. Nothing built, no orders wired, live intraday unchanged.
