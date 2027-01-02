@@ -1423,3 +1423,34 @@ because its older half lagged and its stock list had hindsight; this cohort remo
 - Warning before TEST: every version trailed holding NIFTY on TRAIN, by 8% a year or more, and none reached +0.10R a trade.
 - Data: 50 stocks (GRASIM was still a member on the source list), none with a missing session. Three Diwali evening sessions (2016, 2017, 2018) exist only in the NIFTY file and were dropped. Demergers scaled as registered: GRASIM
   2017-07-19 (−18%), TMPV 2025-10-14 (−12%), VEDL 2026-04-30 (−29%). The other overnight moves over 10% are market crashes, rallies, company news or dividends, and stay. Prices are split-adjusted, so a few shares look more affordable than they were.
+
+**TEST result (2022-10-03..2027-01-01, 3M twice a month, opened once): FAIL, 4 of 6 criteria passed.**
+
+| ₹20,000, costs included | Rotation, TRAIN | **Rotation, TEST** | NIFTY 50 held, TEST (no costs) |
+|---|---|---|---|
+| Net P&L (gross) | +₹5,102 (+₹9,999) | **+₹16,148 (+₹19,755)** | +₹9,579 |
+| CAGR | 4.3% | **15.1%** | 9.7% |
+| Max drawdown | 38.5% | **19.1% (₹5,501)** | 15.8% (₹4,834) |
+| Sharpe | 0.31 | **0.90** | 0.80 |
+| Trades / win rate | 120 / 45.0% | 89 / 46.1% | 1 |
+| Profit factor | 1.18 | 2.03 | |
+| Expectancy, avg win / loss | +0.051R, +0.53R / −0.34R | +0.152R, +0.63R / −0.26R | |
+
+| Kill criterion | Result | |
+|---|---|---|
+| 1. Expectancy above +0.10R, gross at least 2 × costs | +0.152R (95% range +0.016 to +0.299R); 5.5 × | pass |
+| 2. Better CAGR or Sharpe than NIFTY, and smaller max drawdown | better CAGR and Sharpe, but 19.1% against 15.8% | **fail** |
+| 3. At or above the 95th percentile of 1,000 random portfolios | 88th (random: median +₹7,980, 95th percentile +₹20,183) | **fail** |
+| 4. Profitable at 0.10% slippage a side | +₹14,093, 13.5% CAGR (0.20%: 13.1%) | pass |
+| 5. No year above 60% of profit, at most one losing year in 2023–2026 | largest 2024, 41%; none lost | pass |
+| 6. No look-ahead | 30 of 30 random cut-offs leave finished trades unchanged | pass |
+
+- By year, rotation / NIFTY: 2022 Q4 +2.4 / +5.9%, 2023 +2.8 / +20.0%, 2024 +31.5 / +8.8%, 2025 +13.8 / +10.5%, 2026 +14.7 / −3.2%.
+- Turnover: 89 trades (21 a year), about 5.9 × equity a year, held 25 sessions on average, 69% invested. Costs ₹3,607. The best three trades (SBIN, VEDL, IOC) made ₹9,588, 59% of the profit.
+- **Trading day matters too much:** moving every check later by 0–9 sessions gives TEST CAGRs from 6.0% to 18.7% (median 15.4%) and drawdowns from 13.7% to 26.4%; 3 of 10 pass criterion 2. On TRAIN the same shifts give −6.9% to +6.1%, and none
+  reaches NIFTY's 12.0%.
+- **Whole period 2017–2027:** 8.4% a year, 38.5% drawdown, Sharpe 0.52, 90th percentile of random, against NIFTY's 11.0%, 38.4%, 0.73.
+- The other versions on TEST, for context and not selectable: 6M monthly 10.8% a year, 3M monthly 3.1%, 6M twice a month 8.8%. The locked one won TRAIN by 0.005 of Sharpe, so its 15.1% owes something to luck.
+- Without the market filter: 8.7% a year, 33.9% drawdown. Without the demerger adjustment: 15.2%. A second, independently written version gives the same ₹36,148 and 89 trades.
+- Not included: dividends (either side) and income tax, which costs the rotation more, since its gains are short-term.
+- Rejected under the owner's criteria. No order code, live intraday untouched. It is the best-behaved result so far, but re-tuning it on these years would only fit the noise; only new data can settle it.
