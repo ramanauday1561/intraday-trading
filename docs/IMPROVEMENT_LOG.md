@@ -1270,3 +1270,26 @@ D −0.079R (gross +0.069, +0.062, +0.054, +0.055R; costs about 0.13R). **Every 
 TEST shows.** A (1.5R target) loses least and is locked for the single TEST run the owner asked to see.
 Data notes: RELIANCE's hourly candles before 2020-06 are unadjusted by 0.95% and were rescaled to the daily series. Days without all six 09:15–14:15 candles
 (special sessions) are skipped. "15:15" is the close of the 14:15 candle.
+
+**TEST result (2022-10-01..2027-01-01, 1,047 sessions, version A, opened once): FAIL.**
+
+| ₹1,000 risk, 0.17% round trip | New, TEST | Gap fade (9th), TEST | New, last 106 sessions | Gap fade, same 106 | Live engine, same 106 |
+|---|---|---|---|---|---|
+| Net P&L | −₹41,233 (gross +₹14,806) | −₹24,026 | +₹134 | −₹19,941 | −₹25,535 |
+| Trades / win rate | 358 / 42.2% | 2,074 / 50.4% | 41 / 48.8% | 198 / 41.4% | 149 / 33.6% |
+| Profit factor | 0.65 | 0.94 | 1.02 | 0.60 | 0.35 |
+| Max drawdown | ₹43,701 | ₹34,795 | ₹3,256 | ₹21,597 | ₹25,535 |
+| Sharpe | −1.58 | −0.45 | 0.06 | −3.63 | −6.18 |
+| Expectancy | −0.116R | −0.016R | +0.003R | −0.131R | −0.209R |
+| Avg win / loss | +0.51R / −0.57R | +0.49R / −0.53R | +0.43R / −0.40R | +0.53R / −0.60R | +0.32R / −0.48R |
+
+(The gap fade used a fixed ₹1 lakh of positions a day, R = 1 ATR, and the live engine is charged at its own ~0.12% cost, so compare R and profit factor, not rupees.)
+- 99.5% bound −0.218 to −0.015R: a loss even at the strict level. By year: 2023 −0.146R, 2024 −0.132R, 2025 −0.166R, 2026 −0.013R; 0 of 4 positive.
+  Re-picking the version each January (always A) lost in every year 2019–2026.
+- Why: gross is +0.042R (+0.069R on TRAIN) against costs of ~0.16R. 81% of trades reach neither stop nor target by 15:15. At 0.07% cost (zero slippage) it
+  still loses 0.023R. The 41 recent trades at break-even are too few to mean anything.
+- Checks: 30 random data cut-offs and altering every later candle changed no earlier signal or trade; refilling the last 41 trades on 5-minute candles gave
+  0.152R gross against 0.151R hourly.
+- Ruin at 5% on ₹20,000: a full stop costs about ₹1,090 live (₹1,140 new rule). 5 / 6 / 7 / 8 full stops in a row: −27 / −33 / −38 / −44% at fixed size, −24 / −29 / −32 /
+  −36% when sizing from what is left. Longest losing run seen: 9 (new, TEST), 8 (live replay).
+- Rejected. Nothing built; live is unchanged. 10 intraday rules tested, 0 passed.
