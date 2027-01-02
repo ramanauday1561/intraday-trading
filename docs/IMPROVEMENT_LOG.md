@@ -1293,3 +1293,40 @@ Data notes: RELIANCE's hourly candles before 2020-06 are unadjusted by 0.95% and
 - Ruin at 5% on ₹20,000: a full stop costs about ₹1,090 live (₹1,140 new rule). 5 / 6 / 7 / 8 full stops in a row: −27 / −33 / −38 / −44% at fixed size, −24 / −29 / −32 /
   −36% when sizing from what is left. Longest losing run seen: 9 (new, TEST), 8 (live replay).
 - Rejected. Nothing built; live is unchanged. 10 intraday rules tested, 0 passed.
+
+## 2027-01-02 — "Volume-shock carry": one multi-day rule (pre-registered before any result; owner's request)
+
+Research only. Live intraday is not touched; the owner keeps its 20% drawdown stop. No live order code without the owner's explicit approval.
+
+**Friction first (₹20,000 position, cash delivery / CNC, long only):** brokerage ₹0; STT 0.1% on each side; stamp 0.015% on the buy; exchange + SEBI + GST 0.0036% a side: 0.222%
+= ₹44. DP charge ₹15.34 a sale (0.077%). Slippage 0.05% a side, ₹20. **Total ≈ ₹80 = 0.40%.** Financing ₹0: no margin funding (at roughly 15% a year it would eat ~0.04% a day,
+half the net daily drift). Shorts cannot be held overnight in the cash market, and one futures lot is far larger than this account.
+- Drift measured on 2016–2022-09 (28 stocks): +0.153% a night, −0.074% a day session. **One night earns 0.15% and costs 0.40%: nightly trading loses by arithmetic.**
+  Buying at a close and selling at an open n nights later earns n × 0.153 − (n−1) × 0.074%: n=5 +0.47%, n=10 +0.86%, n=20 +1.65%. So the hold must be 5+ nights.
+- With a 5% stop, R = ₹1,000 and costs are **0.08R: the gross expectancy must be above +0.08R to break even.** Intraday the same costs were 0.13–0.16R (new rules).
+- Drift alone is not an edge: it is the market's return, had cheaper by holding. The rule must also beat random entries with the same exits.
+
+**Hypothesis:** when a large stock rises hard on abnormal volume and closes near its high, large buyers are usually not finished: they split orders over days, and prices
+underreact to news (post-earnings drift; the high-volume premium, Gervais, Kaniel and Mingelgrin 2001). Following it overnight collects the nights, and costs are paid once. Not tested here
+before: S4 was 12-month momentum, S5/S6 bought falls, and G ("gap and go") was sold the same day.
+
+**Rule (daily candles; ATR = 14 days, to the day before):**
+1. Event, day t: close up at least 1.0 × ATR; volume at least 1.5 × its previous 20-day average; close in the top 30% of the day's range; NIFTY's close above its 200-day average.
+2. Filters, day t+1: skip if it opens more than 2% from day t's close, either way (gap filter), or closes below the middle of day t's range (failed). Skip if the next session is a
+   Union Budget or general-election counting day. Kite has no results calendar, so results dates cannot be filtered: a stated weakness.
+3. Buy at the close of t+1 (after the signal is known, and after the weak day session). One position at a time; if several, the highest volume ratio.
+4. Risk 5% of ₹20,000 = ₹1,000. Stop distance = the larger of 2.5 × ATR and 5% of price, so the position never needs more than ₹20,000 cash. Whole shares. The stop rests all day; a gap
+   through it fills at the open.
+5. **Exit at the open. The only 4 variations:** A after 5 nights; B after 10; C after 20; D after at most 20, with the stop trailing one stop distance below the highest close.
+
+**Data:** the 10 stocks of the last test (highest median turnover 2017-04..2022-09). TRAIN 2017-04..2022-09-30, TEST 2022-10-01..2027-01-01. These daily candles were used for earlier,
+different rules, so TEST is unseen by this rule but not by us; the bar is raised for that.
+- **Corporate actions:** known split, bonus, rights and demerger dates and every overnight move above 10% are checked. Dividends are not added (slightly against the rule).
+- **Survivorship:** the 10 come from a list made in 2026. So the locked version is also run on a cohort with no hindsight: NIFTY 50 members of April 2017 including those that later collapsed or
+  left, traded as the 10 with the highest turnover of the previous 12 months, re-picked every April. Members Kite no longer lists are named.
+
+**Pass mark.** TRAIN: net expectancy > 0, profit factor ≥ 1.15, ≥ 60 trades, and better than 95% of 1,000 random-entry runs (same stocks, market filter, exits). Best expectancy among those that pass is locked;
+if none passes, the rule is rejected and the least bad is still shown on TEST once. TEST: expectancy > 0 with the **99.5%** lower bound above zero; profit factor ≥ 1.15; ≥ 60 trades; 3 of 4 of 2023–2026 positive, none more than
+half the profit; better than 95% of random entries; still positive at double slippage; positive on the no-hindsight cohort.
+- **Honest power limit:** one position at 5% risk gives only ~20 trades a year. With ~90 TEST trades the 99.5% bound needs about +0.25R a trade, so a small real edge would fail. If everything holds except that bound,
+  and the 95% bound is above zero, the verdict is "promising, not proven": still no live orders.
