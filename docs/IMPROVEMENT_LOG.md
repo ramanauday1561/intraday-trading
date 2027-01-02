@@ -1346,3 +1346,28 @@ half the profit; better than 95% of random entries; still positive at double sli
 - **Cohort with no hindsight:** NIFTY 50 as listed on Wikipedia on 2017-05-10. Fetched besides our own stocks: YESBANK, TMPV (Tata Motors), INDUSINDBK, VEDL, SAMMAANCAP (Indiabulls Housing), ZEEL, BANKBARODA,
   BPCL, IOC, LUPIN, AUROPHARMA, COALINDIA, ADANIPORTS, EICHERMOT, TATAPOWER, HEROMOTOCO. HDFC Ltd is delisted and not in Kite. Not fetched (smaller turnover expected): ACC, AMBUJACEM, ASIANPAINT,
   BAJAJ-AUTO, BOSCHLTD, GAIL, GRASIM, INFRATEL, TATAMTRDVR, TECHM, ULTRACEMCO. HAL and BEL were not members and are left out.
+
+**TEST result (2022-10-01..2027-01-01, 1,054 sessions, version B, opened once): FAIL.**
+
+| ₹20,000, ₹1,000 risk a trade, costs included | Swing B, TRAIN | **Swing B, TEST** | Swing B, no-hindsight cohort, TEST | Live intraday, last 106 sessions |
+|---|---|---|---|---|
+| Net P&L (gross) | +₹16,431 (+₹21,012) | **−₹2,409 (+₹1,526)** | −₹3,625 (+₹438) | −₹25,535 |
+| Trades / win rate | 70 / 54.3% | 55 / 41.8% | 56 / 44.6% | 149 / 33.6% |
+| Profit factor | 2.15 | 0.85 | 0.79 | 0.35 |
+| Max drawdown (daily marks) | ₹2,700 | ₹6,415 | ₹6,959 | ₹25,535 |
+| Sharpe | 1.10 | −0.22 | −0.32 | −6.18 |
+| Expectancy | +0.232R | **−0.057R** | −0.064R | −0.209R (4-year TEST −0.069R) |
+| Avg win / loss | +0.83R / −0.48R | +0.63R / −0.55R | +0.58R / −0.59R | +0.32R / −0.48R |
+
+- TEST bounds: 95% −0.241 to +0.132R; 99.5% −0.313 to +0.228R. Beats only 37% of random entries (random: −0.018R). 55 trades, under the 60 required.
+- By year: 2022 (Q4) +0.159R (5 trades), 2023 +0.149R (15), 2024 −0.274R (16), 2025 −0.010R (13), 2026 −0.273R (6): 1 of 4 full years positive.
+- **Why:** the edge itself vanished. Over the nights held the stocks made 1.97% on TRAIN against NIFTY's 0.97%; on TEST 0.21% against NIFTY's 0.28%. Gross is +0.019R against 0.076R of costs.
+- Slippage a side 0.05 / 0.10 / 0.15 / 0.20%: −0.057 / −0.075 / −0.094 / −0.112R.
+- **Survivorship mattered:** TRAIN falls from +0.232R to +0.125R [−0.070, +0.326] on the no-hindsight cohort, and to −0.093R if all 40 cohort stocks are traded.
+- Look-ahead: 25 random data cut-offs changed no finished trade. Corporate actions: no trade spans the RELIANCE, Tata Motors (2025-10-14) or Vedanta (2026-04-30) demergers or the 2020 YES Bank gaps.
+- Walk-forward (version re-picked each January on all earlier trades, without the TRAIN pass mark): 2019–2026 74 trades, +0.131R [−0.084, +0.339]; 2023–2026 32 trades, +0.102R [−0.190, +0.391]. It beats random
+  entries 82% and 68% of the time, so it is not evidence of an edge. It mostly picked C, which failed TRAIN; switching to C now would be choosing after seeing TEST.
+- **Ruin at 5%:** 12 stop-outs in 10 years averaged −1.10R, worst −1.35R (an overnight gap). 5 / 6 / 7 / 8 full stops: −27 / −32 / −38 / −43% fixed, −24 / −28 / −32 / −36% compounding. One year (13 trades,
+  resampled from TEST): median end ₹19,261, 5–95% ₹15,858–23,710, 38% chance of profit, 11% chance of a 20% drawdown, under 0.1% of halving. Live intraday at its 4-year average and full size: median end ₹7,264, 82% chance
+  of halving; it reaches the 20% stop after a median 34 sessions (17 at its recent pace).
+- Rejected. Nothing built, no orders wired, live intraday unchanged.
