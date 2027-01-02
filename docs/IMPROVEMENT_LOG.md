@@ -1187,3 +1187,52 @@ lost money 4% of the time, worst −13.2% (NIFTY 13%, −29.5%). Calendar years 
   passes at ₹10 lakh, but ₹15,000 is the registered size, so it stays a fail.
 
 **Decision:** S3 is the only candidate, for the owner to decide. Live trading is unchanged.
+
+## 2027-01-02 — Failure modes, and one new intraday rule (pre-registered before any result; owner's request)
+
+**Failure modes** (78 live trades since 4 Nov; the replay's 149 trades over 106 sessions in brackets):
+- **No edge before costs:** gross −0.121R a trade (−0.129R); charges add −0.075R (−0.080R). About 60% of the loss is the signal, 40% charges.
+- **Poor payoff:** average win 0.27R against an average loss of 0.34R needs 56% winners; it gets 31% after charges (34%). The 2R
+  target was never reached live (1%); half of the trades never get 0.25R ahead.
+- **False starts:** under water 30 minutes after entry: 45% (57%) of trades, −0.224R gross (−0.222R).
+- **NIFTY decides:** NIFTY with the trade after entry −0.044R (+0.060R), against it −0.185R (−0.243R). NIFTY's direction at the signal hardly helps.
+- **Not the cause:** entry slippage in the journal is 0.000R (real fills are not in it); trend days are no better than choppy days; entries after
+  a big move are no worse than early ones.
+- **Longs are worse than shorts:** −0.152R against −0.100R (−0.200R against −0.068R). Daily candles to 30 Sep 2022 show why: the average stock
+  here made +0.15% overnight and −0.07% from open to close. The engine only holds in the losing part of the day.
+
+**Hypothesis:** buyers crowd into the opening auction (orders placed overnight, attention after news), so opening prices are too
+high and fade during the day; holders are paid overnight instead. Published for US stocks (Berkman et al. 2012; Lou, Polk and
+Skouras 2019), where the same stocks keep the pattern for months. So: short, at the open, the stocks with the strongest recent
+pattern, hold to the close. It trades with the day's drift, needs no breakout, and has one exit, so few ways to be over-fitted.
+
+**Rule "open-premium short":** each morning rank the 28 stocks by their mean open-to-close return over the last L sessions
+(up to yesterday); short up to 3 with the lowest mean, if it is below zero and today's gap passes G. Enter at the open, stop 1 × ATR(14, daily)
+above it, otherwise cover at the close. Equal positions: a third of ₹20,000 × 5 each; capital not compounded.
+- **Grid, chosen on TRAIN only by net Sharpe:** L in {21, 63, 126, 252} × G in {any, gap > 0, gap ≥ 0.5%} = 12 versions.
+- **Costs:** `engine/charges.py` without its slippage, plus 0.05% at the open (crowded), 0.05% on a stop, 0.01% at the close.
+- **Data:** daily Kite candles. TRAIN to 2022-09-30, TEST from 2022-10-01 to 2027-01-01, opened once, for the chosen version only.
+- **Also reported:** a walk-forward that re-picks the version each January from earlier data only.
+- **Pass mark (as for ideas A–H):** mean net return a trade > 0 in TRAIN and TEST, the TEST 95% CI (by day) above zero, ≥ 150 TEST trades. And, since
+  the auction price may not be obtainable, still > 0 net when filled at the 09:20 price on the repo's 5-minute archive.
+- No live code unless it passes.
+
+**Result: fails. Not built, nothing changed live.** Chosen on TRAIN: L = 252, gap ≥ 0.5% (₹20,000, fixed size):
+
+| | Trades | Gross a trade | Net a trade [95% CI] | Win | PF | Net ₹ | Worst fall ₹ | Sharpe |
+|---|---|---|---|---|---|---|---|---|
+| TRAIN 2017-02..2022-09 | 3,181 | +0.261% | +0.090% [+0.009, +0.170] | 56% | 1.13 | +95,351 | −21,352 | 0.94 |
+| **TEST 2022-10..2027-01** | 2,074 | +0.134% | **−0.037% [−0.114, +0.044]** | 50% | 0.94 | −24,026 | −34,795 | −0.45 |
+| Walk-forward 2019..2027-01 | 3,803 | +0.203% | +0.032% [−0.037, +0.100] | 54% | 1.05 | +41,005 | −38,392 | 0.34 |
+| Last 106 sessions | 198 | −0.141% | −0.314% [−0.568, −0.064] | 41% | 0.60 | −19,941 | −21,597 | −3.63 |
+| Current engine, same 106 sessions | 149 | −0.189% | −0.312% [−0.449, −0.175] | 34% | 0.35 | −25,535 | −25,535 | −6.18 |
+
+- **Why:** the opening premium exists in both halves, but halved after 2022 (0.26% → 0.13% a trade) while costs are ~0.17%. By year, gross: 2021 +0.44%,
+  2023 +0.10%, 2024 +0.30%, 2025 +0.08%, 2026 +0.03%. Fading looks like the likely story, though 2024 breaks the line.
+- **Better fills don't save it:** with zero slippage TEST is +0.023% [−0.054, +0.104]. Walk-forward from 2022-10 is −0.011%.
+- **Fills check (5-minute archive):** −0.26% net a trade at the 09:20 price, −0.25% at 09:30. Fails as well.
+- **Market exposure:** daily P&L correlates −0.49 with NIFTY's open-to-close move: short-only, so a rising day hurts it.
+- **No look-ahead:** the signal uses candles to yesterday and today's opening price; cutting the data at three dates left every earlier trade
+  unchanged. The engine's 4-year figure stays −0.069R a trade (501 TEST trades); its other 4-year metrics were not stored.
+
+12 versions were tried on TRAIN, one was opened on TEST. That is the 9th new intraday rule tested and rejected. It is not to be re-tuned.
