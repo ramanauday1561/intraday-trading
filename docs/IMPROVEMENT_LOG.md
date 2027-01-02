@@ -1408,3 +1408,18 @@ the end are valued at the last close less selling costs and count as trades.
 
 **Not a clean window, stated in advance:** S4 (12-month momentum on today's 28 large caps) made +25% a year on nearly the same recent years, so we already know momentum did well there. A pass here is therefore weaker evidence than it looks. S4 failed
 because its older half lagged and its stock list had hindsight; this cohort removes the hindsight.
+
+**TRAIN result (2017-04-03..2022-09-30, ₹20,000), written before TEST was opened:**
+
+| Version | End | CAGR | Max drawdown | Sharpe | Trades | Win | PF | Expectancy | Gross / costs |
+|---|---|---|---|---|---|---|---|---|---|
+| 6M, monthly | ₹18,142 | −1.8% | 44.5% | 0.016 | 72 | 45.8% | 0.89 | −0.004R | ₹627 / ₹2,484 |
+| 3M, monthly | ₹21,589 | +1.4% | 40.6% | 0.171 | 90 | 47.8% | 1.07 | +0.039R | ₹4,952 / ₹3,363 |
+| 6M, twice a month | ₹25,072 | +4.2% | 34.3% | 0.306 | 85 | 48.2% | 1.26 | +0.073R | ₹8,320 / ₹3,249 |
+| **3M, twice a month** | ₹25,102 | +4.3% | 38.5% | **0.311** | 120 | 45.0% | 1.18 | +0.051R | ₹9,999 / ₹4,897 |
+| NIFTY 50, held | ₹37,079 | +12.0% | 38.4% | 0.71 | | | | | |
+
+- **Locked: 3M, twice a month** (best net TRAIN Sharpe, as registered; the lead over 6M is not meaningful).
+- Warning before TEST: every version trailed holding NIFTY on TRAIN, by 8% a year or more, and none reached +0.10R a trade.
+- Data: 50 stocks (GRASIM was still a member on the source list), none with a missing session. Three Diwali evening sessions (2016, 2017, 2018) exist only in the NIFTY file and were dropped. Demergers scaled as registered: GRASIM
+  2017-07-19 (−18%), TMPV 2025-10-14 (−12%), VEDL 2026-04-30 (−29%). The other overnight moves over 10% are market crashes, rallies, company news or dividends, and stay. Prices are split-adjusted, so a few shares look more affordable than they were.
