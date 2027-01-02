@@ -1371,3 +1371,86 @@ half the profit; better than 95% of random entries; still positive at double sli
   resampled from TEST): median end ₹19,261, 5–95% ₹15,858–23,710, 38% chance of profit, 11% chance of a 20% drawdown, under 0.1% of halving. Live intraday at its 4-year average and full size: median end ₹7,264, 82% chance
   of halving; it reaches the 20% stop after a median 34 sessions (17 at its recent pace).
 - Rejected. Nothing built, no orders wired, live intraday unchanged.
+
+## 2027-01-02 — Relative strength rotation on the 2017 cohort (pre-registered before any result; owner's design and kill criteria)
+
+Research only: no order code, and live intraday settings are not touched.
+
+**Hypothesis:** stocks that rose most smoothly over the last 3–6 months keep leading for some months (momentum; risk-adjusting avoids names that rose on one jump), and momentum crashes come mostly in falling
+markets, so it is held only while NIFTY is above its 200-day average. It needs no timing, and each cost is spread over months.
+
+**Costs (Zerodha delivery, 2027):** brokerage ₹0; STT 0.1% each side; stamp 0.015% on the buy; NSE 0.00307% + SEBI 0.0001%, plus 18% GST, each side; slippage 0.05% a side; DP ₹15.34 a sale. On the ₹6,667 positions this rule
+really uses, a round trip is 0.32% + 0.23% DP = **about 0.55% (₹37)**, not 0.40%: the DP charge is fixed, so three small positions cost more than one of ₹20,000.
+
+**Universe:** the NIFTY 50 as listed in May 2017 (51 symbols), frozen: later entrants are never added, fallen members (YES Bank, Indiabulls, Zee, IndusInd, Tata Motors) stay. Not available in Kite: HDFC Ltd (merged 2023) and TATAMTRDVR
+(cancelled 2024). Sector ETFs were not used: most have no 2017 history.
+- Demergers: a holder receives the new shares, but a price series may show only the drop. Every overnight move beyond 10% is listed; where it is a documented demerger, earlier prices are scaled by that open gap. The result without this
+  adjustment is reported too. Dividends are left out on both sides (strategy and NIFTY).
+
+**Rule:**
+1. Check day, at the close: rank the cohort by (return over L sessions) / (standard deviation of daily returns over L sessions). Names whose single share costs more than a third of the equity cannot be bought and are skipped when buying.
+2. NIFTY's close above its 200-day average: keep holdings still ranked 1–5, sell the others, fill empty slots from the top, up to **3 names**. Otherwise sell everything and hold cash at 0%.
+3. Trades fill at the next session's open. Cash is split equally over the empty slots; holdings are not trimmed. Whole shares, ₹20,000 start, profits stay in.
+4. **The only 4 variations:** L = 126 or 63 sessions × check at month-end, or twice a month (month-end and the last session up to the 15th).
+
+**Windows:** TRAIN 2017-04-01..2022-09-30, TEST 2022-10-01..2027-01-01, each starting with ₹20,000 in cash; the first check is the last session before. The version with the best net TRAIN Sharpe is locked and run on TEST once. Positions open at
+the end are valued at the last close less selling costs and count as trades.
+
+**R:** there is no stop, so 1R = 5% of equity at entry (₹1,000 on ₹20,000), the same unit as every earlier test. +0.10R on a third of the equity is a net 1.5% a trade.
+
+**Kill criteria on TEST (the owner's; all must pass):**
+1. Net expectancy above +0.10R a trade, and gross profit at least 2 × total costs.
+2. Against buying NIFTY 50 at the first open and holding: higher CAGR or higher Sharpe, and a smaller maximum drawdown.
+3. Net result at or above the 95th percentile of 1,000 random portfolios: same check days, market filter, number of names and costs, random names, each holding dropped at the locked version's own rate.
+4. Still profitable at 0.10% slippage a side.
+5. No year gives more than 60% of the total net profit, and at most one of 2023–2026 loses.
+6. No look-ahead: cutting off later data leaves every earlier trade unchanged.
+
+**Not a clean window, stated in advance:** S4 (12-month momentum on today's 28 large caps) made +25% a year on nearly the same recent years, so we already know momentum did well there. A pass here is therefore weaker evidence than it looks. S4 failed
+because its older half lagged and its stock list had hindsight; this cohort removes the hindsight.
+
+**TRAIN result (2017-04-03..2022-09-30, ₹20,000), written before TEST was opened:**
+
+| Version | End | CAGR | Max drawdown | Sharpe | Trades | Win | PF | Expectancy | Gross / costs |
+|---|---|---|---|---|---|---|---|---|---|
+| 6M, monthly | ₹18,142 | −1.8% | 44.5% | 0.016 | 72 | 45.8% | 0.89 | −0.004R | ₹627 / ₹2,484 |
+| 3M, monthly | ₹21,589 | +1.4% | 40.6% | 0.171 | 90 | 47.8% | 1.07 | +0.039R | ₹4,952 / ₹3,363 |
+| 6M, twice a month | ₹25,072 | +4.2% | 34.3% | 0.306 | 85 | 48.2% | 1.26 | +0.073R | ₹8,320 / ₹3,249 |
+| **3M, twice a month** | ₹25,102 | +4.3% | 38.5% | **0.311** | 120 | 45.0% | 1.18 | +0.051R | ₹9,999 / ₹4,897 |
+| NIFTY 50, held | ₹37,079 | +12.0% | 38.4% | 0.71 | | | | | |
+
+- **Locked: 3M, twice a month** (best net TRAIN Sharpe, as registered; the lead over 6M is not meaningful).
+- Warning before TEST: every version trailed holding NIFTY on TRAIN, by 8% a year or more, and none reached +0.10R a trade.
+- Data: 50 stocks (GRASIM was still a member on the source list), none with a missing session. Three Diwali evening sessions (2016, 2017, 2018) exist only in the NIFTY file and were dropped. Demergers scaled as registered: GRASIM
+  2017-07-19 (−18%), TMPV 2025-10-14 (−12%), VEDL 2026-04-30 (−29%). The other overnight moves over 10% are market crashes, rallies, company news or dividends, and stay. Prices are split-adjusted, so a few shares look more affordable than they were.
+
+**TEST result (2022-10-03..2027-01-01, 3M twice a month, opened once): FAIL, 4 of 6 criteria passed.**
+
+| ₹20,000, costs included | Rotation, TRAIN | **Rotation, TEST** | NIFTY 50 held, TEST (no costs) |
+|---|---|---|---|
+| Net P&L (gross) | +₹5,102 (+₹9,999) | **+₹16,148 (+₹19,755)** | +₹9,579 |
+| CAGR | 4.3% | **15.1%** | 9.7% |
+| Max drawdown | 38.5% | **19.1% (₹5,501)** | 15.8% (₹4,834) |
+| Sharpe | 0.31 | **0.90** | 0.80 |
+| Trades / win rate | 120 / 45.0% | 89 / 46.1% | 1 |
+| Profit factor | 1.18 | 2.03 | |
+| Expectancy, avg win / loss | +0.051R, +0.53R / −0.34R | +0.152R, +0.63R / −0.26R | |
+
+| Kill criterion | Result | |
+|---|---|---|
+| 1. Expectancy above +0.10R, gross at least 2 × costs | +0.152R (95% range +0.016 to +0.299R); 5.5 × | pass |
+| 2. Better CAGR or Sharpe than NIFTY, and smaller max drawdown | better CAGR and Sharpe, but 19.1% against 15.8% | **fail** |
+| 3. At or above the 95th percentile of 1,000 random portfolios | 88th (random: median +₹7,980, 95th percentile +₹20,183) | **fail** |
+| 4. Profitable at 0.10% slippage a side | +₹14,093, 13.5% CAGR (0.20%: 13.1%) | pass |
+| 5. No year above 60% of profit, at most one losing year in 2023–2026 | largest 2024, 41%; none lost | pass |
+| 6. No look-ahead | 30 of 30 random cut-offs leave finished trades unchanged | pass |
+
+- By year, rotation / NIFTY: 2022 Q4 +2.4 / +5.9%, 2023 +2.8 / +20.0%, 2024 +31.5 / +8.8%, 2025 +13.8 / +10.5%, 2026 +14.7 / −3.2%.
+- Turnover: 89 trades (21 a year), about 5.9 × equity a year, held 25 sessions on average, 69% invested. Costs ₹3,607. The best three trades (SBIN, VEDL, IOC) made ₹9,588, 59% of the profit.
+- **Trading day matters too much:** moving every check later by 0–9 sessions gives TEST CAGRs from 6.0% to 18.7% (median 15.4%) and drawdowns from 13.7% to 26.4%; 3 of 10 pass criterion 2. On TRAIN the same shifts give −6.9% to +6.1%, and none
+  reaches NIFTY's 12.0%.
+- **Whole period 2017–2027:** 8.4% a year, 38.5% drawdown, Sharpe 0.52, 90th percentile of random, against NIFTY's 11.0%, 38.4%, 0.73.
+- The other versions on TEST, for context and not selectable: 6M monthly 10.8% a year, 3M monthly 3.1%, 6M twice a month 8.8%. The locked one won TRAIN by 0.005 of Sharpe, so its 15.1% owes something to luck.
+- Without the market filter: 8.7% a year, 33.9% drawdown. Without the demerger adjustment: 15.2%. A second, independently written version gives the same ₹36,148 and 89 trades.
+- Not included: dividends (either side) and income tax, which costs the rotation more, since its gains are short-term.
+- Rejected under the owner's criteria. No order code, live intraday untouched. It is the best-behaved result so far, but re-tuning it on these years would only fit the noise; only new data can settle it.
